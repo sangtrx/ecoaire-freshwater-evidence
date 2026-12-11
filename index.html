@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="An evidence-traceable comparison of biotic resistance across three original freshwater ecology studies.">
+  <title>EcoAIRE | Biotic resistance in freshwater ecology</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="shell head-row">
+      <a class="wordmark" href="#overview" aria-label="EcoAIRE evidence explorer home"><span class="wordmark-icon" aria-hidden="true">∿</span> ECOAIRE <span class="wordmark-light">/ evidence explorer</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#comparison">Compare</a>
+        <a href="#differences">Interpret</a>
+        <a href="#sources">Sources</a>
+        <a href="https://github.com/sangtrx/ecoaire-freshwater-evidence" target="_blank" rel="noopener noreferrer">Repository <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section id="overview" class="hero shell" aria-labelledby="page-title">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> TIB EcoAIRE · screening study · Ref. 44/2026</p>
+      <div class="hero-row">
+        <div>
+          <h1 id="page-title">One hypothesis.<br><em>Three interpretations.</em></h1>
+          <p class="hero-lede">Biotic resistance across freshwater plankton and fish studies. Compare what researchers tested, what they measured, and what the evidence can actually establish.</p>
+        </div>
+        <div class="hero-stats" aria-label="Scope of evidence">
+          <div><strong>03</strong><span>Original papers</span></div>
+          <div><strong>04</strong><span>H / O / C / E lenses</span></div>
+          <div><strong>01</strong><span>Shared hypothesis</span></div>
+        </div>
+      </div>
+      <div class="hypothesis">
+        <div class="hypothesis-label">
+          <span>THE SOURCE HYPOTHESIS</span>
+          <a id="hikLink" href="https://v2020.hi-knowledge.org/invasion-biology/" target="_blank" rel="noopener noreferrer">Hi Knowledge network <span aria-hidden="true">↗</span></a>
+        </div>
+        <blockquote id="hypothesisText">An ecosystem with high biodiversity is more resistant against non-native species than an ecosystem with lower biodiversity.</blockquote>
+        <p>Hypothesis wording from the original Hi-Knowledge Invasion Biology network; not an assertion that it always holds.</p>
+      </div>
+    </section>
+
+    <section class="comparison-section" id="comparison" aria-labelledby="comparison-title">
+      <div class="shell">
+        <div class="section-top"><div><p class="section-index">01 / EVIDENCE</p><h2 id="comparison-title">Compare the three studies</h2><p class="section-intro">Switch lenses to inspect the same question across different designs and ecological contexts. Each claim includes original-paper source pins.</p></div></div>
+        <div class="facet-bar" role="group" aria-label="Compare by evidence lens">
+          <button type="button" class="facet-button is-active" data-facet="H" aria-pressed="true"><span class="facet-letter">H</span> Hypothesis</button>
+          <button type="button" class="facet-button" data-facet="O" aria-pressed="false"><span class="facet-letter">O</span> Operationalization</button>
+          <button type="button" class="facet-button" data-facet="C" aria-pressed="false"><span class="facet-letter">C</span> Context</button>
+          <button type="button" class="facet-button" data-facet="E" aria-pressed="false"><span class="facet-letter">E</span> Evidence</button>
+        </div>
+        <p class="facet-help" id="facetHelper">H · What claim did this paper actually make or test?</p>
+        <div class="study-grid" id="studyCards" aria-live="polite" aria-busy="true"><p>Loading evidence from the source manifest…</p></div>
+        <p class="small-note"><strong>Interpretation rule:</strong> "Expert-annotated" records an older Hi-Knowledge classification; "Current reading" is the bounded assessment here. Neither is a causal proof, and the three studies are not independent replications of a single estimand.</p>
+      </div>
+    </section>
+
+    <section class="difference-section shell" id="differences" aria-labelledby="difference-title">
+      <p class="section-index">02 / INTERPRETATION</p>
+      <div class="difference-heading"><div><h2 id="difference-title">Measurement ≠ meaning</h2><p class="section-intro">Different endpoints do not always imply different hypotheses. But changing from prevention of establishment to growth after establishment changes what "resistance" means.</p></div></div>
+      <div class="axis-tabs" role="group" aria-label="Comparison dimension">
+        <button class="axis-button is-active" type="button" data-axis="measurement" aria-pressed="true">Measurement differences</button>
+        <button class="axis-button" type="button" data-axis="meaning" aria-pressed="false">Meaning differences</button>
+      </div>
+      <div id="axisContent" class="axis-content" aria-live="polite"></div>
+    </section>
+
+    <section class="sources-section" id="sources" aria-labelledby="sources-title">
+      <div class="shell">
+        <p class="section-index">03 / PROVENANCE</p>
+        <div class="sources-heading"><div><h2 id="sources-title">Trace each claim</h2><p class="section-intro">Source locations include original printed page numbers, named sections and figures/tables; select a lens or publication to narrow the trail.</p></div>
+        <div class="filter-control"><label for="sourceStudy">Publication</label><select id="sourceStudy" aria-label="Filter citations by publication"><option value="all">All three studies</option></select></div></div>
+        <p class="pin-counter" id="pinCount" aria-live="polite"></p>
+        <div id="pinList" class="source-list"></div>
+        <div class="provenance-link"><span>Original expert workbook</span><a href="https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Biotic_resistance.xlsx" target="_blank" rel="noopener noreferrer">Hi-K Biotic resistance .xlsx <span aria-hidden="true">↗</span></a><small>Selected workbook rows: 94 (2003), 56 (2007), 71 (2014). Historical annotations are displayed separately from our paper assessments.</small></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="shell footer-row"><p>Evidence-grounded comparison · Original research sources linked · No causal effects inferred from association alone.</p><a href="https://github.com/sangtrx/ecoaire-freshwater-evidence/blob/main/docs/METHODOLOGY.md" target="_blank" rel="noopener noreferrer">Methodology & limitations <span aria-hidden="true">↗</span></a></div></footer>
+</body>
+</html>
