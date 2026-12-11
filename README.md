@@ -28,7 +28,7 @@ Choose **H (Hypothesis), O (Operationalization), C (Context), or E (Evidence)** 
 
 - Official Hi-Knowledge [network](https://v2020.hi-knowledge.org/invasion-biology/) and [expert-annotated Excel](https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Biotic_resistance.xlsx).
 - [Structured original-paper H/O/C/E source pins](data/evidence.json), [selected historical Excel entries](data/hi_knowledge_annotations.csv), and [source-grounded scientific review](docs/RESEARCH.md).
-- [R7 final-presence vs positive-biomass audit](docs/R7_TWO_PART_OUTCOME_VALIDITY.md): original 2025 Calvo Zenodo tanks checked for **final Y>0** versus **conditional positive mean biomass** without treating final absence as failure of initial establishment. Descriptive external context only; does not add an app paper.
+- [R8 primary-paper uncertainty and Sperfeld predecessor-manuscript audit](docs/R8_PRIMARY_EFFECT_AND_SPERFELD_MANUSCRIPT.md): published-original Dzialowski 4/8 versus 0/16 interval and sensitivity, plus indexed original 2009 prepublication manuscript kept distinct from 2010 journal final PDF. Reproducible [stdlib exact audit](scripts/audit_dzialowski_2007_uncertainty.py). No new fourth study.\n- [R7 final-presence vs positive-biomass audit](docs/R7_TWO_PART_OUTCOME_VALIDITY.md): original 2025 Calvo Zenodo tanks checked for **final Y>0** versus **conditional positive mean biomass** without treating final absence as failure of initial establishment. Descriptive external context only; does not add an app paper.
 - [R6 taxon-specific falsification](docs/R6_TAXON_SPECIFIC_FALSIFICATION.md): decomposes a misleading pooled wetland-colonizer outcome into *non-native, hybrid and native* taxa, with fixed-nitrogen-stratum sensitivity on [Calvo 2025 original data](https://doi.org/10.5281/zenodo.14983664). Research context only; three selected papers unchanged.
 - [R5 external-validity/source-version research](docs/R5_EXTERNAL_VALIDITY_AND_SOURCE_VERSIONS.md): original 2010 Taylor thesis versus the distinct 2012 journal abstract, plus a [source-hash verified, site-stratified descriptive audit](scripts/audit_calvo2025_context.py) of public [2025 Calvo Zenodo wetland data](https://doi.org/10.5281/zenodo.14983664). External context **only**, not a fourth primary H/O/C/E case or a raw-data refit of the three selected papers.
 - [R4 figure and supplementary-material audit](docs/R4_FIGURES_AND_RIVALS.md): visually verifies chart-only statistical annotations, separates sediment-attached colonization from any root formation, and compares the complete Michelan et al. (2013) original paper. See [original supplementary PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC5811644.1/Data_Sheet_1.PDF) (not redistributed).
@@ -45,6 +45,7 @@ python3 -m http.server 8000
 python3 scripts/check_evidence.py
 python3 scripts/audit_gu2014_site_summaries.py
 python3 scripts/audit_petruzzella_colonization.py
+python3 scripts/audit_dzialowski_2007_uncertainty.py --original-pdf /path/to/Dzialowski_2007_BiologicalInvasions.pdf
 # Optional external-validation context: bring the unmodified Zenodo 2025 original ZIP locally
 python3 scripts/audit_calvo2025_context.py --zenodo-zip /path/to/Calvo_2025_original.zip
 node --check app.js  # optional, if Node is installed

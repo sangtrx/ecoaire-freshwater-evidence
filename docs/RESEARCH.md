@@ -1,6 +1,6 @@
 # Scientific source review — biotic resistance in freshwater systems
 
-**R7 two-part validity:** [final non-native/hybrid positivity versus conditional biomass stress test](R7_TWO_PART_OUTCOME_VALIDITY.md). This is secondary source context, not a replacement of the original three full-paper H/O/C/E studies.
+**R8 direct primary experiment uncertainty and counterexample:** [source-verified Dzialowski collapsed exact sensitivity + Sperfeld submitted-manuscript screening](R8_PRIMARY_EFFECT_AND_SPERFELD_MANUSCRIPT.md). The final published Sperfeld 2010 PDF remains UNVERIFIED; the 2009 manuscript's weak Shannon H′ association is not a causal native-richness effect. Three selected papers unchanged.\n\n**R7 two-part validity:** [final non-native/hybrid positivity versus conditional biomass stress test](R7_TWO_PART_OUTCOME_VALIDITY.md). This is secondary source context, not a replacement of the original three full-paper H/O/C/E studies.
 
 **R6 outcome semantics:** [Original-data taxon-specific audit](R6_TAXON_SPECIFIC_FALSIFICATION.md) shows how aggregating introduced native + non-native + hybrid Typha colonizers can produce a misleading high-N sign; the main three published-paper H/O/C/E source audit remains unchanged.
 

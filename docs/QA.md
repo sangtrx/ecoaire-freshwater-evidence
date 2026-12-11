@@ -1,4 +1,21 @@
-# EcoAIRE technical and scientific verification receipts — R7 / R6 / R5 / R4 / R3 / R2
+# EcoAIRE technical and scientific verification receipts — R8 / R7 / R6 / R5 / R4 / R3 / R2
+
+## R8 — primary publication effect uncertainty + unpublished manuscript counterexample (12 December 2026)
+
+**Scope:** Three selected published freshwater studies, production HTML/JS/CSS, evidence matrix and 521-word methodology **UNCHANGED**. [R8 source and counterexample audit](R8_PRIMARY_EFFECT_AND_SPERFELD_MANUSCRIPT.md). No independent scientific sign-off.
+
+| Gate | Status | Evidence and limits |
+| --- | --- | --- |
+| Dzialowski (2007) original published PDF | **PASS** | Author-hosted 11-page original SHA-256 `232d7d78d118cca3de7a990d1e80f3d0411b76e4f6aabc1712feea3c4eb34360`. Printed pp.260–261 (PDF pages 4–5) visually checked. Established means final *Daphnia* density above initial 0.05/L; 4/8 low-native LZ vs 0/16 AZ+IP; original 3-food-web×2-phosphorus G²=10.52, p=.005. |
+| Collapsed 2×2 Fisher and Newcombe uncertainty | **PASS (derived, distinct estimand)** | `scripts/audit_dzialowski_2007_uncertainty.py --original-pdf ORIGINAL.pdf` verifies exact original PDF SHA and paper claims. 2-sided Fisher p=.00658762; risk difference +0.50, Newcombe-Wilson 95% CI [+0.155637,+0.784784]. **Not** original multifactor G², **not** richness-only causality. |
+| Hypothetical endpoint reclassifications | **PASS, purely sensitivity** | 3/8 vs 0/16 p=.02767; 4/8 vs 1/16 p=.02767; 3/8 vs 1/16 p=.09091. Does not claim any recorded tank is mislabeled. |
+| Sperfeld et al. 2010 published *Oecologia* paper | **HOLD** | DOI `10.1007/s00442-010-1594-4` title/abstract verified from PubMed, **full final published PDF and figure data unverified**. |
+| Sperfeld predecessor manuscript in Schmidtke 2009 dissertation | **INDEXED TEXT ONLY, PDF VISUAL/SHA UNVERIFIED** | Original doctoral thesis Chapter IV labels manuscript `submitted, Oecologia`; indexed Methods (printed pp.86–88), Results (89–91) and Table1 (p.98) inspected. Thesis download returned 429; PDF screenshot was unavailable. Initial 3/4/6 native species (10 treatments each), 13 herbivore extinctions, accidental food-alga introduction; two invaders lack source-reported *richness* trend, although `Cryptomonas` has small positive Shannon H′ association after stepwise adjustment (p=.035), **not a causal richness effect or journal-final claim**. |
+| R8 selected source and new negative controls | **PASS (local BigLinux original sources)** | Three original selected PDFs **21/21** article-source page anchors, Petruzzella original supplementary **5/5** captions, 521-word methodology; historical Hi-K workbook SHA/metadata, Dzialowski original PDF SHA/source claims, self-contained two-sided exact and Newcombe test, Petruzzella and Calvo original-source sensitivity, Gu 2014 candidate caveat, Node syntax and git diff PASS. Deliberate Dzialowski PDF byte corruption **SOURCE_SHA_FAIL** and deliberately changed 4/8→3/8 code **SOURCE_COUNT_GUARD_FAIL**; both fail-closed. Primary HTML/JS/CSS, evidence JSON, original methodology and two old screenshots **byte unchanged** from prior R7. |
+| R8 public Pages build and actual browser | **PENDING** | After merge require exact SHA readback, real Chrome three cards + H/O/C/E + source link and mobile checks. |
+| Independent review / email | **HOLD / NOT SENT** | Internal paper review cannot replace qualified independent scientist; no employer-facing email without owner authorization. |
+
+---
 
 ## R7 — source-grounded two-part final-biomass sensitivity (12 December 2026)
 
