@@ -1,0 +1,309 @@
+{
+  "hypothesis": {
+    "id": "BR",
+    "name": "Biotic resistance hypothesis",
+    "exact_text": "An ecosystem with high biodiversity is more resistant against non-native species than an ecosystem with lower biodiversity.",
+    "url": "https://v2020.hi-knowledge.org/invasion-biology/",
+    "network_json": "https://v2020.hi-knowledge.org/invasion-biology/json/Biology_v1.json",
+    "workbook": "https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Biotic_resistance.xlsx",
+    "workbook_sha256": "f5ed24711d66c39c70a0e53371c33ab72ffd0eb2c50701d7ba2ebbc577147e77"
+  },
+  "shortlist": [
+    {
+      "id": "BR",
+      "name": "Biotic resistance",
+      "decision": "SELECTED",
+      "reason": "Three peer-reviewed freshwater primary papers already indexed in original expert-annotated workbook; contrast between plankton establishment under two different manipulations and fish post-establishment growth; source full texts retrievable."
+    },
+    {
+      "id": "PP",
+      "name": "Propagule pressure",
+      "decision": "RESERVE",
+      "reason": "Mechanistically precise, but three distinct open full-text freshwater studies plus direct source pinning not yet verified."
+    },
+    {
+      "id": "ER",
+      "name": "Enemy release",
+      "decision": "RESERVE",
+      "reason": "Freshwater parasite candidates exist but direct evidence of enemy absence causing invasion success, rather than parasite infection comparisons alone, is more difficult to substantiate."
+    }
+  ],
+  "terminology": {
+    "expert_label": "Historical expert-annotated coding; shown separately from this review.",
+    "assessment": "Our claim-bounded interpretation of the actual paper, never a proof of causal mechanism.",
+    "difference": "The 2003 and 2007 papers address attempted establishment; the 2014 paper changes the outcome to post-establishment dominance/growth. Measurement difference alone is not sufficient to call a new hypothesis: Gu also broadens the phase/meaning of resistance.",
+    "limitation": "A result supporting ‘resident-community resistance’ does not automatically identify biodiversity/richness as the causal agent."
+  },
+  "studies": [
+    {
+      "id": "lennon2003",
+      "year": 2003,
+      "short": "Nutrient gradient",
+      "authors": "Lennon, Smith & Dzialowski",
+      "title": "Invasibility of plankton food webs along a trophic state gradient",
+      "journal": "Oikos 103:191–203",
+      "doi": "10.1034/j.1600-0706.2003.12260.x",
+      "pdf": "https://lennonlab.github.io/assets/publications/Lennon_etal_2003.pdf",
+      "taxon": "Invasive zooplankton (Daphnia lumholtzi)",
+      "habitat": "Freshwater plankton",
+      "location": "University of Kansas indoor freshwater mesocosms",
+      "design": "Nutrient-gradient factorial experiment; diversity measured as a downstream community attribute",
+      "expert": {
+        "file": "Hi-K_Biotic_resistance.xlsx",
+        "sheet": "Relevant papers",
+        "row": 94,
+        "label": "Questioned",
+        "measure": "Number of native species",
+        "outcome": "Establishment success"
+      },
+      "direction": "Challenges richness-only prediction",
+      "directionClass": "challenges",
+      "causalScope": "Indirect: nutrient intervention, native diversity observed",
+      "phase": "Attempted establishment / detection",
+      "H": "The authors primarily test whether nutrient enrichment changes Daphnia lumholtzi invasion success. A secondary biotic-resistance expectation is that nutrient-induced, diversity-poor communities should be easier to invade.",
+      "O": "Twenty-four 300-L tanks: 3 nutrient levels × 8 tanks; four inoculated tanks per nutrient level received 100 gravid D. lumholtzi each and four were uninoculated references. N/P concentrations and zooplankton richness, Shannon diversity, biomass and composition were measured; invasion assessed mainly by repeated detection/presence–absence.",
+      "C": "Six-week indoor freshwater mesocosms, Kansas; similar native zooplankton inoculum in all tanks. Nutrient supply caused changes in diversity, biomass and the identity/dominance of Chydorus sphaericus. Native richness was not independently randomized. Nondetection can include sampling sensitivity.",
+      "E": "D. lumholtzi was more often observed in low-nutrient, lower-biomass, higher-diversity assemblages, counter to a simple richness-resistance prediction. Stronger evidence points to nutrient-mediated community composition and Chydorus dominance rather than an isolated effect of richness. Zooplankton diversity was marginal as a predictor in the GEE (reported P = 0.065). This does not establish that higher diversity causes invasion.",
+      "caveats": [
+        "Randomization concerns nutrients, not richness; do not present a causal diversity effect.",
+        "The paper's principal prediction concerns trophic state, not solely the canonical Hi-K biotic-resistance hypothesis.",
+        "Shannon diversity and species composition do not reduce to native species count, despite the workbook's simplified field.",
+        "Detection/presence is not the same threshold as the 2007 study's defined sustained establishment."
+      ],
+      "pins": [
+        {
+          "id": "L03-H",
+          "facet": "H",
+          "section": "Introduction",
+          "printed": "p. 192",
+          "page": 2,
+          "locator": "stated nutrient-enrichment prediction and secondary biodiversity expectation"
+        },
+        {
+          "id": "L03-O1",
+          "facet": "O",
+          "section": "Methods: Mesocosm facility; Trophic state treatments",
+          "printed": "pp. 192–193",
+          "page": 2,
+          "locator": "24 tanks; low/medium/high nutrient supply (target TP 24.6/50/75 µg/L)"
+        },
+        {
+          "id": "L03-O2",
+          "facet": "O",
+          "section": "Methods: Zooplankton inoculations, treatments, and sampling",
+          "printed": "p. 193",
+          "page": 3,
+          "locator": "native inoculation; 100 adult invaders per 12 inoculated tanks; detection criteria"
+        },
+        {
+          "id": "L03-C",
+          "facet": "C",
+          "section": "Results: Enrichment and zooplankton community structure",
+          "printed": "pp. 195–196",
+          "page": 5,
+          "locator": "native biomass, Shannon diversity, Chydorus dominance; Figs. 2–4"
+        },
+        {
+          "id": "L03-E1",
+          "facet": "E",
+          "section": "Results: D. lumholtzi invasion success",
+          "printed": "pp. 196–197",
+          "page": 6,
+          "locator": "presence/absence, detection and PCA results; Fig. 5 and Table 1"
+        },
+        {
+          "id": "L03-E2",
+          "facet": "E",
+          "section": "Discussion: Trophic state, food web structure and invasion success",
+          "printed": "pp. 198–199",
+          "page": 8,
+          "locator": "higher diversity in occupied assemblages; species-identity mechanism; Fig. 6"
+        }
+      ]
+    },
+    {
+      "id": "dzialowski2007",
+      "year": 2007,
+      "short": "Food-web manipulation",
+      "authors": "Dzialowski, Lennon & Smith",
+      "title": "Food web structure provides biotic resistance against plankton invasion attempts",
+      "journal": "Biological Invasions 9:257–267",
+      "doi": "10.1007/s10530-006-9030-8",
+      "pdf": "https://lennonlab.github.io/assets/publications/Dzialowski_etal_2007.pdf",
+      "taxon": "Invasive zooplankton (Daphnia lumholtzi)",
+      "habitat": "Freshwater plankton",
+      "location": "University of Kansas indoor freshwater mesocosms",
+      "design": "3 food-web manipulations × 2 phosphorus levels, four replicates per combination",
+      "expert": {
+        "file": "Hi-K_Biotic_resistance.xlsx",
+        "sheet": "Relevant papers",
+        "row": 56,
+        "label": "Supported",
+        "measure": "Number of native species",
+        "outcome": "Establishment success"
+      },
+      "direction": "Qualified support for resident-community resistance",
+      "directionClass": "supports",
+      "causalScope": "Food-web treatment causal, richness vs biomass inseparable",
+      "phase": "Short-term establishment",
+      "H": "Depleting the resident zooplankton community should make D. lumholtzi easier to establish; predator and phosphorus treatments might change establishment indirectly.",
+      "O": "Twenty-four 300-L tanks with 3 food-web treatments (low zooplankton LZ, ambient native zooplankton AZ, AZ plus invertebrate predator) crossed with 2 phosphorus levels, four replicates per cell. All 24 received 15 adult D. lumholtzi. Establishment explicitly required density above initial 0.05 L⁻¹ at final sampling; measured native richness, cladoceran biomass, composition, chlorophyll a and water nutrients.",
+      "C": "Four-week indoor Kansas freshwater mesocosms. LZ filtration removed many macrozooplankton; AZ and predator treatments reintroduced native taxa. Depletion changed both native richness and biomass, and species identity also varied. Not a natural whole-lake invasion experiment.",
+      "E": "D. lumholtzi established in 4/8 low-zooplankton tanks and 0/16 ambient/predator tanks; food-web treatment significant (G²=10.52; P=0.005), but phosphorus was not (P=1.0). Supports a protective native-community effect under experimental conditions, NOT a unique causal effect of species richness: biomass and richness jointly changed.",
+      "caveats": [
+        "Richness and biomass were jointly reduced; authors explicitly say their separate roles cannot be identified.",
+        "The experiment tested establishment conditional on a fixed deliberate inoculation, not natural propagule arrival or long-run spread.",
+        "The two plankton papers share investigators, invader species and broadly similar experimental infrastructure: not fully independent field replications."
+      ],
+      "pins": [
+        {
+          "id": "D07-H",
+          "facet": "H",
+          "section": "Introduction",
+          "printed": "pp. 258–259",
+          "page": 2,
+          "locator": "predicted reduced biomass/diversity facilitates establishment; predator/nutrient mechanisms"
+        },
+        {
+          "id": "D07-O1",
+          "facet": "O",
+          "section": "Methods: Food web manipulations; Nutrient supply treatments",
+          "printed": "p. 259",
+          "page": 3,
+          "locator": "3 × 2 crossed treatments, four replicates; native taxa and predator"
+        },
+        {
+          "id": "D07-O2",
+          "facet": "O",
+          "section": "Methods: Daphnia additions; Statistical analyses",
+          "printed": "pp. 259–260",
+          "page": 3,
+          "locator": "15 adult invaders to every tank and density-based establishment rule"
+        },
+        {
+          "id": "D07-C",
+          "facet": "C",
+          "section": "Results: Responses to treatments",
+          "printed": "pp. 261–263",
+          "page": 5,
+          "locator": "co-varying richness and native cladoceran biomass; Table 1 and Fig. 2"
+        },
+        {
+          "id": "D07-E1",
+          "facet": "E",
+          "section": "Results: Establishment of D. lumholtzi",
+          "printed": "p. 262",
+          "page": 6,
+          "locator": "4/8 LZ vs 0/16 AZ and IP, G² statistics, no nutrient main effect"
+        },
+        {
+          "id": "D07-E2",
+          "facet": "E",
+          "section": "Discussion; Conclusion",
+          "printed": "pp. 264–266",
+          "page": 8,
+          "locator": "authors' explicit richness-vs-biomass identification limitation; Figs. 3–4"
+        }
+      ]
+    },
+    {
+      "id": "gu2014",
+      "year": 2014,
+      "short": "Established invader growth",
+      "authors": "Gu et al.",
+      "title": "Species diversity defends against the invasion of Nile tilapia (Oreochromis niloticus)",
+      "journal": "Knowledge and Management of Aquatic Ecosystems 414, article 07",
+      "doi": "10.1051/kmae/2014018",
+      "pdf": "https://www.kmae-journal.org/articles/kmae/pdf/2014/03/kmae140013.pdf",
+      "taxon": "Established non-native fish (Nile tilapia)",
+      "habitat": "Freshwater rivers and experimental tanks",
+      "location": "Pearl and Jianjiang river basins, Guangdong, China",
+      "design": "Observational fishery catches at five sites plus a short richness-treatment mesocosm experiment",
+      "expert": {
+        "file": "Hi-K_Biotic_resistance.xlsx",
+        "sheet": "Relevant papers",
+        "row": 71,
+        "label": "Supported",
+        "measure": "Number of native species",
+        "outcome": "Biomass of exotic species"
+      },
+      "direction": "Qualified support for suppressing established invader",
+      "directionClass": "supports",
+      "causalScope": "Growth treatment, plus correlational fishery catches; no establishment test",
+      "phase": "Post-establishment abundance / growth",
+      "H": "The authors explicitly extend biotic resistance from prevention of new establishment to lower growth and dominance of Nile tilapia populations already established in freshwater systems.",
+      "O": "Field: 16 fishery catch surveys at five river sites, 2011–2013; fish species counts, tilapia catch mass and tilapia/total catch-mass ratio. Experiment: seven richness compositions using 1–5 total fish species INCLUDING Nile tilapia (0–4 native fish species), three 150-L subsystems each, with two-week relative tilapia growth as outcome.",
+      "C": "Warm-water freshwater rivers in South China and outdoor laboratory/mesocosm systems. Nile tilapia already established at field sites. Fishery catch is a biomass proxy affected by sampling and effort. Higher richness classes differ in species identity; 150-L subsystems nested within seven 450-L parent mesocosms require caution about independence.",
+      "E": "Across five sites, tilapia catch share was inversely related to species count (reported R²=0.988, P=0.001; Fig. 3); across 16 surveys R²=0.798 (Fig. 4). Experimental tilapia relative growth declined with richness (reported R²=0.673, P<0.001; Fig. 6). Consistent with biotic suppression of an established invader, but neither part demonstrates failed colonization, and site-level correlations do not establish native richness as the cause.",
+      "caveats": [
+        "The paper explicitly says it studies already established tilapia, not initial establishment (Introduction p. 3).",
+        "Experimental ‘species richness’ includes the invader; one-species condition has zero native fish species, not one.",
+        "Field catch mass/ratio are proxies, not population biomass censuses, and repeated observations at five sites risk spatial/temporal non-independence.",
+        "Seven parent tanks, each with three small systems: check nesting/replication and richness-composition confounding; no claim of independent n=21 parent replicates.",
+        "R² near 0.99 at only five sites is not definitive evidence of causality."
+      ],
+      "pins": [
+        {
+          "id": "G14-H",
+          "facet": "H",
+          "section": "Introduction",
+          "printed": "article 07p3",
+          "page": 3,
+          "locator": "explicit focus on already established tilapia rather than establishment"
+        },
+        {
+          "id": "G14-O1",
+          "facet": "O",
+          "section": "Methods: Experiment 1: Field survey",
+          "printed": "article 07p3–07p4",
+          "page": 3,
+          "locator": "five sites, 16 surveys; fishery catch mass, fish species richness, tilapia weight ratio; Fig. 1"
+        },
+        {
+          "id": "G14-O2",
+          "facet": "O",
+          "section": "Methods: Experiment 2: Laboratory experiment",
+          "printed": "article 07p4–07p5",
+          "page": 4,
+          "locator": "seven 450-L parent tanks with 3 × 150-L subsystems each; richness 1–5 including tilapia; 2-week growth"
+        },
+        {
+          "id": "G14-C",
+          "facet": "C",
+          "section": "Methods: Experiment 2",
+          "printed": "article 07p4–07p5",
+          "page": 4,
+          "locator": "native mud/crucian/grass/common carp combinations; richness and identity jointly vary"
+        },
+        {
+          "id": "G14-E1",
+          "facet": "E",
+          "section": "Results: Experiment 1",
+          "printed": "article 07p6–07p7",
+          "page": 6,
+          "locator": "five-site and 16-survey weight-ratio regressions; Figs. 3–5"
+        },
+        {
+          "id": "G14-E2",
+          "facet": "E",
+          "section": "Results: Experiment 2; Discussion",
+          "printed": "article 07p6–07p9",
+          "page": 6,
+          "locator": "two-week relative growth vs richness, R²=0.673; Fig. 6; interpretation scope"
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "reviewed": "2026-12-11",
+    "original_invitation": "TIB EcoAIRE 44/2026 Gmail invitation and original one-page PDF (private; not reproduced in public repository)",
+    "expert_workbook_retrieved": "2026-12-11",
+    "author_fulltext_pdf_sha256": {
+      "lennon2003": "d95e620f06d0ad32f195f080d80897dccf8d4c9fe348aeb4baed8059c4edbb04",
+      "dzialowski2007": "232d7d78d118cca3de7a990d1e80f3d0411b76e4f6aabc1712feea3c4eb34360"
+    },
+    "gu_original": "Full original published PDF text reviewed via indexed publisher PDF; direct download to verification host gave HTTP 403 (do not claim a local hash).",
+    "independent_external_review": "NOT RUN",
+    "status": "INTERNAL CRITICAL REVIEW COMPLETE FOR BOUNDED PRESENTATION; NOT AN INDEPENDENT SCIENTIFIC AUDIT"
+  }
+}

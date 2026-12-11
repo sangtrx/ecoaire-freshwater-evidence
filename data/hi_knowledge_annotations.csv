@@ -1,0 +1,4 @@
+study_id,year,excel_row,expert_label,expert_native_diversity_measure,expert_outcome_measure,source_workbook
+lennon2003,2003,94,Questioned,Number of native species,Establishment success,Hi-K_Biotic_resistance.xlsx
+dzialowski2007,2007,56,Supported,Number of native species,Establishment success,Hi-K_Biotic_resistance.xlsx
+gu2014,2014,71,Supported,Number of native species,Biomass of exotic species,Hi-K_Biotic_resistance.xlsx
