@@ -2,7 +2,7 @@
 
 ## R3 multi-pass research — pre-deployment verification (11 December 2026)
 
-**Science status:** Extended internal paper-level and numerical source audit completed. An independent scientific reviewer has **NOT RUN**. No final email submitted. See [R3 multi-pass report](R3_MULTIPASS_RESEARCH.md).
+**Science status:** Extended internal paper-level and numerical source audit completed. An independent scientific reviewer has **NOT RUN**. No final email submitted. See [R3 multi-pass report](R3_MULTIPASS_RESEARCH.md). Source-research R3 commit: `364ed151097d6ffff680271e19dd33286a395b3c`. Browser test and images below were obtained from the actual public Pages deployment, not merely localhost. The final screenshot/QA receipt commit is separately identified by the canonical GitHub issue.
 
 | Gate | State | Evidence |
 | --- | --- | --- |
@@ -14,7 +14,9 @@
 | Three negative regression checks | PASS | Mutate one successful rooting count: fail; change Petruzzella source page 5 to 6: PIN_FAIL; corrupt XLSX source: SHA failure. 3/3 deliberate corruptions blocked. |
 | R3 deterministic data / static checks | PASS | Evidence 3×4 facets and 21 source pins; source workbook metadata and no 2018 expert label; 493-word one-page methodology; Node syntax, git diff. |
 | R3 actual local browser interaction | PASS | Chrome 150 temporary CDP test tab on locally served real app: three studies, H/O/C/E link totals 3/6/3/9, Petruzzella E subset 5 links first to PDF page5, p=0.345 citation visible, 390px and 320px no overflow, zero uncaught JS exceptions; tab closed. |
-| R3 public GitHub Pages test and screenshots | NOT RUN at this checkpoint | Requires SHA-specific new deployment, real public browser and captured screenshots. |
+| R3 public GitHub Pages deployment | PASS (observed on R3 research commit) | GitHub Pages API latest build `built` after research SHA `364ed151097d6ffff680271e19dd33286a395b3c`; live `data/evidence.json` returned 3 studies with **21** PDF citation pins; checked public static source assets against local bytes. |
+| R3 actual public browser | PASS | Dedicated Chrome 150 temporary CDP tab at **https://sangtruong.me/ecoaire-freshwater-evidence/**: renders 3 studies with 2018 "Not coded" historical label, H/O/C/E 3/6/3/9 pins, meaning interpretation working, Petruzzella-only Evidence 5 original-PDF references starting PDF p.5, contains both source p=0.002 and labeled post-hoc p=0.345, expanded eight caveats, no horizontal overflow at 320px or 390px, zero uncaught JS exceptions; tab closed. |
+| R3 desktop/mobile production screenshots | PASS (content and visual inspection) | `screenshots/desktop-comparison.png` (1440x1260; real deployed Evidence view) and `screenshots/mobile-comparison.png` (390x1000; real deployed Petruzzella Evidence/cautions) captured via Chrome Page.captureScreenshot; visually inspected before release. Final upload byte readback verified separately. |
 | Original experimental data GLMM re-fit | NOT RUN | Source-level raw tank values, random blocks and covariates unavailable; exact summary-count tests are not the authors' model. |
 | Independent scientific reviewer and applicant submission | NOT RUN | Source access and self-critique are not independent scientific approval; final email requires express applicant authorization. |
 
