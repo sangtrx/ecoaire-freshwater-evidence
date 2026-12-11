@@ -1,5 +1,7 @@
 # R3 multi-round scientific audit — TIB EcoAIRE 44/2026
 
+**R4 correction:** The original 2018 study's Fisher-test *sediment-attached colonization* and Figure 1A GLMM *root presence/formation* are different documented endpoints. The p≈0.345 post-hoc sensitivity below cannot be compared directly with the root-formation χ² test. Also, four statistics appear only INSIDE figures and were directly visually verified, not captured by text extraction. See [R4 primary-figure audit](R4_FIGURES_AND_RIVALS.md).
+
 **Research question:** What, precisely, does a three-paper comparison reveal about the Hi-Knowledge *biotic resistance hypothesis* in freshwater systems, and which apparent conclusions fail under adversarial checks?
 
 **Status:** source-grounded internal multi-pass critique. **This is NOT an independent reviewer report**, an experimental reanalysis, or applicant approval. The original screening PDF does not require that all three selected papers be indexed in the expert Excel, only that the network hypothesis be chosen and the expert sheet inspected. We keep [the one-page submitted methodology](METHODOLOGY.md) separate from this detailed audit.

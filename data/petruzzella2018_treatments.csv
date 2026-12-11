@@ -1,4 +1,4 @@
-treatment,assemblage,richness,functional_group,replicates,root_colonized,source_basis
+treatment,assemblage,richness,functional_group,replicates,sediment_attached_root_colonized,source_basis
 1,bare,0,none,6,4,Results_p5_explicit_count
 2,M,1,rooted,6,0,Results_p5_total_planted_and_U_positive_only
 3,P,1,rooted,6,0,Results_p5_total_planted_and_U_positive_only

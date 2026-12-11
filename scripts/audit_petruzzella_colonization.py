@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Sensitivity audit of PUBLISHED summary counts, not a new ecological experiment.
 
-Source: Petruzzella et al. (2018) Table 1, Results (printed p.5), Figure 1.
+Source: Petruzzella et al. (2018) Table 1 and sediment-attachment Results (printed p.5).
+The FIGURE 1A root-presence/formation mixed model is a DIFFERENT outcome
+and MUST NOT be compared as if it modeled attached-colonization counts.
 12 assemblages each have six distinct greenhouse mesocosms; success is a
 mesocosm with at least one attached invader fragment, not 2 independent shoots.
 The per-treatment allocation is partly reconstructed using reported
@@ -20,7 +22,7 @@ assert len(set(r["assemblage"] for r in rows))==12
 denom=collections.Counter()
 success=collections.Counter()
 for r in rows:
- n=int(r["replicates"]);k=int(r["root_colonized"]);z=int(r["richness"])
+ n=int(r["replicates"]);k=int(r["sediment_attached_root_colonized"]);z=int(r["richness"])
  assert n==6 and 0<=k<=n
  assert z== (0 if r["assemblage"]=="bare" else len(r["assemblage"].split("+")))
  denom[z]+=n;success[z]+=k
@@ -71,6 +73,6 @@ print(f"Bare vs any native planting: 4/6 vs 5/66; risk difference +{100*(4/6-5/6
 print(f"Within native planted 1 vs 2–4 species: 3/24 vs 2/42; 2-sided Fisher p={within:.6f}")
 print(f"Within native planted, exact conditional richness score one-sided p={trend:.6f} (illustrative, assumes exchangeable tanks)")
 print("WARN: 4-species treatment contains only ONE unique assemblage and six tanks, despite 4 richness levels × 3 functional-group descriptions.")
-print("WARN: root positive means >=1 rooted invader fragment per MESOCOSM, not independent fragments.")
-print("WARN: original authors used block-adjusted mixed models (root formation p=0.002); our post-hoc diagnostics are not estimates from these models.")
+print("WARN: sediment-ATTACHED colonization means >=1 invader fragment rooted IN SUBSTRATE per MESOCOSM, not simply root presence in Fig.1A, nor independent fragments.")
+print("WARN: Fig.1A root-presence mixed model (p=0.002) is a DISTINCT outcome; these attached-colonization diagnostics do not retest it.")
 print("SENSITIVITY_AUDIT_PASS: source counts internally consistent, exact calculations reproduced.")

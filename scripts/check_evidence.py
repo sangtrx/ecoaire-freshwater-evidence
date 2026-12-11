@@ -21,6 +21,12 @@ assert {s["expert"]["row"] for s in studies if s["expert"]["row"] is not None}==
 new=next(s for s in studies if s["id"]=="petruzzella2018")
 assert new["expert"]["row"] is None and new["expert"]["label"] is None
 assert "root formation" in new["E"].lower() and "72" in new["O"]
+assert "attached" in new["O"].lower() and "root" in new["O"].lower()
+assert "not the same" in new["E"].lower() and "attached" in new["E"].lower()
+assert "p=0.345" in new["E"] and "does not re-test" in new["E"].lower()
+assert any(x["id"]=="P18-E0" and "ATTACHED" in x["locator"] for x in new["pins"])
+assert any(x["id"]=="P18-E1" and "PRESENCE/FORMATION" in x["locator"] for x in new["pins"])
+assert d["provenance"]["petruzzella_supplementary_original"]["sha256"]=="533552bf5bf8bdf192d5ea9b7253ab2981de367c3ab5c9a11ae0d5c570cee6dc"
 assert len(ids)==21 and len([p for p in new["pins"] if p["facet"]=="E"])==5
 assert any(p["id"]=="P18-E0" and p["page"]==5 and p["needle"]=="only 5" for p in new["pins"])
 assert "4/6" in new["E"] and "5/66" in new["E"] and "p=0.345" in new["E"]

@@ -1,4 +1,4 @@
-# EcoAIRE technical and scientific verification receipts — R3 / R2
+# EcoAIRE technical and scientific verification receipts — R4 / R3 / R2
 
 ## R3 multi-pass research — pre-deployment verification (11 December 2026)
 
@@ -19,6 +19,24 @@
 | R3 desktop/mobile production screenshots | PASS (content and visual inspection) | `screenshots/desktop-comparison.png` (1440x1260; real deployed Evidence view) and `screenshots/mobile-comparison.png` (390x1000; real deployed Petruzzella Evidence/cautions) captured via Chrome Page.captureScreenshot; visually inspected before release. Final upload byte readback verified separately. |
 | Original experimental data GLMM re-fit | NOT RUN | Source-level raw tank values, random blocks and covariates unavailable; exact summary-count tests are not the authors' model. |
 | Independent scientific reviewer and applicant submission | NOT RUN | Source access and self-critique are not independent scientific approval; final email requires express applicant authorization. |
+
+---
+
+## R4 — primary-figure, endpoint and supplementary scientific QA (12 Dec 2026)
+
+**Research authority:** Original 2018 published Petruzzella PDF + separately downloaded original six-page supplementary `Data_Sheet_1.PDF` + complete 2013 Michelan final published PDF + original historical Hi-Knowledge XLSX. [Detailed R4 scientific audit](R4_FIGURES_AND_RIVALS.md). This is **internal hostile source review**, **NOT** a qualified independent ecological reviewer sign-off; raw mesocosm data remain unavailable.
+
+| Evidence gate | Status | Reproducible receipt |
+| --- | --- | --- |
+| Original Petruzzella published figure **numbers** | **VISUAL PASS, not machine-text PASS** | Opened original SHA-confirmed article PDF **page 6** as an image. Figure 1A chart contains χ²=9.25, p=0.002; Fig.1B χ²=11.19, p<0.001; Fig.2A F=14.81, p<0.001; Fig.2B χ²=8.87, p=0.002; Fig.2C F=11.75, p=0.001. These labels are drawn into chart graphic and are **NOT** extractable using pdftotext/HTML searching. Source-pin text checks only validate **page location**, never those numeric graphics. Initial missing-text alarm was a **false positive**, then independently resolved by actual visual inspection. |
+| **Two root endpoints separated** | **SCIENTIFIC CONTENT FIX** | Source Methods p.4 defines successful **sediment-attached** colonization; separately models **root presence/formation** (Fig.1A, p.6). Supplementary Fig.2 p.3 displays aerial roots on floating propagules prior to substrate attachment. Original Fisher and GLMM happen to each report p=0.002 but do **not** necessarily test the same event. R3 post-hoc p=0.345 pertains **sediment-attached count comparison only**, not to Fig.1A. |
+| Original Petruzzella supplement file | **PASS** | NCBI PMC OA public S3 original object `PMC5811644.1/Data_Sheet_1.PDF`; **410,401 bytes**, six pages, SHA-256 `533552bf5bf8bdf192d5ea9b7253ab2981de367c3ab5c9a11ae0d5c570cee6dc`. Original pages 2–6 show Supplementary Figs 1–5. Optional `scripts/check_source_pins.py --supplementary-pdf` validates checksum and all five figure-caption positions. No source PDF is redistributed. |
+| Supplementary mechanism evidence | **QUALIFIED, NO MEDIATION CLAIM** | Supplementary Fig.3 illustrates rooted-canopy obstruction, Figs.4–5 display treatment mean nutrient series (n=6). Not separately randomized physical exclusion or nutrient-depletion mechanisms. No raw per-tank data for GLMM available. |
+| Independent rival Michelan et al. 2013 | **FULL TEXT SOURCE PASS; NOT SELECTED** | Original PLOS DOI `10.1371/journal.pone.0060004` published 8-page full PDF SHA-256 `49a5eeff0d80efe09c825734d63851198009897169d644ccdb1178224dd4b690`, Methods printed p.2, Results p.3 and Table1 p.4 visually read. 60-tray richness arm (0/1/3/5 native species) and separate 85-tray density arm; Table1 `p=0.015` invader sprout length, `p=0.026` root dry mass, `p=0.657` invader aboveground mass. Original Hi-K workbook row117 **Supported** but habitat historically `Terrestrial`, despite published freshwater-shallow-water framing. Metadata disagreement preserved without relabeling. |
+| R4 structural source/script | **PASS (BigLinux)** | `python3 scripts/check_evidence.py` 3×4 populated facets, 21 pins, two root outcomes must stay separate, 521-word method; `scripts/check_source_pins.py --pdf-dir ORIGINAL --supplementary-pdf Data_Sheet_1.PDF` 21/21 main original-paper pins + 5/5 supplementary captions (original SHA-256 verified). `scripts/audit_petruzzella_colonization.py`, original workbook audit, Node syntax and git diff PASS. Deliberate mutation of endpoint distinction, supplement bytes and observed counts: 3/3 fail-closed. |
+| R4 isolated local real-browser app | **PASS** | Separate ephemeral Chrome 150 headless profile on BigLinux, dynamic DevTools port (not the owner's CDP 9222), local static HTTP server: 3 studies, H/O/C/E 3/6/3/9 pins, all claims distinguished for Petruzzella O/E, 5 Evidence pins and 10 caveats, responsive 320/390px no overflow and **0** uncaught JS exceptions. Isolated tab, Chrome process and local server terminated. |
+| R4 exact deployed public app and screenshots | **NOT RUN at this point** | Hold until source changes are merged, Pages shows `built`, actual Pages browser interactions and SHA-256 readback verify exact production files. |
+| External scientific review / candidate submission | **NOT RUN / NOT SENT** | Do not claim independent review or submit final email without explicit applicant approval. |
 
 ---
 

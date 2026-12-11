@@ -248,18 +248,20 @@
       "causalScope": "Greenhouse manipulation of plant assemblages; identity/composition and richness not fully separable; limited field generalizability",
       "phase": "Introduced fragments: rooting and growth",
       "H": "Native plant communities should suppress colonization and growth of Lagarosiphon major fragments compared with bare sediment; higher native richness should enhance resistance through selection/complementarity, and rooted native plants should resist a rooted invader particularly strongly.",
-      "O": "72 greenhouse 10-L tanks: 12 specific native assemblages × 6 blocks (native richness 0/1/2/4), eight planted native shoots per tank. After two weeks of native establishment, two 15-cm Lagarosiphon fragments were released per tank for an eight-week invasion phase. Binary colonization = at least one fragment rooting in sediment (TANK is the unit); growth endpoints include conditional root dry mass, shoot dry mass, root:shoot ratio and relative growth rate.",
+      "O": "72 10-L greenhouse mesocosms: twelve native assemblages (0/1/2/4 native species) × six replicate tanks; eight native shoots per planted tank. After two weeks, two 15-cm invader fragments per tank, followed for eight weeks. **Two distinct root outcomes:** colonization required >=1 fragment with roots ATTACHED to sediment (Results p.5); Figure 1A separately models whether roots were PRESENT/FORMED, which is not demonstrated to be identical to attachment (Methods p.4; Supplementary Fig.2). Root biomass is evaluated conditional on roots present; other outcomes include shoot biomass, root:shoot ratio and relative growth rate. TANK, not fragment, is the sampling unit.",
       "C": "Netherlands greenhouse freshwater macrophytes, 2016; two rooted and two non-rooted native species and a rooted invader, with nutrients supplied mainly by sediment. Richness groups have 1/4/6/1 unique assemblage compositions at 0/1/2/4 species; four-species treatment has only six replicate tanks. Utricularia vulgaris weakened during the trial, so native vigor, functional identity and richness covary. Not a whole-lake field experiment.",
-      "E": "Invader rooting: 4/6 bare-sediment tanks vs 5/66 with native plants (source Fisher p=0.002; Results p.5). Reported richness-linked results: root formation χ²=9.25 (p=0.002), conditional root mass χ²=11.19 (p<0.001), shoot mass F=14.81 (p<0.001), RGR F=11.75 (p=0.001; Figs. 1–2). An explicitly post-hoc unblocked comparison within planted tanks (3/24 one-species vs 2/42 two–four species, Fisher p=0.345) does not establish a richness-only effect. Four-species mixtures overyielded native monocultures by 29.2% (Fig.4); species selection and identity matter.",
+      "E": "**Sediment-attached colonization**: 4/6 bare tanks versus 5/66 tanks with natives (Fisher p=0.002, Results p.5). **Root presence/formation** is a separate measured response in Figure 1A (χ²=9.25, p=0.002), NOT the same documented endpoint as sediment attachment. Fig.1B conditional root biomass χ²=11.19 (p<0.001); Fig.2A shoot mass F=14.81 (p<0.001), Fig.2B root:shoot χ²=8.87 (p=0.002), Fig.2C RGR F=11.75 (p=0.001). These statistics are printed INSIDE the figures (PDF p.6), not extracted text. Post-hoc attached-colonization sensitivity among planted tanks (3/24 with one native vs 2/42 with two to four, unblocked Fisher p=0.345) DOES NOT re-test Fig.1A root formation or authors' mixed model. Four-species mixtures yielded 29.2% more native biomass than mean monoculture; competitive identity and selection matter.",
       "caveats": [
         "Fragment root formation and short-term biomass are not equivalent to sustained zooplankton population establishment in Dzialowski (2007).",
+        "Do not conflate sediment-attached colonization (Results p.5, Fisher exact) with any root presence/root formation (Figure 1A, generalized mixed model); equal rounded p=0.002 does not make these the same dependent variable. Supplementary Figure 2 shows roots can form while fragments still float.",
         "Root biomass and root:shoot ratio are conditional on roots being formed; non-rooted fragments do not contribute to that response.",
         "Species richness, plant identity and functional group are not independently varied in all combinations. Partitioning a selection effect is not definitive proof of an ecological causal pathway.",
         "Results are from 10-L greenhouse containers with sediment-enriched nutrients and eight weeks of invasion, not direct whole-lake or river estimates.",
         "Original expert workbook predates publication; no Hi-K Supported/Questioned label exists for this 2018 paper.",
         "Only one four-species assemblage (six tanks) was tested, compared with 4 monocultures (24 tanks) and 6 two-species assemblages (36 tanks). A single richness coefficient does not automatically separate identity/composition or native presence from richness.",
         "Published root-colonization counts favor any native plants over bare sediment (4/6 vs 5/66); an exploratory within-planted richness comparison is not significant under a simple unblocked Fisher test (p≈0.345). This is not a re-fit of the authors' blocked GLMM.",
-        "Utricularia vulgaris began dying; most observed rooting with native vegetation occurred in U-containing treatments, potentially confounding richness with native condition and identity."
+        "Utricularia vulgaris began dying; most observed rooting with native vegetation occurred in U-containing treatments, potentially confounding richness with native condition and identity.",
+        "Supplementary Figures 3–5 show candidate physical barrier and nutrient trajectories (mean per treatment, n=6). Neither physical blocking nor nutrient depletion was independently randomized as a mechanism; do not claim identified mediation."
       ],
       "pins": [
         {
@@ -286,7 +288,7 @@
           "section": "Plant Harvest and Data Collection",
           "printed": "p. 4",
           "page": 4,
-          "locator": "root formation, dry masses, root:shoot and relative growth measures",
+          "locator": "sediment-attached colonization definition, separate root formation model, conditional root dry mass and RGR",
           "needle": "root:shoot ratio"
         },
         {
@@ -304,7 +306,7 @@
           "section": "Results: colonization counts, Fisher exact comparison",
           "printed": "p. 5",
           "page": 5,
-          "locator": "4/6 bare sediment vs 5/66 native-vegetated mesocosms; source reports odds ratio 0.045, p=0.002",
+          "locator": "sediment-ATTACHED colonization: 4/6 bare vs 5/66 planted; Fisher p=0.002, Results text",
           "needle": "only 5"
         },
         {
@@ -313,7 +315,7 @@
           "section": "Results, Figure 1",
           "printed": "p. 6",
           "page": 6,
-          "locator": "root formation and root dry mass conditional on formation",
+          "locator": "Figure 1A ROOT PRESENCE/FORMATION χ²=9.25 p=0.002, distinct from attached colonization; Figure 1B conditional root DW χ²=11.19 p<0.001 (annotations embedded in chart image)",
           "needle": "FIGURE 1"
         },
         {
@@ -322,7 +324,7 @@
           "section": "Results, Figure 2",
           "printed": "p. 6",
           "page": 6,
-          "locator": "shoot dry mass, root:shoot ratio and relative growth rate",
+          "locator": "Figure 2 chart annotations: shoot DW F=14.81 p<0.001 (A), root:shoot χ²=8.87 p=0.002 (B), RGR F=11.75 p=0.001 (C), visually verified in printed chart",
           "needle": "FIGURE 2"
         },
         {
@@ -363,6 +365,28 @@
       "latest_article_year_observed_in_relevant_papers": 2015,
       "note": "Date comes from Excel core.xml file metadata; latest article year from full original 'Relevant papers' sheet. The workbook is an historical snapshot, not a current exhaustive literature index."
     },
-    "petruzzella_binary_outcome_source": "Petruzzella 2018 printed Results p.5 and Table 1 p.3. Counts by 12 assemblages reconstructed using published group totals and reported 50%/16.7% U-containing treatment rates; source paper did not publish raw per-tank observations in this comparison."
+    "petruzzella_binary_outcome_source": "Petruzzella 2018 printed Results p.5 and Table 1 p.3. Counts by 12 assemblages reconstructed using published group totals and reported 50%/16.7% U-containing treatment rates; source paper did not publish raw per-tank observations in this comparison.",
+    "petruzzella_supplementary_original": {
+      "document": "Petruzzella et al 2018 Data_Sheet_1.PDF supplementary material (6 pages)",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5811644.1/Data_Sheet_1.PDF",
+      "sha256": "533552bf5bf8bdf192d5ea9b7253ab2981de367c3ab5c9a11ae0d5c570cee6dc",
+      "page_figures": {
+        "2": "Experimental setup photo (S1)",
+        "3": "Aerial rooting before substrate contact (S2)",
+        "4": "Canopy physical barrier photographs (S3)",
+        "5": "Pore water nitrate/phosphate means (S4)",
+        "6": "Water column nitrate/phosphate means (S5)"
+      },
+      "interpretation": "Illustrative/summary figures, not the 72 mesocosm raw dataset; do not infer mechanistic causation solely from photos/trajectories."
+    },
+    "michelan2013_reserve": {
+      "doi": "10.1371/journal.pone.0060004",
+      "pdf_sha256": "49a5eeff0d80efe09c825734d63851198009897169d644ccdb1178224dd4b690",
+      "expert_sheet_row": 117,
+      "expert_sheet_label": "Supported",
+      "expert_habitat_code": "Terrestrial",
+      "actual_article_context": "greenhouse shallow-water trays with freshwater/wetland emergent macrophytes; not an unambiguous submerged-lake study",
+      "decision": "source audited independent reserve, NOT part of final three; see R4 report"
+    }
   }
 }
