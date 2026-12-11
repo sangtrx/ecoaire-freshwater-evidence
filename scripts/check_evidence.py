@@ -12,6 +12,7 @@ assert all(s["evidence_label"] in {"supports","contradicts","neutral"} for s in 
 ids=set()
 for s in studies:
  assert s["H"].strip() and s["O"].strip() and s["C"].strip() and s["E"].strip()
+ assert all("**" not in s[k] for k in ["H","O","C","E"]),"Plain-text study fields must not contain raw Markdown bold markers"
  assert len(s["caveats"])>=3
  for facet in "HOCE":assert any(x["facet"]==facet for x in s["pins"]),(s["id"],facet)
  for p in s["pins"]:
@@ -20,10 +21,10 @@ for s in studies:
 assert {s["expert"]["row"] for s in studies if s["expert"]["row"] is not None}=={56,94}
 new=next(s for s in studies if s["id"]=="petruzzella2018")
 assert new["expert"]["row"] is None and new["expert"]["label"] is None
-assert "root formation" in new["E"].lower() and "72" in new["O"]
+assert "root presence/formation" in new["E"].lower() and "72" in new["O"]
 assert "attached" in new["O"].lower() and "root" in new["O"].lower()
-assert "not the same" in new["E"].lower() and "attached" in new["E"].lower()
-assert "p=0.345" in new["E"] and "does not re-test" in new["E"].lower()
+assert "distinct outcome" in new["E"].lower() and "attached" in new["E"].lower()
+assert "p=0.345" in new["E"] and "not fig.1a" in new["E"].lower()
 assert any(x["id"]=="P18-E0" and "ATTACHED" in x["locator"] for x in new["pins"])
 assert any(x["id"]=="P18-E1" and "PRESENCE/FORMATION" in x["locator"] for x in new["pins"])
 assert d["provenance"]["petruzzella_supplementary_original"]["sha256"]=="533552bf5bf8bdf192d5ea9b7253ab2981de367c3ab5c9a11ae0d5c570cee6dc"
