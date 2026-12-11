@@ -1,5 +1,7 @@
 # Scientific source review — biotic resistance in freshwater systems
 
+**R5 adversarial external validity:** [Taylor thesis/journal version audit + exact 2025 Zenodo source re-tabulation](R5_EXTERNAL_VALIDITY_AND_SOURCE_VERSIONS.md). This adds **context only**, not a fourth selected paper, a universal richness effect or an independent scientific review.
+
 **R3 extended deep research and exact-test sensitivity:** [Multi-pass audit](R3_MULTIPASS_RESEARCH.md) (source provenance, three experimental units, binary rooting sensitivity, rival literature and adversarial decision).
 
 **Selection date:** 11 December 2026. **State:** source-audited, qualified interpretation for implementation; **independent scientific review NOT RUN**. No external submission is authorized by this document.

@@ -28,6 +28,7 @@ Choose **H (Hypothesis), O (Operationalization), C (Context), or E (Evidence)** 
 
 - Official Hi-Knowledge [network](https://v2020.hi-knowledge.org/invasion-biology/) and [expert-annotated Excel](https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Biotic_resistance.xlsx).
 - [Structured original-paper H/O/C/E source pins](data/evidence.json), [selected historical Excel entries](data/hi_knowledge_annotations.csv), and [source-grounded scientific review](docs/RESEARCH.md).
+- [R5 external-validity/source-version research](docs/R5_EXTERNAL_VALIDITY_AND_SOURCE_VERSIONS.md): original 2010 Taylor thesis versus the distinct 2012 journal abstract, plus a [source-hash verified, site-stratified descriptive audit](scripts/audit_calvo2025_context.py) of public [2025 Calvo Zenodo wetland data](https://doi.org/10.5281/zenodo.14983664). External context **only**, not a fourth primary H/O/C/E case or a raw-data refit of the three selected papers.
 - [R4 figure and supplementary-material audit](docs/R4_FIGURES_AND_RIVALS.md): visually verifies chart-only statistical annotations, separates sediment-attached colonization from any root formation, and compares the complete Michelan et al. (2013) original paper. See [original supplementary PDF](https://pmc-oa-opendata.s3.amazonaws.com/PMC5811644.1/Data_Sheet_1.PDF) (not redistributed).
 - [One-page methodology](docs/METHODOLOGY.md), [R3 multi-pass scientific audit](docs/R3_MULTIPASS_RESEARCH.md), [excluded Gu (2014) candidate audit](docs/CANDIDATE_AUDIT.md) with [published aggregate site numbers](data/gu2014_published_site_aggregates.csv) and a bounded numerical consistency script.
 - [Reconstructed Petruzzella sediment-attached colonization counts](data/petruzzella2018_treatments.csv) and [exact-test sensitivity check](scripts/audit_petruzzella_colonization.py): **4/6 bare vs 5/66 planted** mesocosms rooted, but a *post-hoc* comparison **3/24** (one native) vs **2/42** (two or four natives) yields `Fisher p≈0.345`. These are published-summary calculations, **not** a re-fit of the source's block-adjusted model.
@@ -42,6 +43,8 @@ python3 -m http.server 8000
 python3 scripts/check_evidence.py
 python3 scripts/audit_gu2014_site_summaries.py
 python3 scripts/audit_petruzzella_colonization.py
+# Optional external-validation context: bring the unmodified Zenodo 2025 original ZIP locally
+python3 scripts/audit_calvo2025_context.py --zenodo-zip /path/to/Calvo_2025_original.zip
 node --check app.js  # optional, if Node is installed
 ```
 

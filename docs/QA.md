@@ -1,4 +1,21 @@
-# EcoAIRE technical and scientific verification receipts — R4 / R3 / R2
+# EcoAIRE technical and scientific verification receipts — R5 / R4 / R3 / R2
+
+## R5 research extension — long-run external data and source-version controls (12 December 2026)
+
+**This is additional scientific context, not a fourth selected case or a changed H/O/C/E.** The three fully inspected published articles and the <600-word submission methodology are unchanged. [R5 critical review](R5_EXTERNAL_VALIDITY_AND_SOURCE_VERSIONS.md).
+
+| Gate | Scientific / technical status | Evidence, limitations |
+| --- | --- | --- |
+| Taylor thesis: original full source | VERIFIED (thesis) | 94-page original 2010 MSc dissertation from University of Waikato, SHA-256 `85a80cb7a2e9aaf5f366786077b1ac88850211407f9ba5327652e64ad16ef5bb`. Original printed p.39 (physical p.48), Table4 p.42 (physical p.51), Figure17 p.54 (physical p.63), plus Methods/Results; two pages visually inspected. |
+| Taylor & Duggan 2012 journal: final-paper parity | **HOLD** | Published abstract gives mean seeded richness **3.8** vs controls **2.6** at month12; thesis gives **4.6** vs **2.6**. Different source versions; exact final published 2012 PDF unavailable, so no assertion of reason or article-page replication. Eight controls and nine treatments received introductions in thesis, rather than all 20 tanks. |
+| Calvo 2025 original Zenodo ZIP | VERIFIED | [DOI](https://doi.org/10.5281/zenodo.14983664); size **57,283 bytes**, SHA-256 `99412e87dabe15de23a5539c3e96755cfc5f42e1f9d66d4b4bb48321580e3643`, MD5 `f7e218f2f8d01aef66c11bf53b4c1d18`; CC BY 4.0. Contains exactly two Excel data tables. Originals remain unmodified and are **not redistributed**. |
+| Full raw external data audit | VERIFIED (descriptive data only) | `python3 scripts/audit_calvo2025_context.py --zenodo-zip ORIGINAL.zip`: original ZIP and two workbook SHA checks, **96 tanks/288 taxon rows**, 3 taxa per tank, sums match total added-colonizer biomass and total biomass identities, balanced **2 sites × 12 nitrogen levels × 2 resident conditions × 2 replicate tanks**. **288 species rows are not 288 independent tanks**. |
+| Site-specific measured biomass | VERIFIED descriptive, **not original model** | Deposited final added-colonizer biomass (includes *native* `T. latifolia`): mean **ESGR** 499.567 g/m² without residents vs 26.629 with residents (**94.67%** reduction); **UMBS** 1100.707 vs 324.920 (**70.48%** reduction). Over 12 N levels, per-level resident-minus-control mean negative 12/12 ESGR and 11/12 UMBS. Only high-N UMBS N=45 has positive difference, with two tanks per condition; do **not** infer reversal, causal threshold or p-value. |
+| Calvo 2025 publisher inference / full paper | **NOT REPRODUCED / FULL JOURNAL PDF UNVERIFIED** | PubMed/publisher abstract reports 5 growing seasons, 2 sites and contextual site×N differences; original Zenodo final biomass is available. No article-specific fitted statistical model, per-season trajectory or numerical confidence band was recreated. |
+| Public app and source deployment | **PENDING R5 release verification** | No application design/code changes proposed. R5 report and source-audit script should be checked on the publicly deployed exact SHA, and a public app smoke test should confirm primary three remained unchanged. |
+| External independent scientist and TIB application submission | **NOT RUN / NOT SENT** | Internal hostile source checks do not constitute an independent ecological review. Employer submission requires applicant authorization. |
+
+---
 
 ## R3 multi-pass research — pre-deployment verification (11 December 2026)
 
