@@ -14,6 +14,7 @@ import argparse
 import collections
 import hashlib
 import io
+import math
 import pathlib
 import re
 import statistics
@@ -227,6 +228,76 @@ def main():
               "2 tanks per group (descriptive only)")
     print("R6_TAXON_GUARD_PASS: unpooled taxa preserve native-vs-introduced "
           "distinction and exact aggregate reconciliation")
+    # R7 outcome audit: final biomass is a two-part observable,
+    # P(measured biomass > 0) * E(measured biomass | > 0).
+    # It is NOT directly the probability of ever establishing; the study's
+    # supplied dataset is a single final-harvest table, not a time series.
+    # The cutoffs below are illustrative threshold SENSITIVITY values,
+    # NOT documented measurement detection limits.
+    thresholds = (0.0, 0.1, 1.0, 10.0)
+    combined = {}
+    for site in ("ESGR", "UMBS"):
+        for condition in ("No residents", "Residents"):
+            eligible = [
+                r for r in tanks
+                if r["Site"] == site and r["Competition"] == condition
+            ]
+            assert len(eligible) == 24
+            alien_hybrid = [
+                by_tank[(r["Site"], int(r["Tank"]))]["TYAN"]
+                + by_tank[(r["Site"], int(r["Tank"]))]["TYGL"]
+                for r in eligible
+            ]
+            all_three = [
+                r["Inv_DW_m2"]
+                for r in eligible
+            ]
+            assert all(math.isfinite(y) and y >= 0 for y in alien_hybrid)
+            positive = [y for y in alien_hybrid if y > 0]
+            npos = len(positive)
+            prevalence = npos / len(alien_hybrid)
+            conditional_mean = statistics.mean(positive) if positive else 0.0
+            unconditional_mean = statistics.mean(alien_hybrid)
+            assert abs(unconditional_mean - prevalence * conditional_mean) < 1e-8
+            native_only = sum(
+                everything > 0 and alien == 0
+                for everything, alien in zip(all_three, alien_hybrid)
+            )
+            threshold_counts = [
+                (limit, sum(v > limit for v in alien_hybrid))
+                for limit in thresholds
+            ]
+            combined[(site, condition)] = (
+                prevalence, conditional_mean, unconditional_mean, native_only
+            )
+            print(
+                f"R7_TWO_PART {site} {condition}: "
+                f"final-positive={npos}/24; native-only-final-positive={native_only}/24; "
+                f"mean-all={unconditional_mean:.3f}; "
+                f"mean-given-positive={conditional_mean:.3f} g/m²; "
+                f"thresholds={threshold_counts}"
+            )
+        control = combined[(site, "No residents")]
+        exposed = combined[(site, "Residents")]
+        assert control[0] > 0 and control[1] > 0 and control[2] > 0
+        presence_ratio = exposed[0] / control[0]
+        positive_size_ratio = exposed[1] / control[1]
+        mean_ratio = exposed[2] / control[2]
+        assert abs(presence_ratio * positive_size_ratio - mean_ratio) < 1e-12
+        print(
+            f"R7_TWO_PART_FACTORIZATION {site}: "
+            f"positive-share-ratio={presence_ratio:.4f}; "
+            f"conditional-size-ratio={positive_size_ratio:.4f}; "
+            f"mean-ratio={mean_ratio:.4f}; "
+            "ARITHMETIC_ONLY, NOT causal mediation"
+        )
+    assert combined[("ESGR", "Residents")][0] == 3 / 24
+    assert combined[("UMBS", "Residents")][0] == 19 / 24
+    assert combined[("UMBS", "Residents")][3] == 2
+    assert combined[("ESGR", "Residents")][3] == 0
+    print("R7_TWO_PART_AUDIT_PASS: final-positive and conditional biomass "
+          "separated; 2 UMBS tanks are native-only positives among the "
+          "original three added-colonizer taxa.")
     print("INTERPRETATION: descriptive final biomass only; NO source mixed-model re-fit, "
           "NO p-value, NO native-richness treatment effect, NO generalization to all freshwater.")
     print("CALVO_2025_CONTEXT_AUDIT_PASS")

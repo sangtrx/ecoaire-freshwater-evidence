@@ -1,4 +1,21 @@
-# EcoAIRE technical and scientific verification receipts — R6 / R5 / R4 / R3 / R2
+# EcoAIRE technical and scientific verification receipts — R7 / R6 / R5 / R4 / R3 / R2
+
+## R7 — source-grounded two-part final-biomass sensitivity (12 December 2026)
+
+**Scientific scope:** This is a secondary external-data check, **not a fourth selected case**. No change to the three original H/O/C/E studies, the live application, or its one-page methodology. Internal audit only; **independent qualified ecological scientific review NOT RUN**. [Detailed R7 critique](R7_TWO_PART_OUTCOME_VALIDITY.md).
+
+| Gate | State | Verified evidence and inference boundary |
+| --- | --- | --- |
+| Original Calvo 2025 deposited ZIP and Excel provenance | **PASS** | SHA-confirmed 57,283-B Zenodo ZIP `99412e87dabe15de23a5539c3e96755cfc5f42e1f9d66d4b4bb48321580e3643`, both original XLSX file hashes, **96 tanks / 288 nested taxon rows**, balanced 2 sites × 12 N levels × 2 resident conditions × 2 tanks, exact repeated biomass accounting per original tank. Source files unchanged. |
+| Target status, nesting and outcome definition | **PASS / qualified interpretation** | Only `TYAN+TYGL` (non-native *T. angustifolia* + invasive hybrid *T. × glauca*). Original `Inv_DW_m2` also includes native `TYLA`; taxon code crosswalk inferred from source abbreviations and publisher abstract, detailed codebook not independently recovered. `Y>0` is **positive final biomass**, not evidence of never/ever establishing. |
+| Two-part outcome identity | **PASS (original data arithmetic)** | ESGR residents **3/24** positive vs bare **24/24**; resident all-tank mean **6.417** g/m², conditional-positive mean **51.339**. UMBS residents **19/24** vs bare **24/24**; resident mean **244.715**, positive mean **309.113**. Directly verified `mean(Y)=P(Y>0)×mean(Y|Y>0)` to 1e−8 for four site×group cells; positive-share×positive-size ratios equal overall mean ratios to 1e−12. |
+| Native-only final-positive misclassification | **PASS (accounting)** | UMBS residents all three added-colonizer taxa positive **21/24**, while non-native-plus-hybrid positive only **19/24**: the difference is **2 tanks positive solely due to native TYLA**. ESGR resident native-only added-colonizer positive count **0**. |
+| Sensitivity to arbitrary positive threshold | **PASS (descriptive only)** | ESGR residents `Y>0`: **3/24**, `Y>0.1/1/10`: **2/24**; UMBS residents `Y>0/0.1/1`: **19/24**, `Y>10`: **16/24**. No verified original limit of detection: alternative cutoffs must **not** be portrayed as journal definitions. |
+| Source access recheck | **PARTIAL / HOLD** | Published Sperfeld 2010 and Taylor & Duggan 2012 final Springer full-text remain closed (OpenAlex/Semantic Scholar and direct Springer URL returned HTML rather than original PDF); a 2025 Calvo author manuscript is indexed at Michigan DeepBlue but the actual file returned HTTP **403**, so its full Methods and model were NOT inspected. No invented final-PDF parity. |
+| Primary H/O/C/E and public deployment | **PENDING until R7 exact Pages check** | Selected three original PDFs, 21 source pins and 5 original Petruzzella supplementary figures require regression check, and new R7 code/docs need exact public SHA readback and public browser smoke test. App code and evidence matrix unchanged. |
+| Inferential causality and independent scientific review | **HOLD** | Post-treatment conditioning on positivity creates selection bias; final zeros do not identify initial establishment failure. Not authors' fitted model, no unsupported p-values, no independent external review. Final screening email NOT SENT. |
+
+---
 
 ## R6 — taxon-specific endpoint and pooling falsification (12 December 2026)
 

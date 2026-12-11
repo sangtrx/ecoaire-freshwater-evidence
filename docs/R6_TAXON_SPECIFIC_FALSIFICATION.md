@@ -1,5 +1,7 @@
 # R6 — Taxon-specific falsification of a pooled biotic-resistance claim
 
+**R7 addendum:** [original-data two-part outcome audit](R7_TWO_PART_OUTCOME_VALIDITY.md) separates positive final biomass from mean biomass among the final-positive tanks; `Y=0` at final harvest cannot prove initial establishment failed, and conditional means do not identify causal growth effects.
+
 **TIB EcoAIRE Ref. 44/2026 | 12 December 2026 (ICT).** This is **internal source-based research**, not an independent qualified scientific review. It **does not change** the three papers in the public H/O/C/E application (Lennon 2003, Dzialowski 2007, Petruzzella 2018), or its one-page methodology.
 
 ## Decision
