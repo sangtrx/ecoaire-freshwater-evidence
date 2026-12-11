@@ -1,23 +1,44 @@
-# Actual deployment / verification receipt
+# EcoAIRE technical and scientific verification receipt — R2
 
-Project: TIB EcoAIRE 44/2026. Observed: 11 Dec 2026, BigLinux epic.
-Public app: https://sangtruong.me/ecoaire-freshwater-evidence/
-Public code: https://github.com/sangtrx/ecoaire-freshwater-evidence
+**Target repository:** https://github.com/sangtrx/ecoaire-freshwater-evidence
+**Public GitHub Pages:** https://sangtruong.me/ecoaire-freshwater-evidence/
+**Owning issue:** https://github.com/sangtrx/sang-workspace/issues/2455
+**Screening deadline:** 31 December 2026, 23:59 CET.
+**Final screening email:** NOT SENT; requires explicit applicant authorization.
 
-| Gate | Status | Observed evidence |
+## Scientific/source gates (independent of app tests)
+
+| Gate | State | Measured evidence |
 | --- | --- | --- |
-| Original Hi Knowledge & selected expert workbook | PASS | Downloaded original hypothesis network JSON and expert-annotated BR Excel. Selection rows 94, 56, 71. Workbook SHA-256 retained in data. |
-| Primary scientific source identification | PASS with qualification | Lennon (2003), Dzialowski (2007) author-hosted original PDFs downloaded and printed page/figures inspected. Gu (2014) original publisher full-text inspected via indexed full PDF, but raw host download blocked HTTP 403; no local hash for Gu. |
-| H/O/C/E coverage | PASS (structural, not scientific external audit) | `python3 scripts/check_evidence.py` validates three paper records, 4 populated facets, source pins, selected workbook rows, disclosure and method length (377 words). |
-| Scientific adversarial review | INTERNAL ONLY | docs/RESEARCH.md identifies and limits all key causal and ecological inferences; independent scientist/provider review NOT RUN. |
-| JavaScript static check | PASS | `node --check app.js` |
-| GitHub Pages build and static delivery | PASS | GitHub Pages API status `built`; live HTTPS HTML, CSS, JS and evidence JSON all HTTP 200. |
-| Deployed interactive Chrome 150 | PASS | New temp CDP tab at actual public site: renders 3 studies, switches O (6 pins) and E (6 pins), meaning tab, Gu-only filter (2 pins), expands cautions (4), no uncaught JS exceptions. Temporary tab closed. |
-| Responsive UI | PASS (390px) | Chrome device emulation: inner width 390px, document scroll width 390px. Actual desktop/mobile screenshots captured from deployed page. |
-| Every external paper URL accessible | PARTIAL | Author-hosted Lennon and Dzialowski original PDFs and Hi-K Excel HTTP 200. Publisher Gu (2014) PDF/DOI returns HTTP 403 from verification host; likely publisher/network access controls. |
-| Human or independent scientific referee approval | NOT RUN | No external independent scientific reviewer; no claim of one. |
-| Applicant final submission email | NOT SENT | Explicit owner approval required, email body only repository URL. |
+| Original Hi-Knowledge BR hypothesis and expert workbook | PASS | Original network JSON and 72,777-byte expert BR workbook downloaded; original SHA-256 recorded; workbook selects Lennon row 94 (Questioned), Dzialowski row 56 (Supported); Petruzzella 2018 *has no historical expert label*. |
+| Full original scientific papers | PASS (source material) | Original author-hosted Lennon 2003 and Dzialowski 2007 PDFs, original publisher-hosted Petruzzella 2018 PDF, bytes downloaded and original SHA-256 matched. Distinct taxa and freshwater experimental designs. |
+| DOI/title/author metadata | PASS | Three original paper DOIs and title/author/journal records cross-checked with Crossref metadata. |
+| Source location pins | PASS | `python3 scripts/check_source_pins.py --pdf-dir <original-pdf-folder>`: 20/20 original-source excerpt anchors matched **the documented PDF page** and file SHA-256. Negative test changed Dzialowski 2007 establishment source to wrong page 6 and correctly emitted `PIN_FAIL` (exit 3). Checks citation placement, **not** scientific inference. |
+| Original empirical statistical claims | PARTIAL | Paper-reported `p`, `F`, `χ²` summarized against visible original article figures and text; raw experiment-level measurements unavailable for independent model replication. |
+| Gu 2014 historical candidate | SCREENED OUT | Published five-site mean-catch summaries gave slope +0.101713 and `R²=0.800214` under **ratio-of-means** regression vs original reported negative `R²=0.988` using unavailable aggregation. This difference is **not proof of a publication error**. Detailed reproducibility and limitations in `docs/CANDIDATE_AUDIT.md`. |
+| Internal hostile scientific review | COMPLETED, NOT INDEPENDENT | `docs/RESEARCH.md`: nutrients versus richness; resident richness/biomass confounding; identity/functional-group mechanism; detection vs population establishment vs fragment rooting; no unsupported general causal estimate. |
+| Independent scientific referee/second-author review | NOT RUN | No external expert scientific approval is claimed. |
 
-The result is a three-study *interpretive comparison*, not independent causal identification. The 2003 experiment randomized nutrient supply, not richness; the 2007 experiment changed native richness and biomass together; the 2014 paper investigates an already-established fish, not prevention of colonization, with nested tank structure and field-catch confounding.
+## Software and user-journey gates
 
-Raw copyrighted journal PDFs and private employer invitation are not published. Source annotations are paraphrased and original sources linked. No backend, actions, or paid services used.
+| Gate | State | Evidence |
+| --- | --- | --- |
+| Data schema and controlled caveats | PASS | `python3 scripts/check_evidence.py`: three selected original studies, four nonempty H/O/C/E facets each, 20 page-verified pins, no historical label fabricated for 2018, one-page methodology (405 words), truthful AI disclosure. |
+| JavaScript syntax | PASS | `node --check app.js` on BigLinux. |
+| Local real-browser interactions | PASS | Chrome 150 from temporary dedicated CDP tab on BigLinux, HTTP-served working tree: three cards `2003/2007/2018`, accurate “Not coded” for 2018, H/O/C/E transitions with 3/6/3/8 source pins, measurement/meaning switching, Petruzzella E-only 4 linked original PDF sources. Mobile 390 and 320 px with 0 horizontal overflow; 0 uncaught JS exceptions; tab closed. |
+| Public R2 GitHub Pages latest build | NOT RUN | Must verify new exact commit is `built`, all static files return HTTP 200, and deployed real browser interactions before this can become PASS. |
+| Public R2 desktop/mobile screenshots | NOT RUN | Must capture from the actual R2 deployed website, replace previous R1 files and visually inspect. |
+| All original external sources reachable from verifier | PASS (current checks) | Original author-hosted Lennon and Dzialowski PDFs, Frontiers original Petruzzella PDF, and Hi-Knowledge workbook each returned HTTP 200 with appropriate PDF/ZIP signatures. Does not promise reachability for users on every network. |
+| Final applicant submission email | NOT SENT | Owner authorization is mandatory; email body must contain **only** the public GitHub repository link. |
+
+### Reproducibility
+
+```sh
+python3 scripts/check_evidence.py
+python3 scripts/audit_gu2014_site_summaries.py
+python3 scripts/check_source_pins.py --pdf-dir /path/to/three-original-pdfs
+node --check app.js
+python3 -m http.server 8000
+```
+
+The original protected employer invitation is not copied to the repository, and published journal PDFs are **linked rather than republished**. An anchored excerpt in a PDF does not independently verify ecological causal inference. No backend, paid cloud service, GitHub Actions or hosted CI was used for these checks.

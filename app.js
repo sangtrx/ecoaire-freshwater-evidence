@@ -33,12 +33,13 @@
     card.append(el("p","facet-text",study[state.facet]));
     const dual=el("div","dual-label");
     const code=el("div","source-tag");
-    code.append(document.createTextNode("Expert-annotated: "));
-    const strong=el("strong","",study.expert.label+" · Excel row "+study.expert.row);
+    code.append(document.createTextNode("Hi-K expert coding: "));
+    const historical=Number.isInteger(study.expert.row)?(study.expert.label+" · Excel row "+study.expert.row):"Not coded in historical sheet (2018 paper)";
+    const strong=el("strong","",historical);
     code.append(strong);
     dual.append(code);
     const adjudication=el("div","current-reading "+study.directionClass);
-    adjudication.append(el("span","dot "+study.directionClass),el("span","", "Current reading: "+study.direction));
+    adjudication.append(el("span","dot "+study.directionClass),el("span","", "Our evidence assessment ("+study.evidence_label+"): "+study.direction));
     dual.append(adjudication);
     card.append(dual);
     const details=el("details","card-details");
@@ -73,19 +74,19 @@
     const content=state.axis==="measurement"?[
       {title:"01 / Nutrient gradient",heading:"Shannon diversity & detection",body:"Lennon (2003): nutrients are experimentally assigned; native diversity, biomass and identity are measured; invader presence is a repeated-sample endpoint."},
       {title:"02 / Food-web depletion",heading:"Community richness & establishment",body:"Dzialowski (2007): native food-web treatments change both richness and biomass; establishment requires final density above the initial inoculation."},
-      {title:"03 / Fish richness",heading:"Catch dominance & growth",body:"Gu (2014): field catch-mass ratios and two-week tilapia growth; the experimental 1–5 species include the invader itself."}
+      {title:"03 / Plant assemblage",heading:"Rooting & short-term growth",body:"Petruzzella (2018): native richness 0/1/2/4, rooted and non-rooted identities; invader fragment root formation, biomass and relative growth rate."}
     ]:[
-      {title:"01 / Conditional test",heading:"Trophic-state mechanism",body:"Lennon (2003) mainly predicts a nutrient effect on an invasion attempt. Biotic resistance appears as an explanation via associated diversity and species composition."},
-      {title:"02 / Establishment barrier",heading:"Resident-community resistance",body:"Dzialowski (2007) directly asks if a better populated resident food web prevents an introduced zooplankter from persisting and increasing."},
-      {title:"03 / Extended meaning",heading:"After establishment",body:"Gu (2014) explicitly shifts to whether native diversity constrains an invader that is already established, rather than whether it can establish."}
+      {title:"01 / Primary proposition",heading:"Nutrient hypothesis ≠ a richness experiment",body:"Lennon (2003) primarily tests nutrient-driven invasibility. Native diversity and species composition offer a secondary biotic-resistance interpretation, not an assigned richness effect."},
+      {title:"02 / Expanded mechanism",heading:"Resident food web vs biodiversity per se",body:"Dzialowski (2007) tests the protective effect of intact native food webs. Because richness and biomass change together, the community-level result is broader than a species-count causal claim."},
+      {title:"03 / Mechanistic interpretation",heading:"Richness, composition and limiting similarity",body:"Petruzzella (2018) directly tests native-plant assemblages, but attributes important resistance to rooted species identity and productivity as well as richness. It is not an isolated diversity-count experiment."}
     ];
     content.forEach((row)=>{
       const item=el("article","axis-item");
       item.append(el("span","",row.title),el("h3","",row.heading),el("p","",row.body));root.append(item);
     });
     root.append(el("p","axis-conclusion",state.axis==="measurement"
-      ?"Measurement differences: diversity indices, food-web composition, establishment threshold, relative catch, and fish growth are not interchangeable outcomes."
-      :"Meaning difference: prevention of establishment (2003/2007) vs containment of an already established invader (2014). The original Hi-K wording does not prescribe one shared operational endpoint."));
+      ?"Measurement differences: native Shannon diversity, zooplankton richness/biomass, and aquatic plant functional-group identity are distinct exposures; presence, animal establishment, root formation and plant growth are different endpoints."
+      :"Interpretive differences: the shared Hi-K claim concerns biodiversity resisting invaders. Lennon primarily tests nutrients; Dzialowski implicates native food-web biomass/structure; Petruzzella tests richness with functional identity. A changed success metric is an operationalization change, not by itself a new hypothesis."));
     document.querySelectorAll("[data-axis]").forEach((button)=>{
       const active=button.dataset.axis===state.axis;
       button.classList.toggle("is-active",active);

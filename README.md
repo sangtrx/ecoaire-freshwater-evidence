@@ -1,44 +1,59 @@
-# EcoAIRE · Freshwater evidence explorer
+# EcoAIRE · Freshwater biotic-resistance evidence explorer
 
-**TIB candidate screening task · Ref. 44/2026.** A small, reproducible comparison of three original freshwater studies under the Hi-Knowledge **biotic resistance hypothesis**. This is independent applicant research work, not an official TIB/Hi-K app.
+**TIB candidate screening exercise · Ref. 44/2026.** An evidence-traceable comparison of **three original freshwater ecology experiments** grounded in the [Hi-Knowledge Invasion Biology hypothesis network](https://v2020.hi-knowledge.org/invasion-biology/). Applicant-produced work, not an official TIB or Hi-Knowledge product.
 
-**Live app:** https://sangtruong.me/ecoaire-freshwater-evidence/ — public GitHub Pages, verified in deployed Chrome 150.
+**Public interactive application:** **https://sangtruong.me/ecoaire-freshwater-evidence/**
 
-## What is being compared
+## Research question and selected publications
 
-- Lennon, Smith & Dzialowski (2003). *Invasibility of plankton food webs along a trophic state gradient*. Oikos 103:191–203. DOI [10.1034/j.1600-0706.2003.12260.x](https://doi.org/10.1034/j.1600-0706.2003.12260.x).
-- Dzialowski, Lennon & Smith (2007). *Food web structure provides biotic resistance against plankton invasion attempts*. Biological Invasions 9:257–267. DOI [10.1007/s10530-006-9030-8](https://doi.org/10.1007/s10530-006-9030-8).
-- Gu et al. (2014). *Species diversity defends against the invasion of Nile tilapia (Oreochromis niloticus)*. Knowledge and Management of Aquatic Ecosystems 414:07. DOI [10.1051/kmae/2014018](https://doi.org/10.1051/kmae/2014018).
+How do freshwater studies differ in what they mean by biotic resistance, what they experimentally change, and what observed outcome counts as a successful invasion?
 
-### Research provenance
+1. **Lennon, Smith & Dzialowski (2003).** *Invasibility of plankton food webs along a trophic state gradient*. **Oikos 103:191–203**. [DOI](https://doi.org/10.1034/j.1600-0706.2003.12260.x) · [Original author-hosted PDF](https://lennonlab.github.io/assets/publications/Lennon_etal_2003.pdf). Nutrients manipulated; native biodiversity observed. Expert Excel row **94: Questioned**.
+2. **Dzialowski, Lennon & Smith (2007).** *Food web structure provides biotic resistance against plankton invasion attempts*. **Biological Invasions 9:257–267**. [DOI](https://doi.org/10.1007/s10530-006-9030-8) · [Original author-hosted PDF](https://lennonlab.github.io/assets/publications/Dzialowski_etal_2007.pdf). Native zooplankton manipulated; defined population persistence/increase. Expert Excel row **56: Supported**.
+3. **Petruzzella, Manschot, van Leeuwen, Grutters & Bakker (2018).** *Mechanisms of Invasion Resistance of Aquatic Plant Communities*. **Frontiers in Plant Science 9:134**. [DOI](https://doi.org/10.3389/fpls.2018.00134) · [Original open-access publisher PDF](https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2018.00134/pdf). Native submerged-plant richness/functional identity manipulated; alien fragment rooting and growth measured. **Not coded in the original expert workbook** (2018 publication).
 
-- Original Hi Knowledge hypothesis network: https://v2020.hi-knowledge.org/invasion-biology/
-- Original expert-annotated sheet: https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Biotic_resistance.xlsx ; selected rows **94, 56, 71**.
-- Research/evidence: [data/evidence.json](data/evidence.json) (authored paraphrases and precise source pins); [data/hi_knowledge_annotations.csv](data/hi_knowledge_annotations.csv) (selected expert-indexed entries); [docs/RESEARCH.md](docs/RESEARCH.md) (hostile internal scientific review); [docs/METHODOLOGY.md](docs/METHODOLOGY.md) (one-page methods).
+**Core inference:** A detected invader (2003), an animal population persisting above its initial density (2007), and an alien plant fragment forming roots/growing (2018) are *not the same outcome*. Evidence supportive of community-level biotic resistance does not uniquely identify native species richness as the cause. The original Hi-Knowledge historical coding is visibly separated from our own qualified interpretations.
 
-**Critical distinction:** 2003 and 2007 explore introduced zooplankton establishment; 2014 measures growth/catch of *already established* tilapia. None of these three isolates a universal causal effect of species count. Historical expert labels are *not* a substitute for source-based adjudication.
+## What the app does
 
-### Interface screenshots
+Choose **H (Hypothesis), O (Operationalization), C (Context), or E (Evidence)** to compare three papers side by side. Each card shows source-linked original PDF page/section/figure pins, historical annotation status and critical limitations. The **Measurement / Meaning** view explains which differences are changes in metric versus changes in the biological success criterion. Filter reference pins by publication in **Sources**. Designed for desktop and mobile, keyboard and screen-reader accessible.
+
+### Screenshots — captured from the deployed GitHub Pages site
 
 ![Desktop three-study comparison](screenshots/desktop-comparison.png)
 
 ![Mobile evidence comparison](screenshots/mobile-comparison.png)
 
-### Run locally and reproduce
+## Sources, extracted material and reproducibility
+
+- Official Hi-Knowledge [network](https://v2020.hi-knowledge.org/invasion-biology/) and [expert-annotated Excel](https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Biotic_resistance.xlsx).
+- [Structured original-paper H/O/C/E source pins](data/evidence.json), [selected historical Excel entries](data/hi_knowledge_annotations.csv), and [source-grounded scientific review](docs/RESEARCH.md).
+- [One-page methodology](docs/METHODOLOGY.md), [excluded Gu (2014) candidate audit](docs/CANDIDATE_AUDIT.md) with [published aggregate site numbers](data/gu2014_published_site_aggregates.csv) and a bounded numerical consistency script.
+- [Independent-of-browser source-pin validator](scripts/check_source_pins.py) confirms exact original downloaded PDF checksums **and** 20 anchored page excerpts. [QA receipt](docs/QA.md) records technical deployment checks separately from scientific-review status.
+- Complete original copyrighted journal PDFs and the private employer invitation are **not** published, only linked. Our own extracted notes, selected worksheet metadata and scripts are provided.
+
+### Run locally — no build process
 
 ```sh
 python3 -m http.server 8000
-# Browse to http://localhost:8000/
+# Open http://localhost:8000/
 python3 scripts/check_evidence.py
-node --check app.js  # optional JavaScript syntax check
+python3 scripts/audit_gu2014_site_summaries.py
+node --check app.js  # optional, if Node is installed
 ```
 
-Click H/O/C/E to explore each paper's hypothesis, variables, context and result; switch *Measurement differences / Meaning differences* and filter original-source pins using the **Sources** dropdown. Expand the critical limitations under each paper.
+To independently validate source anchor positions, separately retrieve the three original PDFs into a folder using the original links above, naming them `Lennon_2003_Oikos.pdf`, `Dzialowski_2007_BiologicalInvasions.pdf` and `Petruzzella_2018_Frontiers.pdf` (the source hashes are in `data/evidence.json`), install the `pdftotext` utility from Poppler, then run:
 
-Only plain HTML/CSS/JavaScript and UTF-8 JSON/CSV are needed: no dependencies, backend, paid API or GitHub Actions. Source PDFs and the expert workbook are linked, not redistributed. The processed research evidence and citation pins are in [data/evidence.json](data/evidence.json); see the [one-page methodology](docs/METHODOLOGY.md), [internal hostile science review](docs/RESEARCH.md) and [deployed UI verification](docs/QA.md).
+```sh
+python3 scripts/check_source_pins.py --pdf-dir /path/to/original-pdfs
+```
 
-**External source accessibility:** Publisher-hosted Gu (2014) PDF and DOI returned HTTP 403 to BigLinux automated retrieval although its original full published content was inspected via a full-text index. We cannot mark all off-site links as accessible from every network and do not mirror copyrighted PDFs.
+No dependencies are needed for the app: static HTML, CSS, JavaScript and JSON, served as GitHub Pages from public `main`. No backend, paid service, GitHub Actions, trackers or API keys.
 
-### AI-assisted tools disclosure (mandatory)
+## Review limits
 
-**ChatGPT (OpenAI GPT-6)** was used to discover sources, inspect and compare full scientific papers and the expert-annotated workbook, draft the H/O/C/E matrix and adversarial scientific critique, and write/assist with code and documentation. Python standard-library scripts, PDF text extraction, and GitHub CLI were used for deterministic retrieval and verification. All claims are presented with source URLs and specific page/section/figure pins; source-grounding does not guarantee scientific correctness. **No external independent scientific or human review is claimed.** Final scientific and submission approval remains with the applicant.
+The source document, its experimental design and reported statistics have been checked, but **underlying experiment-level data were not available for independent statistical re-estimation**. The 2003 study randomized nutrients rather than diversity; the 2007 study altered richness and biomass together; the 2018 study's 12 assemblages combine richness with plant identity. Historical expert codes are not causal proof. **No independent scientist or externally commissioned reviewer has approved this submission.** Applicant review and explicit final email approval are outstanding.
+
+## AI-assisted tools disclosure (required)
+
+**ChatGPT (OpenAI GPT-6)** assisted with source discovery, original-paper reading and annotation, critical scientific review, drafting the H/O/C/E comparison, code and documentation, and identifying discrepancies requiring checks. Python standard-library scripts, Poppler PDF extraction, Crossref metadata lookup, Git/GitHub CLI, and real Chrome browser interaction were used for deterministic or UI verification. AI-assisted text is **not** represented as author-verified raw scientific measurements, and no independent human or external-model scientific review is claimed. The applicant is responsible for final validation and submission.

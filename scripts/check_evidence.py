@@ -1,28 +1,35 @@
 #!/usr/bin/env python3
-"""Stdlib-only reproducibility and semantic guardrails for the original-paper matrix."""
-import json, pathlib, re, csv
+"""Fail-closed structural and provenance checks (scientific inference reviewed separately)."""
+import csv,json,pathlib,re
 root=pathlib.Path(__file__).resolve().parents[1]
-d=json.loads((root/'data/evidence.json').read_text())
-assert d['hypothesis']['id']=='BR'
-assert len(d['studies'])==3 and {s['id'] for s in d['studies']}=={'lennon2003','dzialowski2007','gu2014'}
-assert {s['expert']['row'] for s in d['studies']}=={56,71,94}
-assert all(s['doi'].startswith('10.') and s['pdf'].startswith('https://') for s in d['studies'])
-for s in d['studies']:
- for facet in 'HOCE':
-  assert s[facet].strip(), (s['id'],facet)
-  assert any(x['facet']==facet for x in s['pins']), (s['id'],'unpinned',facet)
- for p in s['pins']:
-  assert p['id'].strip() and p['page']>=1 and p['printed'] and p['section'] and p['locator']
- assert all('richness' in s['H'].lower()+s['O'].lower()+s['C'].lower()+s['E'].lower() for _ in [0]), s['id']
-assert 'including nile tilapia' in next(x for x in d['studies'] if x['id']=='gu2014')['O'].lower()
-assert 'not independently randomized' in next(x for x in d['studies'] if x['id']=='lennon2003')['C']
-assert 'biomass and richness jointly changed' in next(x for x in d['studies'] if x['id']=='dzialowski2007')['E']
-rows=list(csv.DictReader((root/'data/hi_knowledge_annotations.csv').open()))
-assert len(rows)==3
-assert {int(r['excel_row']) for r in rows}=={56,71,94}
-methods=(root/'docs/METHODOLOGY.md').read_text()
-assert len(re.findall(r'\b[\w-]+\b', methods))<650, 'Methodology longer than one-page budget'
-README=(root/'README.md').read_text()
-assert 'AI-assisted tools disclosure' in README and 'ChatGPT' in README
-assert 'no independent reviewer has run' in (root/'docs/RESEARCH.md').read_text().lower()
-print('DATA_SCHEMA_PASS: 3 papers x 4 facets, DOI/source pins, expert rows, no unqualified causality; one-page methodology',len(re.findall(r'\b[\w-]+\b',methods)),'words')
+d=json.loads((root/"data/evidence.json").read_text())
+studies=d["studies"]
+assert d["hypothesis"]["id"]=="BR"
+assert len(studies)==3 and {s["id"] for s in studies}=={"lennon2003","dzialowski2007","petruzzella2018"}
+assert len({s["doi"] for s in studies})==3
+assert all(s["doi"].startswith("10.") and s["pdf"].startswith("https://") for s in studies)
+assert all(s["evidence_label"] in {"supports","contradicts","neutral"} for s in studies)
+ids=set()
+for s in studies:
+ assert s["H"].strip() and s["O"].strip() and s["C"].strip() and s["E"].strip()
+ assert len(s["caveats"])>=3
+ for facet in "HOCE":assert any(x["facet"]==facet for x in s["pins"]),(s["id"],facet)
+ for p in s["pins"]:
+  assert p["id"] not in ids and p["page"]>=1 and p["needle"] and p["printed"] and p["locator"] and p["section"]
+  ids.add(p["id"])
+assert {s["expert"]["row"] for s in studies if s["expert"]["row"] is not None}=={56,94}
+new=next(s for s in studies if s["id"]=="petruzzella2018")
+assert new["expert"]["row"] is None and new["expert"]["label"] is None
+assert "root formation" in new["E"].lower() and "72" in new["O"]
+assert "nutrient" in studies[0]["H"].lower() and studies[0]["evidence_label"]=="neutral"
+assert "richness" in studies[1]["E"].lower() and "biomass" in studies[1]["E"].lower()
+rows=list(csv.DictReader((root/"data/hi_knowledge_annotations.csv").open(newline="")))
+assert {int(r["excel_row"]) for r in rows if r["selection_status"]=="selected"}=={56,94}
+assert [r["study_id"] for r in rows if r["selection_status"]!="selected"]==["gu2014"]
+method=(root/"docs/METHODOLOGY.md").read_text()
+words=len(re.findall(r"\b[\w-]+\b",method))
+assert words<600,f'methodology exceeds one-page word budget: {words}'
+readme=(root/"README.md").read_text()
+assert "AI-assisted tools disclosure" in readme and "ChatGPT" in readme
+assert "independent scientific review NOT RUN" in (root/"docs/RESEARCH.md").read_text()
+print(f'STRUCTURAL_PASS: {len(studies)} studies × 4 H/O/C/E facets, {len(ids)} exact source pins, selected expert rows 56/94; methods {words} words')
