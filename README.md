@@ -2,7 +2,7 @@
 
 **TIB candidate screening task · Ref. 44/2026.** A small, reproducible comparison of three original freshwater studies under the Hi-Knowledge **biotic resistance hypothesis**. This is independent applicant research work, not an official TIB/Hi-K app.
 
-**Live app:** Deployment pending local and real-site verification (this line must be replaced after GitHub Pages succeeds; do not treat as working URL).
+**Live app:** https://sangtruong.me/ecoaire-freshwater-evidence/ — public GitHub Pages, verified in deployed Chrome 150.
 
 ## What is being compared
 
@@ -18,9 +18,26 @@
 
 **Critical distinction:** 2003 and 2007 explore introduced zooplankton establishment; 2014 measures growth/catch of *already established* tilapia. None of these three isolates a universal causal effect of species count. Historical expert labels are *not* a substitute for source-based adjudication.
 
-### Reproducibility
+### Interface screenshots
 
-At this Phase 1 milestone, all data files are plain UTF-8 JSON/CSV; Python standard-library validation is in `scripts/check_evidence.py`. The original papers and expert workbook remain accessible at their source URLs; copyright-protected PDFs are not mirrored here. No backend, paid API, or framework. The actual app/Pages deployment and screenshots will be added at subsequent milestones.
+![Desktop three-study comparison](screenshots/desktop-comparison.png)
+
+![Mobile evidence comparison](screenshots/mobile-comparison.png)
+
+### Run locally and reproduce
+
+```sh
+python3 -m http.server 8000
+# Browse to http://localhost:8000/
+python3 scripts/check_evidence.py
+node --check app.js  # optional JavaScript syntax check
+```
+
+Click H/O/C/E to explore each paper's hypothesis, variables, context and result; switch *Measurement differences / Meaning differences* and filter original-source pins using the **Sources** dropdown. Expand the critical limitations under each paper.
+
+Only plain HTML/CSS/JavaScript and UTF-8 JSON/CSV are needed: no dependencies, backend, paid API or GitHub Actions. Source PDFs and the expert workbook are linked, not redistributed. The processed research evidence and citation pins are in [data/evidence.json](data/evidence.json); see the [one-page methodology](docs/METHODOLOGY.md), [internal hostile science review](docs/RESEARCH.md) and [deployed UI verification](docs/QA.md).
+
+**External source accessibility:** Publisher-hosted Gu (2014) PDF and DOI returned HTTP 403 to BigLinux automated retrieval although its original full published content was inspected via a full-text index. We cannot mark all off-site links as accessible from every network and do not mirror copyrighted PDFs.
 
 ### AI-assisted tools disclosure (mandatory)
 

@@ -38,7 +38,7 @@
 - **M0 Intake — PASS:** original employer PDF/mail, issue, source-of-truth Hi-K network retrieved and examined.
 - **M1 Hypothesis and publications — PASS (feasibility, claim bounded):** BR selected, primary full texts verified, workbook rows and DOI mapped.
 - **M2 Source-linked H/O/C/E — PASS (internal source audit):** all 3 papers x four facets, with exact location pins and limitations in `data/evidence.json`; *independent review NOT RUN*.
-- **M3 Implement & test locally — NOT RUN** at this Phase 1 checkpoint.
-- **M4 GitHub Pages real deployment and browser QA — NOT RUN** at this Phase 1 checkpoint.
+- **M3 Code checks and browser behavior — PASS:** Python evidence and Node JavaScript checks PASS; interactive behavior verified in deployed Chrome 150. These technical tests are not independent scientific validation.
+- **M4 GitHub Pages real deployment and browser QA — PASS:** Pages build status built; live HTTPS page, JS/CSS and JSON all HTTP 200. Main Chrome 150 temporary tab rendered 3 cards, clicked O/E, switched interpretation, filtered Gu to 2 source pins, expanded caveats; mobile width 390 without horizontal overflow, 0 uncaught JS exceptions. See screenshots and docs/QA.md. **Original Gu publisher PDF/DOI = external 403 from host, link accessibility PARTIAL.**
 - **M5 Independent scientific check / final owner QA — NOT RUN.**
 - **M6 Submission email — NOT SENT; requires owner's explicit approval.**
