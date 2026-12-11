@@ -1,5 +1,7 @@
 # R5 — External-validity and source-version audit (12 December 2026)
 
+**R6 outcome-definition addendum:** [Taxon-specific decomposition](R6_TAXON_SPECIFIC_FALSIFICATION.md) demonstrates that the UMBS highest-nitrogen all-three-colonizer mean difference (+123.795 g/m²) is almost entirely the added native `TYLA` (+123.266), while non-native `TYAN` (−157.091) nearly cancels the invasive hybrid `TYGL` (+157.620). The pooled R5 `Inv_DW_m2` results remain correct **as sums of three colonizers**, but must not be interpreted as exotic-only invader biomass or a universal reversal of invasion resistance.
+
 **Decision:** Retain the three primary, complete published freshwater papers and their 3×4 H/O/C/E comparison: **Lennon et al. (2003); Dzialowski et al. (2007); Petruzzella et al. (2018)**. The newly retrieved original Taylor thesis and the independently archived **Calvo et al. (2025) wetland mesocosm data** are useful adversarial/context sources, **not an automatic fourth main paper**. This is an internal scientific review; it is **not** an independent, qualified ecological peer-review sign-off.
 
 **Scientific question:** Can the evidence distinguish a broad proposition, “species-rich native communities resist non-native establishment,” from (a) the effect of **having resident vegetation**, (b) **resident biomass, functional identity and community structure**, (c) **nutrient supply**, and (d) changes in the meaning of *establishment* across habitats and observation windows?

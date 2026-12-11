@@ -133,6 +133,100 @@ def main():
                 positive_levels.append((level, round(diff, 3)))
         print(f"SITE_NITROGEN {site}: resident-minus-no mean <0 at "
               f"{negative}/12 N levels; positive-levels={positive_levels}")
+    # R6 falsification check: the published three-colonizer sum includes one native taxon.
+    # The taxon-code crosswalk follows the species abbreviations in the original
+    # Zenodo XLSX and the nomenclature in Calvo et al. (2025) publisher abstract:
+    # TYAN = T. angustifolia (non-native), TYGL = T. x glauca (hybrid),
+    # TYLA = T. latifolia (native). Taxon ID is NOT native community richness.
+    by_tank = {
+        key: {row["Species"]: row["DW_m2"] for row in grouped_taxa[key]}
+        for key in keys
+    }
+    labels = [
+        ("NONNATIVE_PLUS_HYBRID", ("TYAN", "TYGL")),
+        ("T_ANGUSTIFOLIA", ("TYAN",)),
+        ("T_X_GLAUCA", ("TYGL",)),
+        ("NATIVE_T_LATIFOLIA", ("TYLA",)),
+    ]
+    for site in ["ESGR", "UMBS"]:
+        for label, species in labels:
+            stratum_pairs = []
+            zeros = {}
+            for level in levels:
+                groups = {}
+                for group in ["No residents", "Residents"]:
+                    selected = [
+                        sum(by_tank[(r["Site"], int(r["Tank"]))][taxon]
+                            for taxon in species)
+                        for r in tanks
+                        if r["Site"] == site and r["N_level"] == level
+                        and r["Competition"] == group
+                    ]
+                    assert len(selected) == 2
+                    groups[group] = statistics.mean(selected)
+                stratum_pairs.append((level, groups["No residents"],
+                                      groups["Residents"]))
+            # Equal stratum sizes make the mean of the 12 cell means equal to
+            # the mean of all 24 tanks in each site-by-treatment group.
+            no_mean = statistics.mean(v[1] for v in stratum_pairs)
+            resident_mean = statistics.mean(v[2] for v in stratum_pairs)
+            assert no_mean > 0
+            suppression = 100 * (1 - resident_mean / no_mean)
+            leave_one_level_out = [
+                100 * (1 - sum(row[2] for row in stratum_pairs if row[0] != lev)
+                       / sum(row[1] for row in stratum_pairs if row[0] != lev))
+                for lev in levels
+            ]
+            sign_minus = sum(res < bare for _, bare, res in stratum_pairs)
+            positive = [(lev, round(res - bare, 3))
+                        for lev, bare, res in stratum_pairs if res > bare]
+            print(f"TAXON_SPECIFIC {site} {label}: "
+                  f"no-resident-mean={no_mean:.3f}; "
+                  f"resident-mean={resident_mean:.3f}; "
+                  f"descriptive-suppression={suppression:.2f}%; "
+                  f"resident-below-bare-at={sign_minus}/12 fixed-N levels; "
+                  f"positive-levels={positive}; "
+                  f"leave-one-N-out-suppression-range="
+                  f"[{min(leave_one_level_out):.2f}%,"
+                  f"{max(leave_one_level_out):.2f}%]")
+        # At the highest nitrogen dose, decompose the sign of the original
+        # three-taxon aggregate rather than treating it as a single invader.
+        high = 45.0
+        delta = {}
+        for sp in ["TYAN", "TYGL", "TYLA"]:
+            b = [
+                by_tank[(r["Site"], int(r["Tank"]))][sp]
+                for r in tanks if r["Site"] == site and
+                r["N_level"] == high and r["Competition"] == "No residents"
+            ]
+            a = [
+                by_tank[(r["Site"], int(r["Tank"]))][sp]
+                for r in tanks if r["Site"] == site and
+                r["N_level"] == high and r["Competition"] == "Residents"
+            ]
+            assert len(a) == len(b) == 2
+            delta[sp] = statistics.mean(a) - statistics.mean(b)
+        total_delta = sum(delta.values())
+        original_total = {
+            group: statistics.mean([
+                r["Inv_DW_m2"] for r in tanks
+                if r["Site"] == site and r["N_level"] == high
+                and r["Competition"] == group
+            ])
+            for group in ["No residents", "Residents"]
+        }
+        assert abs(total_delta -
+                   (original_total["Residents"] -
+                    original_total["No residents"])) < 1e-6
+        print(f"TAXON_N45_DECOMPOSITION {site}: "
+              f"TYAN={delta['TYAN']:+.3f}, "
+              f"TYGL={delta['TYGL']:+.3f}, "
+              f"TYLA_NATIVE={delta['TYLA']:+.3f}, "
+              f"NONNATIVE_PLUS_HYBRID={delta['TYAN']+delta['TYGL']:+.3f}, "
+              f"ALL_THREE={total_delta:+.3f} g/m², "
+              "2 tanks per group (descriptive only)")
+    print("R6_TAXON_GUARD_PASS: unpooled taxa preserve native-vs-introduced "
+          "distinction and exact aggregate reconciliation")
     print("INTERPRETATION: descriptive final biomass only; NO source mixed-model re-fit, "
           "NO p-value, NO native-richness treatment effect, NO generalization to all freshwater.")
     print("CALVO_2025_CONTEXT_AUDIT_PASS")

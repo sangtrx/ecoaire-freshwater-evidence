@@ -1,5 +1,7 @@
 # Scientific source review — biotic resistance in freshwater systems
 
+**R6 outcome semantics:** [Original-data taxon-specific audit](R6_TAXON_SPECIFIC_FALSIFICATION.md) shows how aggregating introduced native + non-native + hybrid Typha colonizers can produce a misleading high-N sign; the main three published-paper H/O/C/E source audit remains unchanged.
+
 **R5 adversarial external validity:** [Taylor thesis/journal version audit + exact 2025 Zenodo source re-tabulation](R5_EXTERNAL_VALIDITY_AND_SOURCE_VERSIONS.md). This adds **context only**, not a fourth selected paper, a universal richness effect or an independent scientific review.
 
 **R3 extended deep research and exact-test sensitivity:** [Multi-pass audit](R3_MULTIPASS_RESEARCH.md) (source provenance, three experimental units, binary rooting sensitivity, rival literature and adversarial decision).

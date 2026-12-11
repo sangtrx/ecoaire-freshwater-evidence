@@ -1,4 +1,20 @@
-# EcoAIRE technical and scientific verification receipts — R5 / R4 / R3 / R2
+# EcoAIRE technical and scientific verification receipts — R6 / R5 / R4 / R3 / R2
+
+## R6 — taxon-specific endpoint and pooling falsification (12 December 2026)
+
+**Decision:** Source-verified **contextual** comparison only; unchanged three-paper H/O/C/E study set and 521-word one-page methodology. [R6 scientific critique](R6_TAXON_SPECIFIC_FALSIFICATION.md). No independent ecological reviewer was engaged.
+
+| Gate | State | Source-grounded evidence |
+| --- | --- | --- |
+| Original deposited raw-data integrity | **PASS (retested with R6 code)** | Exact Calvo 2025 Zenodo original ZIP SHA-256 `99412e87dabe15de23a5539c3e96755cfc5f42e1f9d66d4b4bb48321580e3643`, both XLSX internal source hashes, 96 unique tank IDs, 288 taxon rows, 48 design cells (2 replicates each), 3-taxon and two additional tank biomass accounting identities. Originals unchanged. |
+| Species status and taxon-code construct validity | **QUALIFIED/explicit** | Publisher paper DOI `10.1002/eap.70029` identifies non-native `T. angustifolia`, invasive hybrid `T. × glauca`, and native `T. latifolia`. Spreadsheet code mapping `TYAN/TYGL/TYLA` is inferred from abbreviations and the three taxon columns; separate detailed data dictionary not located. **Do not** call `Inv_DW_m2` exclusively exotic. |
+| Revised species-specific biomass contrast | **PASS (descriptive arithmetic only)** | R6 extended `python3 scripts/audit_calvo2025_context.py --zenodo-zip ORIGINAL.zip` now prints per-site TYAN, TYGL, TYLA and non-native-plus-hybrid means, ratio-of-means reductions, each fixed-N sign, and 12 leave-one-N-out sensitivity values. ESGR non-native/hybrid 277.287 → 6.417 g/m² (97.69%); UMBS 828.155 → 244.715 g/m² (70.45%). Original pooled all-three response still retained and labeled. |
+| UMBS high-N R5 aggregate sign decomposition | **PASS (deterministic cross-foot)** | At N=45, group mean resident-minus-bare `TYAN −157.091`, `TYGL +157.620`, **native TYLA +123.266**, non-native-plus-hybrid **+0.529** and original all-three **+123.795 g/m²**. Source two tanks per group. Audit asserts per-taxon sum equals original reported aggregate to tolerance <1e−6. **No causal reversal inference.** |
+| Leave-one-fixed-nitrogen-level out | **PASS (deterministic sensitivity, NOT CI)** | ESGR non-native/hybrid 12/12 N levels resident mean lower, 11-level leave-one-out reduction 97.24–99.70%; UMBS 11/12, 67.31–83.34%. No confidence interval, significance claim, original mixed-model replication or species-richness intervention inferred. |
+| Existing selected papers, PDF source refs, browser and public deployment | **PENDING R6 post-merge verification** | R6 changes code/docs for *contextual audit only*. Must verify 3 primary cards, 21 original PDF citation pins, 5 Petruzzella supplementary captions, no UI code modifications and exact public Pages build before declaring technical release. |
+| Independent ecological reviewer / screening email | **HOLD / NOT SENT** | Current evidence does not constitute qualified independent scientific sign-off or applicant approval for outgoing email. |
+
+---
 
 ## R5 research extension — long-run external data and source-version controls (12 December 2026)
 
