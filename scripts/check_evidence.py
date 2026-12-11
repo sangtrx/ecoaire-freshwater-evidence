@@ -21,6 +21,11 @@ assert {s["expert"]["row"] for s in studies if s["expert"]["row"] is not None}==
 new=next(s for s in studies if s["id"]=="petruzzella2018")
 assert new["expert"]["row"] is None and new["expert"]["label"] is None
 assert "root formation" in new["E"].lower() and "72" in new["O"]
+assert len(ids)==21 and len([p for p in new["pins"] if p["facet"]=="E"])==5
+assert any(p["id"]=="P18-E0" and p["page"]==5 and p["needle"]=="only 5" for p in new["pins"])
+assert "4/6" in new["E"] and "5/66" in new["E"] and "p=0.345" in new["E"]
+assert "2017-10-17" in d["provenance"]["hi_k_workbook_metadata"]["file_modified_utc"]
+assert any("one four-species assemblage" in x.lower() for x in new["caveats"])
 assert "nutrient" in studies[0]["H"].lower() and studies[0]["evidence_label"]=="neutral"
 assert "richness" in studies[1]["E"].lower() and "biomass" in studies[1]["E"].lower()
 rows=list(csv.DictReader((root/"data/hi_knowledge_annotations.csv").open(newline="")))

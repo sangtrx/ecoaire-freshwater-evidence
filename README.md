@@ -28,8 +28,9 @@ Choose **H (Hypothesis), O (Operationalization), C (Context), or E (Evidence)** 
 
 - Official Hi-Knowledge [network](https://v2020.hi-knowledge.org/invasion-biology/) and [expert-annotated Excel](https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Biotic_resistance.xlsx).
 - [Structured original-paper H/O/C/E source pins](data/evidence.json), [selected historical Excel entries](data/hi_knowledge_annotations.csv), and [source-grounded scientific review](docs/RESEARCH.md).
-- [One-page methodology](docs/METHODOLOGY.md), [excluded Gu (2014) candidate audit](docs/CANDIDATE_AUDIT.md) with [published aggregate site numbers](data/gu2014_published_site_aggregates.csv) and a bounded numerical consistency script.
-- [Independent-of-browser source-pin validator](scripts/check_source_pins.py) confirms exact original downloaded PDF checksums **and** 20 anchored page excerpts. [QA receipt](docs/QA.md) records technical deployment checks separately from scientific-review status.
+- [One-page methodology](docs/METHODOLOGY.md), [R3 multi-pass scientific audit](docs/R3_MULTIPASS_RESEARCH.md), [excluded Gu (2014) candidate audit](docs/CANDIDATE_AUDIT.md) with [published aggregate site numbers](data/gu2014_published_site_aggregates.csv) and a bounded numerical consistency script.
+- [Reconstructed Petruzzella treatment counts](data/petruzzella2018_treatments.csv) and [exact-test sensitivity check](scripts/audit_petruzzella_colonization.py): **4/6 bare vs 5/66 planted** mesocosms rooted, but a *post-hoc* comparison **3/24** (one native) vs **2/42** (two or four natives) yields `Fisher p≈0.345`. These are published-summary calculations, **not** a re-fit of the source's block-adjusted model.
+- [Independent-of-browser source-pin validator](scripts/check_source_pins.py) confirms exact original downloaded PDF checksums **and** 21 anchored PDF-page excerpts. [QA receipt](docs/QA.md) records technical deployment checks separately from scientific-review status.
 - Complete original copyrighted journal PDFs and the private employer invitation are **not** published, only linked. Our own extracted notes, selected worksheet metadata and scripts are provided.
 
 ### Run locally — no build process
@@ -39,6 +40,7 @@ python3 -m http.server 8000
 # Open http://localhost:8000/
 python3 scripts/check_evidence.py
 python3 scripts/audit_gu2014_site_summaries.py
+python3 scripts/audit_petruzzella_colonization.py
 node --check app.js  # optional, if Node is installed
 ```
 
@@ -52,7 +54,7 @@ No dependencies are needed for the app: static HTML, CSS, JavaScript and JSON, s
 
 ## Review limits
 
-The source document, its experimental design and reported statistics have been checked, but **underlying experiment-level data were not available for independent statistical re-estimation**. The 2003 study randomized nutrients rather than diversity; the 2007 study altered richness and biomass together; the 2018 study's 12 assemblages combine richness with plant identity. Historical expert codes are not causal proof. **No independent scientist or externally commissioned reviewer has approved this submission.** Applicant review and explicit final email approval are outstanding.
+The source document, its experimental design and reported statistics have been checked, but **underlying experiment-level data were not available for independent statistical re-estimation**. The 2018 paper shows strong *any-native-plants vs bare* colonization resistance, but four native species had only one unique composition with six tank replicates, and richness-only causality remains unidentified. The 2003 study randomized nutrients rather than diversity; the 2007 study altered richness and biomass together; the 2018 study's 12 assemblages combine richness with plant identity. Historical expert codes are not causal proof. **No independent scientist or externally commissioned reviewer has approved this submission.** Applicant review and explicit final email approval are outstanding.
 
 ## AI-assisted tools disclosure (required)
 

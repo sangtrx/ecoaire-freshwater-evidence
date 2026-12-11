@@ -1,4 +1,24 @@
-# EcoAIRE technical and scientific verification receipt — R2
+# EcoAIRE technical and scientific verification receipts — R3 / R2
+
+## R3 multi-pass research — pre-deployment verification (11 December 2026)
+
+**Science status:** Extended internal paper-level and numerical source audit completed. An independent scientific reviewer has **NOT RUN**. No final email submitted. See [R3 multi-pass report](R3_MULTIPASS_RESEARCH.md).
+
+| Gate | State | Evidence |
+| --- | --- | --- |
+| Original TIB invitation and source contract | PASS | Original employer PDF re-opened via Gmail; the task requires Hi-Knowledge hypothesis, exploration of annotated XLSX, and three contrasting freshwater papers, not necessarily three papers all coded in that historical XLSX. |
+| Historical workbook integrity | PASS | Source SHA-256 verified; OOXML modified 2017-10-17T10:22:25Z; newest listed Relevant papers year 2015, 170 bibliographic rows. `python3 scripts/check_workbook_snapshot.py --xlsx ORIGINAL.xlsx` PASS; no historical code invented for 2018 study. |
+| All original paper PDF page references | PASS (locators) | 21/21 anchors matched exact page text in three original downloaded PDF files after SHA verification; new Petruzzella colonization result pinned to printed p.5, PDF page5. Does not validate causal inference. |
+| Petruzzella source-number sensitivity | PASS (derived arithmetic) | 4/6 bare versus 5/66 planted tanks with attached invader roots; two-sided Fisher p=0.001626 (source rounds p=0.002). Derived +59.1 percentage-point risk difference. Original GLMM NOT independently reproduced. |
+| Within native-planted tank comparison | PASS (derived arithmetic, scientific limits) | 3/24 one native, 2/36 two native, 0/6 four native; posthoc unblocked 1 vs 2–4 Fisher p=0.344876; conditional richness-score test p=0.190240. No block- or identity-adjusted original individual tank data. |
+| Three negative regression checks | PASS | Mutate one successful rooting count: fail; change Petruzzella source page 5 to 6: PIN_FAIL; corrupt XLSX source: SHA failure. 3/3 deliberate corruptions blocked. |
+| R3 deterministic data / static checks | PASS | Evidence 3×4 facets and 21 source pins; source workbook metadata and no 2018 expert label; 493-word one-page methodology; Node syntax, git diff. |
+| R3 actual local browser interaction | PASS | Chrome 150 temporary CDP test tab on locally served real app: three studies, H/O/C/E link totals 3/6/3/9, Petruzzella E subset 5 links first to PDF page5, p=0.345 citation visible, 390px and 320px no overflow, zero uncaught JS exceptions; tab closed. |
+| R3 public GitHub Pages test and screenshots | NOT RUN at this checkpoint | Requires SHA-specific new deployment, real public browser and captured screenshots. |
+| Original experimental data GLMM re-fit | NOT RUN | Source-level raw tank values, random blocks and covariates unavailable; exact summary-count tests are not the authors' model. |
+| Independent scientific reviewer and applicant submission | NOT RUN | Source access and self-critique are not independent scientific approval; final email requires express applicant authorization. |
+
+---
 
 **Target repository:** https://github.com/sangtrx/ecoaire-freshwater-evidence
 

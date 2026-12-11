@@ -1,0 +1,13 @@
+treatment,assemblage,richness,functional_group,replicates,root_colonized,source_basis
+1,bare,0,none,6,4,Results_p5_explicit_count
+2,M,1,rooted,6,0,Results_p5_total_planted_and_U_positive_only
+3,P,1,rooted,6,0,Results_p5_total_planted_and_U_positive_only
+4,C,1,nonrooted,6,0,Results_p5_total_planted_and_U_positive_only
+5,U,1,nonrooted,6,3,Results_p5_U_mono_50pct_of_six
+6,M+P,2,rooted,6,0,Results_p5_total_planted_and_U_positive_only
+7,C+U,2,nonrooted,6,1,Results_p5_CU_16point7pct_of_six
+8,M+C,2,mixed,6,0,Results_p5_total_planted_and_U_positive_only
+9,M+U,2,mixed,6,0,Results_p5_MU_zero
+10,P+C,2,mixed,6,0,Results_p5_total_planted_and_U_positive_only
+11,P+U,2,mixed,6,1,Results_p5_PU_16point7pct_of_six
+12,M+P+C+U,4,mixed,6,0,Results_p5_total_planted_and_U_positive_only

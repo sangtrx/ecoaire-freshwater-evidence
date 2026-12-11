@@ -248,15 +248,18 @@
       "causalScope": "Greenhouse manipulation of plant assemblages; identity/composition and richness not fully separable; limited field generalizability",
       "phase": "Introduced fragments: rooting and growth",
       "H": "Native plant communities should suppress colonization and growth of Lagarosiphon major fragments compared with bare sediment; higher native richness should enhance resistance through selection/complementarity, and rooted native plants should resist a rooted invader particularly strongly.",
-      "O": "72 greenhouse 10-L mesocosms: 12 native assemblage treatments (0, 1, 2 or 4 native species) replicated six times in blocks. Eight native shoots per planted tank; after two weeks of native community establishment, two 15-cm invader fragments were introduced per tank and observed for eight weeks. Outcomes: root formation (binary), root and shoot dry biomass, root:shoot ratio, and relative growth rate. Here 'establishment' is colonization/rooting and short-term growth, not persistent population density.",
-      "C": "Freshwater rooted and non-rooted plants in small greenhouse buckets, summer 2016 Netherlands. Two rooted and two non-rooted native species differ in nutrient uptake; the alien invader is rooted. Nutrients predominantly in sediment, relatively nutrient-poor water. Richness treatments also vary plant identity, biomass and functional-group composition.",
-      "E": "Root formation declined with increasing native richness (Fig. 1A; χ²=9.25, p=0.002), as did root dry weight among rooted fragments (Fig. 1B; χ²=11.19, p<0.001), shoot biomass (Fig. 2A; F=14.81, p<0.001), and relative growth rate (Fig. 2C; F=11.75, p=0.001). Native biomass increased with richness, and four-species mixtures overyielded average monocultures by 29.2% (Figs. 3–4); selection of productive rooted species dominated. Supports context-specific resistance to rooting/growth, not a unique general causal effect of richness or long-term field establishment.",
+      "O": "72 greenhouse 10-L tanks: 12 specific native assemblages × 6 blocks (native richness 0/1/2/4), eight planted native shoots per tank. After two weeks of native establishment, two 15-cm Lagarosiphon fragments were released per tank for an eight-week invasion phase. Binary colonization = at least one fragment rooting in sediment (TANK is the unit); growth endpoints include conditional root dry mass, shoot dry mass, root:shoot ratio and relative growth rate.",
+      "C": "Netherlands greenhouse freshwater macrophytes, 2016; two rooted and two non-rooted native species and a rooted invader, with nutrients supplied mainly by sediment. Richness groups have 1/4/6/1 unique assemblage compositions at 0/1/2/4 species; four-species treatment has only six replicate tanks. Utricularia vulgaris weakened during the trial, so native vigor, functional identity and richness covary. Not a whole-lake field experiment.",
+      "E": "Invader rooting: 4/6 bare-sediment tanks vs 5/66 with native plants (source Fisher p=0.002; Results p.5). Reported richness-linked results: root formation χ²=9.25 (p=0.002), conditional root mass χ²=11.19 (p<0.001), shoot mass F=14.81 (p<0.001), RGR F=11.75 (p=0.001; Figs. 1–2). An explicitly post-hoc unblocked comparison within planted tanks (3/24 one-species vs 2/42 two–four species, Fisher p=0.345) does not establish a richness-only effect. Four-species mixtures overyielded native monocultures by 29.2% (Fig.4); species selection and identity matter.",
       "caveats": [
         "Fragment root formation and short-term biomass are not equivalent to sustained zooplankton population establishment in Dzialowski (2007).",
         "Root biomass and root:shoot ratio are conditional on roots being formed; non-rooted fragments do not contribute to that response.",
         "Species richness, plant identity and functional group are not independently varied in all combinations. Partitioning a selection effect is not definitive proof of an ecological causal pathway.",
         "Results are from 10-L greenhouse containers with sediment-enriched nutrients and eight weeks of invasion, not direct whole-lake or river estimates.",
-        "Original expert workbook predates publication; no Hi-K Supported/Questioned label exists for this 2018 paper."
+        "Original expert workbook predates publication; no Hi-K Supported/Questioned label exists for this 2018 paper.",
+        "Only one four-species assemblage (six tanks) was tested, compared with 4 monocultures (24 tanks) and 6 two-species assemblages (36 tanks). A single richness coefficient does not automatically separate identity/composition or native presence from richness.",
+        "Published root-colonization counts favor any native plants over bare sediment (4/6 vs 5/66); an exploratory within-planted richness comparison is not significant under a simple unblocked Fisher test (p≈0.345). This is not a re-fit of the authors' blocked GLMM.",
+        "Utricularia vulgaris began dying; most observed rooting with native vegetation occurred in U-containing treatments, potentially confounding richness with native condition and identity."
       ],
       "pins": [
         {
@@ -294,6 +297,15 @@
           "page": 3,
           "locator": "rooted/non-rooted assemblages, nutrient location and invader fragments",
           "needle": "functional groups"
+        },
+        {
+          "id": "P18-E0",
+          "facet": "E",
+          "section": "Results: colonization counts, Fisher exact comparison",
+          "printed": "p. 5",
+          "page": 5,
+          "locator": "4/6 bare sediment vs 5/66 native-vegetated mesocosms; source reports odds ratio 0.045, p=0.002",
+          "needle": "only 5"
         },
         {
           "id": "P18-E1",
@@ -345,6 +357,12 @@
     },
     "gu_original": "Gu et al. 2014 screened out; site summaries do not reproduce paper-reported negative five-site fit under ratio-of-mean-masses computation. Mean of survey ratios can differ; no author error is asserted. See docs/CANDIDATE_AUDIT.md.",
     "independent_external_review": "NOT RUN",
-    "status": "SOURCE-CHECKED INTERNAL REVIEW; INDEPENDENT EXTERNAL SCIENTIFIC REVIEW NOT RUN"
+    "status": "SOURCE-CHECKED INTERNAL REVIEW; INDEPENDENT EXTERNAL SCIENTIFIC REVIEW NOT RUN",
+    "hi_k_workbook_metadata": {
+      "file_modified_utc": "2017-10-17T10:22:25Z",
+      "latest_article_year_observed_in_relevant_papers": 2015,
+      "note": "Date comes from Excel core.xml file metadata; latest article year from full original 'Relevant papers' sheet. The workbook is an historical snapshot, not a current exhaustive literature index."
+    },
+    "petruzzella_binary_outcome_source": "Petruzzella 2018 printed Results p.5 and Table 1 p.3. Counts by 12 assemblages reconstructed using published group totals and reported 50%/16.7% U-containing treatment rates; source paper did not publish raw per-tank observations in this comparison."
   }
 }

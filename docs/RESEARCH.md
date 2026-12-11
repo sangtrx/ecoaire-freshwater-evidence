@@ -1,5 +1,7 @@
 # Scientific source review — biotic resistance in freshwater systems
 
+**R3 extended deep research and exact-test sensitivity:** [Multi-pass audit](R3_MULTIPASS_RESEARCH.md) (source provenance, three experimental units, binary rooting sensitivity, rival literature and adversarial decision).
+
 **Selection date:** 11 December 2026. **State:** source-audited, qualified interpretation for implementation; **independent scientific review NOT RUN**. No external submission is authorized by this document.
 
 ## Research question and original definition
@@ -24,6 +26,10 @@ The original [Hi-Knowledge Invasion Biology hypothesis network](https://v2020.hi
 
 **Important:** the reported p-values are taken from the papers; without original raw measurements, we have **not** independently reproduced the statistical models. Figure and table locations, on the other hand, are verified against the actual PDF pages by the source-pin script.
 
+### R3 caution — Petruzzella richness versus native presence
+
+The original Results (printed p. 5) report **4/6** bare versus **5/66** native-planted mesocosms with successful root attachment (`p=0.002` in source Fisher test). Independently enumerating the published summary counts gives Fisher two-sided `p=0.001626`, as expected to round near the source value. Among native-planted tanks, counts reconstructed from reported percentages and Table 1 are **3/24** at 1 species, **2/36** at 2 species and **0/6** at 4 species; a **post-hoc unblocked** 1 vs 2–4 species Fisher comparison is `p=0.344876`, **not** a replacement for the authors' block-adjusted richness GLMM. The four-species richness category is only one assemblage with six tanks, so its zero successes are imprecise (Wilson 95% interval **0–39%**). The biologically meaningful and experimentally strong contrast is the presence of *any native vegetation*, while native identity/biomass and conditional measures preclude a unique richness-only causal conclusion. Source [p. 3 Table 1](https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2018.00134/pdf#page=3), [p. 5 Results](https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2018.00134/pdf#page=5), and [p. 6 Figs. 1–2](https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2018.00134/pdf#page=6). See [deterministic source-count audit](../scripts/audit_petruzzella_colonization.py).
+
 ## Measurement changes vs hypothesis-meaning changes
 
 - **Differences in measurement and outcome definition, not automatically a new hypothesis:** Native richness vs Shannon diversity vs native biomass are non-interchangeable properties; repeated **detection** (2003), **persistent animal density above a release threshold** (2007), and **rooting/biomass growth of plant fragments** (2018) are non-equivalent operational success criteria. They do *not* by themselves show authors have changed the meaning of the Hi-K biodiversity-resistance hypothesis.
@@ -34,7 +40,7 @@ The original [Hi-Knowledge Invasion Biology hypothesis network](https://v2020.hi
 
 | Severity | Challenge | Constrained interpretation / action |
 | --- | --- | --- |
-| **P0 repaired** | Citation was on adjacent page in R1 for native diversity and the 2007 establishment count. | All 20 new `source pins` have a PDF page, original printed reference, locator, and **matching text on the corresponding original SHA-verified PDF**. R2 checker fails on wrong pages. |
+| **P0 repaired** | Citation was on adjacent page in R1 for native diversity and the 2007 establishment count. | All 21 `source pins` have a PDF page, original printed reference, locator, and **matching text on the corresponding original SHA-verified PDF**. R2 checker fails on wrong pages. |
 | **P0 repaired** | Gu (2014) observational regression was presented as straightforward support. | Excluded from final three after published aggregate diagnostic; *no claim of paper error*. Documented complete screening in [candidate audit](CANDIDATE_AUDIT.md). |
 | **P0 guarded** | Historical workbook codes treated as a causal vote. | Separate historical codes from present `evidence_label`. For 2018, state **no code exists** in historical workbook. |
 | **P0 guarded** | Lennon misread as randomized richness experiment. | Outcome classified **neutral for richness causality**; tested nutrient supply, observed diversity/species identity. |
