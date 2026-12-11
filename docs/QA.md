@@ -1,6 +1,8 @@
 # EcoAIRE technical and scientific verification receipt — R2
 
 **Target repository:** https://github.com/sangtrx/ecoaire-freshwater-evidence
+
+**R2 research-and-code commit:** `de4bb452e12e824adadbe0af966365255d3fb796`; real-browser live deployment observed on 11 December 2026 (BigLinux `epic`).
 **Public GitHub Pages:** https://sangtruong.me/ecoaire-freshwater-evidence/
 **Owning issue:** https://github.com/sangtrx/sang-workspace/issues/2455
 **Screening deadline:** 31 December 2026, 23:59 CET.
@@ -26,8 +28,9 @@
 | Data schema and controlled caveats | PASS | `python3 scripts/check_evidence.py`: three selected original studies, four nonempty H/O/C/E facets each, 20 page-verified pins, no historical label fabricated for 2018, one-page methodology (405 words), truthful AI disclosure. |
 | JavaScript syntax | PASS | `node --check app.js` on BigLinux. |
 | Local real-browser interactions | PASS | Chrome 150 from temporary dedicated CDP tab on BigLinux, HTTP-served working tree: three cards `2003/2007/2018`, accurate “Not coded” for 2018, H/O/C/E transitions with 3/6/3/8 source pins, measurement/meaning switching, Petruzzella E-only 4 linked original PDF sources. Mobile 390 and 320 px with 0 horizontal overflow; 0 uncaught JS exceptions; tab closed. |
-| Public R2 GitHub Pages latest build | NOT RUN | Must verify new exact commit is `built`, all static files return HTTP 200, and deployed real browser interactions before this can become PASS. |
-| Public R2 desktop/mobile screenshots | NOT RUN | Must capture from the actual R2 deployed website, replace previous R1 files and visually inspect. |
+| Public R2 GitHub Pages build / static delivery | PASS | GitHub Pages API build `built` on research source SHA `de4bb452e12e824adadbe0af966365255d3fb796`. Live JSON returned `lennon2003,dzialowski2007,petruzzella2018`; all public `index.html`, `app.js`, `styles.css`, `data/evidence.json`, README, method/review/audit documents loaded over HTTPS. Final receipt commit checked separately. |
+| Public R2 real-browser interaction | PASS | Dedicated temporary Chrome 150 CDP tab at **actual public Pages URL** rendered 3 cards with 2018 expert-label absence, switched H/O/C/E (**3/6/3/8 citation pins**), selected `meaning` and `measurement`, filtered Petruzzella `E` to **4 figure-specific original-PDF links**, expanded **5 limitations**, checked **390px and 320px** widths with no overflow, 0 uncaught JS exceptions; test tab closed. |
+| Public R2 desktop/mobile screenshots | PASS | Both screenshots under `screenshots/` were captured with Chrome `Page.captureScreenshot` **on deployed Pages**, visually examined, replacing old Gu/R1 views. Desktop: 1440×1260 three paper cards; mobile: 390×1000 Petruzzella Evidence with caution list. |
 | All original external sources reachable from verifier | PASS (current checks) | Original author-hosted Lennon and Dzialowski PDFs, Frontiers original Petruzzella PDF, and Hi-Knowledge workbook each returned HTTP 200 with appropriate PDF/ZIP signatures. Does not promise reachability for users on every network. |
 | Final applicant submission email | NOT SENT | Owner authorization is mandatory; email body must contain **only** the public GitHub repository link. |
 
