@@ -12,13 +12,35 @@ percentages and the total five successes among 66 native-planted mesocosms.
 The simple exact tests do NOT reproduce the source's blocked GLMMs and do
 NOT identify an independent causal richness effect.
 """
-import collections,csv,math,pathlib
+import argparse,collections,csv,hashlib,math,pathlib,subprocess
 
+parser=argparse.ArgumentParser()
+parser.add_argument("--original-pdf",type=pathlib.Path,
+                    help="Original 2018 publisher PDF; SHA and original source text verification")
+args=parser.parse_args()
+if args.original_pdf:
+  expected="040d0b6e491dc700a1f53ee16345f00ab85f6be80d1f3956907c5024397cfd87"
+  raw=args.original_pdf.read_bytes()
+  assert raw.startswith(b"%PDF") and hashlib.sha256(raw).hexdigest()==expected, "PETRUZZELLA_ORIGINAL_SOURCE_SHA_FAIL"
+  def pdf_text(page):
+    q=subprocess.run(["pdftotext","-layout" if page==3 else "-raw","-f",str(page),"-l",str(page),
+                       str(args.original_pdf),"-"],capture_output=True,text=True,
+                      check=True,timeout=15)
+    return " ".join(q.stdout.lower().split())
+  table=pdf_text(3);results=pdf_text(5)
+  for needle in ["table 1", "m+p+c+u", "72 mesocosms"]:
+    assert needle in table,("SOURCE_DESIGN_MISSING",needle)
+  for needle in ["only 5 out of 66", "4 out of 6", "u. vulgaris", "16.7%", "0.002"]:
+    assert needle in results,("SOURCE_RESULTS_MISSING",needle)
+  print("PUBLISHED_PDF_SHA_AND_DESIGN_RESULTS_PASS: Table 1 p3, Results p5 verified")
 root=pathlib.Path(__file__).resolve().parents[1]
 rows=list(csv.DictReader((root/"data/petruzzella2018_treatments.csv").open(newline="",encoding="utf-8")))
 assert len(rows)==12
 assert [int(r["treatment"]) for r in rows]==list(range(1,13))
 assert len(set(r["assemblage"] for r in rows))==12
+expected_nonzero={"bare":4,"U":3,"C+U":1,"P+U":1}
+for r in rows:
+  assert int(r["sediment_attached_root_colonized"])==expected_nonzero.get(r["assemblage"],0),("TREATMENT_COUNT_SOURCE_MISMATCH",r["assemblage"])
 denom=collections.Counter()
 success=collections.Counter()
 for r in rows:
@@ -30,6 +52,27 @@ assert dict(denom)=={0:6,1:24,2:36,4:6}
 assert dict(success)=={0:4,1:3,2:2,4:0}
 assert sum(success.values())==9 and sum(denom.values())==72
 assert sum(success[r] for r in [1,2,4])==5
+
+# Original Table 1 has 1/4/6/1 distinct compositions at richness 0/1/2/4,
+# NOT a balanced independent 4-richness x 3-function factorial. One unique
+# four-species composition is replicated six times (six mesocosms).
+rich_treatments=collections.Counter(int(x["richness"]) for x in rows)
+assert dict(rich_treatments)=={0:1,1:4,2:6,4:1}
+def summarize_subgroup(predicate):
+  group=[x for x in rows if predicate(x)]
+  return (sum(int(x["sediment_attached_root_colonized"]) for x in group),
+          sum(int(x["replicates"]) for x in group))
+def includes(x,short):
+  return short in x["assemblage"].split("+")
+uplus=summarize_subgroup(lambda x: includes(x,"U"))
+uminus=summarize_subgroup(lambda x: x["assemblage"]!="bare" and not includes(x,"U"))
+rooted=summarize_subgroup(lambda x: x["assemblage"]!="bare" and
+                          (includes(x,"M") or includes(x,"P")))
+notrooted=summarize_subgroup(lambda x: x["assemblage"]!="bare" and
+                             not includes(x,"M") and not includes(x,"P"))
+assert uplus==(5,30) and uminus==(0,36)
+assert rooted==(1,48) and notrooted==(4,18)
+
 
 def fisher_two_sided(a,b,c,d):
   """Enumerate hypergeometric allocations conditional on margins."""
@@ -44,6 +87,22 @@ def wilson(k,n,z=1.959963984540054):
   p=k/n;c=(p+z*z/(2*n))/(1+z*z/n)
   h=z*math.sqrt(p*(1-p)/n+z*z/(4*n*n))/(1+z*z/n)
   return c-h,c+h
+
+
+def newcombe_difference(a,n1,b,n2):
+  p1,p2=a/n1,b/n2
+  l1,u1=wilson(a,n1)
+  l2,u2=wilson(b,n2)
+  return (p1-p2-math.sqrt((p1-l1)**2+(u2-p2)**2),
+          p1-p2+math.sqrt((u1-p1)**2+(p2-l2)**2))
+u_fisher=fisher_two_sided(uplus[0],uplus[1]-uplus[0],uminus[0],uminus[1]-uminus[0])
+root_fisher=fisher_two_sided(rooted[0],rooted[1]-rooted[0],
+                             notrooted[0],notrooted[1]-notrooted[0])
+presence_rd95=newcombe_difference(4,6,5,66)
+assert abs(u_fisher-0.01594574780058651)<1e-12
+assert abs(root_fisher-0.01739389642615449)<1e-12
+assert abs(presence_rd95[0]-0.21343900228781104)<1e-12
+assert abs(presence_rd95[1]-0.8313411613995887)<1e-12
 
 main=fisher_two_sided(4,2,5,61)
 within=fisher_two_sided(3,21,2,40)
@@ -70,6 +129,13 @@ for rich in [0,1,2,4]:
  a,b=wilson(success[rich],denom[rich])
  print(f"Richness {rich}: {success[rich]}/{denom[rich]} ({success[rich]/denom[rich]:.3f}), Wilson 95% [{a:.3f}, {b:.3f}]")
 print(f"Bare vs any native planting: 4/6 vs 5/66; risk difference +{100*(4/6-5/66):.1f} percentage points; 2-sided Fisher p={main:.6f}")
+print(f"R9_BARE_NATIVE_NEWCOMBE95: RD=+{4/6-5/66:.6f}, 95% CI=[{presence_rd95[0]:.6f},{presence_rd95[1]:.6f}]")
+print(f"R9_U_ASSOCIATION: U present {uplus[0]}/{uplus[1]} vs U absent {uminus[0]}/{uminus[1]}; Fisher two-sided={u_fisher:.8f} (exploratory, multiple comparisons, not causality)")
+print(f"R9_ROOTED_ASSOCIATION: rooted-native present {rooted[0]}/{rooted[1]} vs absent {notrooted[0]}/{notrooted[1]}; Fisher two-sided={root_fisher:.8f} (exploratory)")
+print(f"R9_FOUR_SPECIES_UNCERTAINTY: one assemblage 0/6, Wilson upper95={wilson(0,6)[1]:.6f}; not universal protection")
+print("R9_TREATMENT_STRUCTURE_PASS: 12 compositions 0/1/2/4 -> 1/4/6/1 unique assemblages; no richness-3 treatment")
+print("R9_CONSTRUCT_GUARD: exactly 5/5 planted successes occur with Utricularia vulgaris, not all five necessarily 'root formation' events")
+
 print(f"Within native planted 1 vs 2–4 species: 3/24 vs 2/42; 2-sided Fisher p={within:.6f}")
 print(f"Within native planted, exact conditional richness score one-sided p={trend:.6f} (illustrative, assumes exchangeable tanks)")
 print("WARN: 4-species treatment contains only ONE unique assemblage and six tanks, despite 4 richness levels × 3 functional-group descriptions.")

@@ -1,5 +1,7 @@
 # Scientific source review — biotic resistance in freshwater systems
 
+**R9 original Petruzzella full-paper composition inference:** [source Table 1/Results, bare-versus-native interval, and exploratory U-vs-rooted treatment contrasts](R9_PRIMARY_COMPOSITION_AND_UNCERTAINTY.md). Exactly **five attached colonizations in native-planted tanks** all belong to U-containing combinations; this is not a separate causal U or richness effect and must not be conflated with Figure 1A root formation.
+
 **R8 direct primary experiment uncertainty and counterexample:** [source-verified Dzialowski collapsed exact sensitivity + Sperfeld submitted-manuscript screening](R8_PRIMARY_EFFECT_AND_SPERFELD_MANUSCRIPT.md). The final published Sperfeld 2010 PDF remains UNVERIFIED; the 2009 manuscript's weak Shannon H′ association is not a causal native-richness effect. Three selected papers unchanged.\n\n**R7 two-part validity:** [final non-native/hybrid positivity versus conditional biomass stress test](R7_TWO_PART_OUTCOME_VALIDITY.md). This is secondary source context, not a replacement of the original three full-paper H/O/C/E studies.
 
 **R6 outcome semantics:** [Original-data taxon-specific audit](R6_TAXON_SPECIFIC_FALSIFICATION.md) shows how aggregating introduced native + non-native + hybrid Typha colonizers can produce a misleading high-N sign; the main three published-paper H/O/C/E source audit remains unchanged.

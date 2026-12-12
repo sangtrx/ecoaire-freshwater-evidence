@@ -250,7 +250,7 @@
       "H": "Native plant communities should suppress colonization and growth of Lagarosiphon major fragments compared with bare sediment; higher native richness should enhance resistance through selection/complementarity, and rooted native plants should resist a rooted invader particularly strongly.",
       "O": "72 10-L greenhouse mesocosms: twelve native assemblages (0/1/2/4 native species) × six replicate tanks; eight native shoots per planted tank. After two weeks, two 15-cm invader fragments per tank, followed for eight weeks. Two distinct root outcomes: colonization required >=1 fragment with roots ATTACHED to sediment (Results p.5); Figure 1A separately models whether roots were PRESENT/FORMED, which is not demonstrated to be identical to attachment (Methods p.4; Supplementary Fig.2). Root biomass is evaluated conditional on roots present; other outcomes include shoot biomass, root:shoot ratio and relative growth rate. TANK, not fragment, is the sampling unit.",
       "C": "Netherlands greenhouse freshwater macrophytes, 2016; two rooted and two non-rooted native species and a rooted invader, with nutrients supplied mainly by sediment. Richness groups have 1/4/6/1 unique assemblage compositions at 0/1/2/4 species; four-species treatment has only six replicate tanks. Utricularia vulgaris weakened during the trial, so native vigor, functional identity and richness covary. Not a whole-lake field experiment.",
-      "E": "Sediment-attached colonization occurred in 4/6 bare versus 5/66 native-planted tanks (Fisher p=0.002, Results p.5). Root presence/formation is a distinct outcome: Fig.1A χ²=9.25 (p=0.002); conditional root mass and growth are reported in Figs.1B–2C (including root:shoot χ²=8.87, p=0.002). Our post-hoc Fisher p=0.345 compares attached colonization only, not Fig.1A's mixed model. Four-species mixtures produced 29.2% more native biomass than mean monocultures; species identity and selection matter.",
+      "E": "Sediment-attached colonization: 4/6 bare vs 5/66 native-planted tanks (source Fisher p=0.002). All five planted cases occurred in Utricularia vulgaris-containing assemblages (derived from published treatment totals, not raw tank records). Within-planted attached colonization for 1 vs 2–4 species was 3/24 vs 2/42 (exploratory Fisher p=0.345); this is NOT Fig.1A's root presence/formation model (distinct outcome, χ²=9.25, p=0.002). Four-species mixtures overyielded average native monocultures by 29.2%, mainly linked to rooted-species selection.",
       "caveats": [
         "Fragment root formation and short-term biomass are not equivalent to sustained zooplankton population establishment in Dzialowski (2007).",
         "Do not conflate sediment-attached colonization (Results p.5, Fisher exact) with any root presence/root formation (Figure 1A, generalized mixed model); equal rounded p=0.002 does not make these the same dependent variable. Supplementary Figure 2 shows roots can form while fragments still float.",
@@ -260,7 +260,7 @@
         "Original expert workbook predates publication; no Hi-K Supported/Questioned label exists for this 2018 paper.",
         "Only one four-species assemblage (six tanks) was tested, compared with 4 monocultures (24 tanks) and 6 two-species assemblages (36 tanks). A single richness coefficient does not automatically separate identity/composition or native presence from richness.",
         "Published root-colonization counts favor any native plants over bare sediment (4/6 vs 5/66); an exploratory within-planted richness comparison is not significant under a simple unblocked Fisher test (p≈0.345). This is not a re-fit of the authors' blocked GLMM.",
-        "Utricularia vulgaris began dying; most observed rooting with native vegetation occurred in U-containing treatments, potentially confounding richness with native condition and identity.",
+        "Utricularia vulgaris began dying during the experiment; all 5 sediment-attached colonizations among 66 native-planted tanks occurred in U-containing compositions (3 U monocultures, 1 C+U and 1 P+U, inferred from Table 1/Results). This is a post-hoc composition association, not isolated U causality or the distinct root-presence GLMM.",
         "Supplementary Figures 3–5 show candidate physical barrier and nutrient trajectories (mean per treatment, n=6). Neither physical blocking nor nutrient depletion was independently randomized as a mechanism; do not claim identified mediation."
       ],
       "pins": [
@@ -306,7 +306,7 @@
           "section": "Results: colonization counts, Fisher exact comparison",
           "printed": "p. 5",
           "page": 5,
-          "locator": "sediment-ATTACHED colonization: 4/6 bare vs 5/66 planted; Fisher p=0.002, Results text",
+          "locator": "sediment-ATTACHED colonization: bare 4/6 vs planted 5/66; all five planted cases in U-containing treatments by source-count reconstruction, Fisher p=0.002",
           "needle": "only 5"
         },
         {

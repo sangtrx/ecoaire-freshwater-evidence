@@ -1,4 +1,21 @@
-# EcoAIRE technical and scientific verification receipts — R8 / R7 / R6 / R5 / R4 / R3 / R2
+# EcoAIRE technical and scientific verification receipts — R9 / R8 / R7 / R6 / R5 / R4 / R3 / R2
+
+## R9 — Petruzzella original-published design/composition falsification (12 Dec 2026)
+
+**Scientific purpose:** Primary selected 2018 freshwater paper; direct original-PDF Table 1 / Results source and 12-composition cross-audit, not an added paper or general meta-analysis. Internal review only; independent ecological reviewer **NOT RUN**. [R9 report](R9_PRIMARY_COMPOSITION_AND_UNCERTAINTY.md).
+
+| Gate | State | Exact observed basis and inference boundary |
+| --- | --- | --- |
+| Original article Table 1 / Results | **VISUAL SOURCE PASS; deterministic pending release** | Publisher original 11-page PDF SHA-256 `040d0b6e491dc700a1f53ee16345f00ab85f6be80d1f3956907c5024397cfd87`. Printed p.3 (12 treatments) and p.5 (5/66 planted, 4/6 bare, 3/6 U, 1/6 C+U, 1/6 P+U) directly inspected as images, independently from PDF text extraction. Reproducibility script now supports `--original-pdf` for SHA and source-text checks; different extraction order for two-column Results avoids line interleaving. |
+| Factorial claim versus actual assignment | **PASS (source-derived)** | 12 unique compositions with richness **0/1/2/4** represented by **1/4/6/1** compositions and **6/24/36/6** tank observations; no richness-3 combinations. Six four-species tanks are replicates of a **single** fixed four-species composition, not independent composition samples. Native species functional group and biomass covary; richness-only causal coefficient not identified. |
+| Native presence and uncertain absolute contrast | **PASS (derived, unblocked)** | Substrate-attached colonization bare **4/6** vs any native **5/66**. Independent collapsed two-sided Fisher **p=.00162636** (source rounds .002), bare-minus-planted risk difference **+59.09 percentage points** with **Newcombe-Wilson 95% [+21.34,+83.13] points**. A score CI for two binomial proportions, **not** authors' block-adjusted root-formation model, not a guarantee of transfer. |
+| Candidate identity/functional alternative | **PASS (source-count arithmetic), INFERENCE QUALIFIED** | **All five attached** cases among 66 native-planted tanks are U-containing (U 3/6, C+U 1/6, P+U 1/6); U-present **5/30** vs U-absent **0/36**, exploratory Fisher **p=.015946**; rooted native species present **1/48** vs absent **4/18**, exploratory Fisher **p=.017394**. Multiple post-hoc tests on same five events; not independent causal identity effect, not registered before seeing outcomes. |
+| Richness within planted and small n at maximum richness | **PASS (bounded exploratory)** | One-species attached **3/24** vs 2–4 species **2/42**, unblocked Fisher `p=.344876`; four-species planted group **0/6** across *only one unique species mixture*, Wilson upper95 **39.03%**. Does **not** falsify authors' separate root-presence/formation GLMM Figure1A `χ²=9.25,p=.002`. |
+| Source mutations and regression | **SOURCE/NEGATIVE PASS (BigLinux epic)** | Original publisher PDF SHA + physical Table 1 p.3/Results p.5 source text and direct image review PASS; the source-verified published 12-treatment table and all R9 Fisher/Newcombe calculations PASS. Deliberately corrupted original PDF rejected by SHA and deliberately altered U treatment 3→2 rejected by source-specific count guard. Three original article PDFs **21/21** source pins; Petruzzella supplementary **5/5**; historical Hi-K workbook, earlier 2007/2014/2025 source audits, Node JS syntax, updated Petruzzella E semantics, 521-word one-page methodology and git diff lint PASS. **No raw 72-tank data or source GLMM re-fit.** |
+| R9 exact public deployment and updated screenshots | **PENDING until merge and live visual QA** | Verify latest Pages build and byte-exact public files, actual Chrome H/O/C/E and mobile 320/390px; update prior screenshots only after verifying the changed Petruzzella E text on live deployed UI. Do not claim independent ecological reviewer or TIB submission. |
+| Independent ecological review and submission | **HOLD / NOT SENT** | No separate scientific reviewer, original 72 per-tank block data or publisher GLMM refit. Explicit applicant approval needed before final TIB email. |
+
+---
 
 ## R8 — primary publication effect uncertainty + unpublished manuscript counterexample (12 December 2026)
 
