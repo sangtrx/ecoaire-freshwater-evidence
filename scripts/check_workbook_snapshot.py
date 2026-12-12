@@ -37,12 +37,17 @@ with zipfile.ZipFile(args.xlsx) as z:
    data[cell.get("r").rstrip("0123456789")]=v
   if data.get("A"):candidates+=1
   if data.get("B","").isdigit() and 1800<int(data["B"])<2100:years[int(data["B"])]+=1
-  if rid in [56,71,94,144,158]:rows[rid]={key:data.get(key) for key in ("A","B","C","E","AF")}
+  if rid in [56,71,94,117,144,158]:rows[rid]={key:data.get(key) for key in ("A","B","C","E","AF")}
 assert modified=="2017-10-17T10:22:25Z",modified
 assert max(years)==2015,max(years)
 assert "Petruzzella" not in " ".join((r.get("A") or "") for r in rows.values())
 assert rows[56]["E"]=="Supported" and rows[94]["E"]=="Questioned"
 assert rows[71]["E"]=="Supported" and rows[144]["E"]=="Undecided"
+assert rows[117]["B"]=="2013" and rows[117]["E"]=="Supported"
+assert "michelan" in (rows[117]["A"] or "").lower() and "native macrophyte density" in (rows[117]["C"] or "").lower()
+assert rows[117]["AF"]=="Terrestrial","Preserve historical workbook's original habitat coding"
+print("HIK_ROW_117_METADATA_BOUNDARY: Michelan et al. 2013 expert Supported, AF=Terrestrial in original sheet; original published aquatic greenhouse PDF is a freshwater study. Do not silently recode expert values.")
+
 print("ORIGINAL_BR_WORKBOOK_SHA256",digest)
 print("FILE_CORE_METADATA_MODIFIED_UTC",modified)
 print("LATEST_ARTICLE_YEAR_OBSERVED",max(years),"publication_count",candidates)
