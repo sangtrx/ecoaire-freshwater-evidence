@@ -165,7 +165,7 @@
         "label": "Detected at least once",
         "percent": 83,
         "tanks": 12,
-        "note": "Across all nutrient levels over six weeks."
+        "note": "Rounded percentage reported across all nutrient levels over six weeks."
       }
     },
     {
@@ -303,7 +303,7 @@
             8
           ]
         ],
-        "note": "The predator treatment also received the same native zooplankton as the restocked group."
+        "note": "Each row pools both phosphorus levels (four tanks per level). Both restocked groups received native zooplankton."
       }
     },
     {
@@ -318,7 +318,7 @@
       "taxon": "Lagarosiphon major",
       "habitat": "Submerged freshwater macrophytes",
       "location": "Netherlands Institute of Ecology greenhouse, Wageningen, Netherlands",
-      "design": "Twelve plant-assemblage treatments × six blocks, 72 experimental 10-L tanks",
+      "design": "Each of six blocks included one bare-sediment control and eleven planted assemblages, for a total of 72 experimental 10-L tanks.",
       "expert": {
         "file": "Hi-K_Biotic_resistance.xlsx",
         "sheet": "Relevant papers",
@@ -444,7 +444,7 @@
           "needle": "allelopathic effects"
         }
       ],
-      "derived": "All five planted tanks with attached fragments contained Utricularia vulgaris. Three were monocultures. Two were in pairs with Potamogeton or Ceratophyllum. The table assumes one in each pair. The split leaves the grouped counts unchanged. Attachment occurred in 3/24 monocultures and 2/42 multispecies stands (post-hoc, unblocked Fisher p = 0.345). These counts do not test the root-formation model.",
+      "derived": "All five planted tanks with attached fragments contained Utricularia vulgaris. Three of the six Utricularia vulgaris monoculture tanks had attached fragments. The other two successes came from pairs with Potamogeton or Ceratophyllum. The table assumes one in each pair. If the reported 16.7% pools the two pairs (2/12), both events could instead belong to either pair. All three allocations give the same totals by richness. Attachment occurred in 3/24 monocultures and 2/42 multispecies stands (post-hoc, unblocked Fisher p = 0.345). These counts do not test the root-formation model.",
       "measurement": [
         "Forming roots or reaching sediment?",
         "Roots can develop while a fragment floats. A photograph of roots alone cannot establish attachment. Shoot mass and relative growth rate measure the amount and rate of growth."

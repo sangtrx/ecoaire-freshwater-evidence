@@ -41,11 +41,13 @@ assert "0.065" in lennon["E"] and "0.36" in lennon["E"]
 assert "0.05" in dzialowski["O"] and "above" in dzialowski["O"]
 assert all(k in dzialowski["E"] for k in ("richness", "biomass", "10.52", "0.005"))
 assert dzialowski["result"]["rows"] == [["Depleted", 4, 8], ["Restocked", 0, 8], ["With predators", 0, 8]]
+assert "both phosphorus levels (four tanks per level)" in dzialowski["result"]["note"]
+assert "Three of the six Utricularia vulgaris monoculture tanks" in plant["derived"]
 assert plant["result"]["rows"] == [["Bare sediment",4,6],["Native plants",5,66]]
 assert all(k in plant["O"] for k in ("72", "attached", "root formation"))
 assert all(k in plant["E"] for k in ("4/6", "5/66", "0.002", "relative growth rate"))
 assert all(k in plant["derived"] for k in ("post-hoc", "unblocked", "0.345", "3/24", "2/42 multispecies stands",
-    "assumes one in each pair", "All five planted", "Utricularia vulgaris", "do not test the root-formation model"))
+    "assumes one in each pair", "16.7% pools the two pairs (2/12)", "All five planted", "Utricularia vulgaris", "do not test the root-formation model"))
 assert "0, 1, 2 and 4 species" in plant["E"]
 assert any("one four-species assemblage" in c for c in plant["caveats"])
 assert any("root presence" in c and "9.25" in c for c in plant["caveats"])

@@ -13,47 +13,56 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-head">
     <div class="shell head-row">
-      <a class="wordmark" href="#overview" aria-label="EcoAIRE evidence explorer home"><span class="wordmark-icon" aria-hidden="true">∿</span> ECOAIRE <span class="wordmark-light">/ evidence explorer</span></a>
+      <a class="wordmark" href="#overview" aria-label="EcoAIRE evidence explorer home"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+          <path d="M3 14C12 14 11 4 18 4S24 13 29 13M2 20C13 20 13 10 19 10S23 19 30 19M5 25C15 25 16 17 19 17S23 25 27 25"/>
+        </svg>EcoAIRE<span class="wordmark-light">Evidence explorer</span></a>
       <nav aria-label="Main navigation">
         <a href="#comparison">Compare</a>
         <a href="#differences">Interpret</a>
         <a href="#sources">Sources</a>
-        <a href="https://github.com/sangtrx/ecoaire-freshwater-evidence" target="_blank" rel="noopener noreferrer">Repository <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/sangtrx/ecoaire-freshwater-evidence" target="_blank" rel="noopener noreferrer">Repository</a>
       </nav>
     </div>
   </header>
   <main id="main">
-    <section id="overview" class="hero shell" aria-labelledby="page-title">
-      <div>
-        <p class="eyebrow">Freshwater ecology · Three experiments</p>
-        <h1 id="page-title">What counts as <em>resistance?</em></h1>
-        <p class="hero-lede">A water flea can be detected without its population growing. A plant can form roots while still floating. The definition of success changes how we read the evidence.</p>
+    <section id="overview" aria-labelledby="page-title">
+      <div class="hero">
+        <div class="shell">
+          <p class="eyebrow"><span class="mobile-brand">EcoAIRE · </span>Freshwater ecology<span class="study-total"> · Three experiments</span></p>
+          <h1 id="page-title">What counts as resistance?</h1>
+          <p class="hero-lede">A water flea can be detected without its population growing. A plant can form roots while floating. Has either invasion succeeded?</p>
+        </div>
       </div>
-      <div class="hypothesis">
-        <div class="hypothesis-label">BIOTIC RESISTANCE HYPOTHESIS</div>
+      <div class="hypothesis shell">
+        <div class="hypothesis-label">Biotic resistance hypothesis</div>
         <blockquote id="hypothesisText">An ecosystem with high biodiversity is more resistant against non-native species than an ecosystem with lower biodiversity.</blockquote>
-        <a id="hikLink" href="https://v2020.hi-knowledge.org/invasion-biology/" target="_blank" rel="noopener noreferrer">Hi-Knowledge network ↗</a>
+        <a id="hikLink" href="https://v2020.hi-knowledge.org/invasion-biology/" target="_blank" rel="noopener noreferrer">Hi-Knowledge network</a>
       </div>
     </section>
 
     <section class="comparison-section" id="comparison" aria-labelledby="comparison-title">
       <div class="shell">
-        <h2 id="comparison-title">Compare the studies</h2>
-        <div class="facet-bar" role="group" aria-label="Compare by evidence lens">
-          <button type="button" class="facet-button" data-facet="H" aria-pressed="false"><span class="facet-letter">H</span> Hypothesis</button>
-          <button type="button" class="facet-button" data-facet="O" aria-pressed="false"><span class="facet-letter">O</span> Operationalization</button>
-          <button type="button" class="facet-button" data-facet="C" aria-pressed="false"><span class="facet-letter">C</span> Context</button>
-          <button type="button" class="facet-button is-active" data-facet="E" aria-pressed="true"><span class="facet-letter">E</span> Evidence</button>
+        <div class="compare-head">
+          <h2 id="comparison-title">Compare the studies</h2>
+          <div class="facet-bar" role="group" aria-label="Compare by evidence lens">
+            <button type="button" class="facet-button" data-facet="H" aria-pressed="false"><span class="facet-letter">H</span> Hypothesis</button>
+            <button type="button" class="facet-button" data-facet="O" aria-pressed="false"><span class="facet-letter">O</span> Operationalization</button>
+            <button type="button" class="facet-button" data-facet="C" aria-pressed="false"><span class="facet-letter">C</span> Context</button>
+            <button type="button" class="facet-button is-active" data-facet="E" aria-pressed="true"><span class="facet-letter">E</span> Evidence</button>
+          </div>
         </div>
         <p class="facet-help" id="facetHelper" role="status"></p>
         <noscript>Enable JavaScript to compare studies or <a href="docs/RESEARCH.md">read the study notes</a>.</noscript>
-        <div class="study-grid" id="studyCards" aria-busy="true"></div>
-        <p class="small-note"><strong>How to read the verdicts.</strong> Each applies to the claim named on the card. The original Hi-Knowledge labels describe how experts coded the papers. None of these experiments isolates the effect of adding one native species while holding other community properties fixed.</p>
+        <div class="study-comparison">
+          <nav id="studyNav" class="study-nav" aria-label="Jump to a study"></nav>
+          <div class="study-grid" id="studyCards" aria-busy="true"></div>
+        </div>
+        <p class="small-note"><strong>How to read the evidence.</strong> Each assessment applies to the claim it names. The Hi-Knowledge labels show how experts coded the papers. None of these experiments isolates the effect of adding one native species while holding other community properties fixed.</p>
       </div>
     </section>
 
     <section class="difference-section shell" id="differences" aria-labelledby="difference-title">
-      <p class="section-index">02 / INTERPRETATION</p>
+      <p class="section-index">Interpretation</p>
       <h2 id="difference-title">What changed between studies?</h2>
       <p class="section-intro">Compare how the researchers observed invasion, then ask what they thought would prevent it.</p>
       <div class="axis-tabs" role="group" aria-label="Comparison dimension">
@@ -65,7 +74,7 @@
 
     <section class="sources-section" id="sources" aria-labelledby="sources-title">
       <div class="shell">
-        <p class="section-index">03 / PROVENANCE</p>
+        <p class="section-index">Sources</p>
         <h2 id="sources-title">Trace the evidence</h2>
         <p class="section-intro">Choose a publication and a question. If a PDF opens at the beginning, use the printed page and figure below.</p>
         <div class="sources-heading">
@@ -75,10 +84,10 @@
         </div>
         <p class="pin-counter" id="pinCount" aria-live="polite"></p>
         <div id="pinList" class="source-list"></div>
-        <div class="provenance-link"><a href="https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Biotic_resistance.xlsx" target="_blank" rel="noopener noreferrer">Expert workbook (.xlsx) ↗</a><span>Relevant papers · rows 94 and 56</span><a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC5811644.1/Data_Sheet_1.PDF#page=3" target="_blank" rel="noopener noreferrer">Plant supplement · aerial roots, Fig. S2 ↗</a><a href="data/evidence.json">Evidence (.json)</a></div>
+        <div class="provenance-link"><a href="https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Biotic_resistance.xlsx" target="_blank" rel="noopener noreferrer">Expert workbook (.xlsx)</a><span>Relevant papers · rows 94 and 56</span><a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC5811644.1/Data_Sheet_1.PDF#page=3" target="_blank" rel="noopener noreferrer">Plant supplement · aerial roots, Fig. S2</a><a href="data/evidence.json">Evidence (.json)</a></div>
       </div>
     </section>
   </main>
-  <footer class="site-footer"><div class="shell footer-row"><p>Sang Truong · EcoAIRE screening task · TIB 44/2026</p><a href="https://github.com/sangtrx/ecoaire-freshwater-evidence/blob/main/docs/METHODOLOGY.md" target="_blank" rel="noopener noreferrer">Methodology & limitations <span aria-hidden="true">↗</span></a></div></footer>
+  <footer class="site-footer"><div class="shell footer-row"><p>Sang Truong · EcoAIRE screening task · TIB 44/2026</p><a href="https://github.com/sangtrx/ecoaire-freshwater-evidence/blob/main/docs/METHODOLOGY.md" target="_blank" rel="noopener noreferrer">Methodology & limitations</a></div></footer>
 </body>
 </html>

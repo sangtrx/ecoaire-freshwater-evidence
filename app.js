@@ -62,16 +62,18 @@
 
   function citation(study, pin, short) {
     const description = study.authors + " (" + study.year + "), " + pin.printed + ", " + pin.section;
-    return link(short ? pin.printed + " · " + pin.section + " ↗" : "Open PDF ↗",
+    return link(short ? pin.printed + " · " + pin.section : "Open PDF",
       study.pdf + "#page=" + pin.page, short ? "pinned-link" : "", short ? pin.printed + " · " + pin.section + " — " + study.authors + " (" + study.year + "), PDF" : "Open PDF — " + description);
   }
 
   function cardFor(study) {
     const card = el("article", "study-card");
+    card.id = study.id;
+    card.tabIndex = -1;
     const top = el("div", "study-top");
     top.append(el("span", "study-no", study.year), el("span", "study-phase", study.phase));
     const title = el("h3", "study-title");
-    const paper = link(study.short + " ↗", study.pdf);
+    const paper = link(study.short, study.pdf, "", study.short + ". " + study.title + " (PDF, opens in a new tab)");
     paper.title = study.title + " (PDF)";
     title.append(paper);
     const meta = el("p", "study-meta", study.authors + " · ");
@@ -83,9 +85,14 @@
     verdict.append(el("strong", "current-reading", study.direction),
       el("p", "scope", study.causalScope));
     const expert = study.expert;
-    const oldLabel = expert.row ? expert.label + " · row " + expert.row : "No row · paper published after this snapshot";
+    const oldLabel = expert.row
+      ? expert.label + " · row " + expert.row
+      : "No row" + (expert.status ? " · " + expert.status : "");
     verdict.append(el("p", "source-tag", "Hi-Knowledge · " + oldLabel));
-    card.append(verdict, el("p", "facet-text", study[state.facet]));
+    const description = el("p", "facet-text", study[state.facet]);
+    // Keep the selected question's answer first. In Evidence the chart leads.
+    if (state.facet === "E") card.append(verdict, description);
+    else card.append(description, verdict);
 
     const details = el("details", "card-details");
     details.append(el("summary", "", "Limits" + (study.derived ? " & reconstructed counts" : "")));
@@ -117,8 +124,8 @@
       root.append(item);
     }
     const takeaway = state.axis === "measurement"
-      ? "A floating fragment can grow aerial roots. Figure 1A records root formation, but the colonization test on page 5 requires attachment to sediment."
-      : "Restocking a food web changes biomass and species composition together. Would adding one species at the same total biomass have the same effect? These studies leave that question open.";
+      ? "Sampling more water can reveal a water flea that was already there. Requiring a population to exceed its starting density, or a plant to attach to sediment, changes what counts as success."
+      : "Lennon varied nutrient supply. Dzialowski restocked food webs. Petruzzella varied the plants growing together. The last two experiments show how residents can impede invasion, but neither isolates the contribution of species richness.";
     root.append(el("p", "axis-conclusion", takeaway));
     markSelection("axis");
   }
@@ -145,7 +152,11 @@
   function compare(facet) {
     state.facet = facet;
     byId("sourceFacet").value = facet;
-    byId("studyCards").replaceChildren(...studies.map(cardFor));
+    const cards = byId("studyCards");
+    const expanded = new Set([...cards.querySelectorAll("details[open]")]
+      .map(item => item.closest("article").id));
+    cards.replaceChildren(...studies.map(cardFor));
+    for (const id of expanded) byId(id).querySelector("details").open = true;
     byId("facetHelper").textContent = lenses[facet][0] + " · " + lenses[facet][1];
     markSelection("facet");
     renderPins();
@@ -174,8 +185,16 @@
       }
       studies = data.studies;
       byId("hypothesisText").textContent = data.hypothesis.exact_text;
-      for (const s of studies) byId("sourceStudy").add(new Option(s.authors + " (" + s.year + ")", s.id));
+      for (const s of studies) {
+        byId("sourceStudy").add(new Option(s.authors + " (" + s.year + ")", s.id));
+        const jump = el("a", "", String(s.year));
+        jump.href = "#" + s.id;
+        jump.setAttribute("aria-label", s.year + " · " + s.short);
+        byId("studyNav").append(jump);
+      }
       compare(state.facet);
+      const initial = studies.find(s => "#" + s.id === location.hash);
+      if (initial) byId(initial.id).scrollIntoView();
       renderAxis();
       document.querySelectorAll("[data-facet]").forEach(b => b.onclick = () => compare(b.dataset.facet));
       document.querySelectorAll("[data-axis]").forEach(b => b.onclick = () => {

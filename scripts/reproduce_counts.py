@@ -43,7 +43,8 @@ def plant_groups():
         assert richness == (0 if name == "bare" else len(name.split("+")))
         assert k == counts.get(name, 0), f"Unexpected attachment count for {name}"
         if name in ("P+U", "C+U"):
-            assert row["source_basis"].startswith("assumed_one_each_")
+            pair = name.replace("+", "")
+            assert row["source_basis"] == f"assumed_one_each_{pair}_p5_16point7pct_pair_rate"
         if name == "M+P+C+U":
             assert row["source_basis"].startswith("inferred_zero_by_subtraction")
         tanks[richness] += n

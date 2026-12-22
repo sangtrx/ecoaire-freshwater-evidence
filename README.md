@@ -8,7 +8,7 @@ The [biotic resistance hypothesis](https://v2020.hi-knowledge.org/invasion-biolo
 
 ## Explore the comparison
 
-1. Under **Evidence**, compare the two water flea experiments. Switch to **Operationalization** to see what each team changed and measured. **Hypothesis** and **Context** give the predictions and experimental conditions.
+1. Under **Evidence**, compare the two water flea experiments. Switch to **Operationalization** to see what each team changed and measured. **Hypothesis** and **Context** give the predictions and experimental conditions. On a narrow screen, use the year links to jump between studies.
 2. In **Interpret**, switch between **Measurement** and **Meaning**. A larger water sample can improve detection. Requiring population growth changes what counts as success.
 3. Open **Sources** and select Petruzzella and **E**. Page 5 and Figure 1A both report *p* = 0.002. One concerns attachment to sediment, the other root formation. A fragment can grow roots while it floats.
 
@@ -33,7 +33,7 @@ The [biotic resistance hypothesis](https://v2020.hi-knowledge.org/invasion-biolo
 
 ## Data and sources
 
-- The [study records](data/evidence.json) link 12 H/O/C/E summaries (four per paper) to 30 locations in the original publications. The [plant supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC5811644.1/Data_Sheet_1.PDF#page=3) shows aerial roots.
+- The [study records](data/evidence.json) link 12 H/O/C/E summaries (four per paper) to 30 source references. A passage can inform more than one summary. The [plant supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC5811644.1/Data_Sheet_1.PDF#page=3) shows aerial roots.
 - [Expert annotations](data/hi_knowledge_annotations.csv) preserve workbook rows 94 (*Questioned*) and 56 (*Supported*). The 2018 paper appeared after this workbook snapshot. The app gives a separate assessment for each study.
 - [Plant treatment counts](data/petruzzella2018_treatments.csv) distinguish counts reported directly from those reconstructed from percentages. The [study notes](docs/RESEARCH.md) explain which totals are unchanged if two events are allocated differently.
 

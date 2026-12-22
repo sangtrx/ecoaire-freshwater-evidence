@@ -6,7 +6,7 @@ The Hi-Knowledge biotic resistance hypothesis predicts greater resistance to non
 
 ## Extraction
 
-Each entry records the authors’ prediction (H), the treatment and measured response (O), the conditions that affect interpretation (C) and the result for a specific claim (E). The tank was the experimental unit in each study. Each field links to the relevant PDF page and gives the printed page or figure. Values embedded in figures were read from the charts. The workbook labels remain separate from the assessments in the app.
+Each entry records the authors’ prediction (H), the treatment and measured response (O), the conditions that affect interpretation (C) and the result for a specific claim (E). The tank was the experimental unit in each study. For each H/O/C/E entry, the app lists the relevant passages or figures and links to their PDF pages. Values embedded in figures were read from the charts. The workbook labels remain separate from the assessments in the app.
 
 ## Interpretation
 

@@ -10,7 +10,7 @@ The authors expected enrichment to make invasion easier. They varied nutrients i
 
 The paper reports detection in 83% of inoculated tanks at some point in six weeks. A subsequent detection led the authors to infer presence on earlier dates. Sampling increased from 6.4 to 64 L in the final week. Consequently, the recorded presence series mixes detection and inference. Weekly observations from one tank are dependent.
 
-The invader occurred more often in communities with higher diversity and lower biomass. That pattern runs counter to the simple diversity prediction. The repeated-measures models gave *p* = 0.36 for nutrient category and *p* = 0.065 for Shannon diversity. On page 197 the authors label a time interaction for biomass but print only H′ for diversity. It is unclear which term the H′ value describes. Higher measured total phosphorus and nitrogen predicted less frequent presence later (time interactions *p* = 0.039 and 0.027). The categorical treatment and measured concentrations answer different questions. The paper reports no corresponding association for invader abundance or biomass.
+The invader occurred more often in communities with higher diversity and lower biomass. That pattern runs counter to the simple diversity prediction. The authors used generalized estimating equations (GEE) to account for repeated observations within tanks. The presence models gave *p* = 0.36 for nutrient category and *p* = 0.065 for Shannon diversity. On page 197 the authors label a time interaction for biomass but print only H′ for diversity. It is unclear which term the H′ value describes. Higher measured total phosphorus and nitrogen predicted less frequent presence later (time interactions *p* = 0.039 and 0.027). The categorical treatment and measured concentrations answer different questions. The paper reports no corresponding association for invader abundance or biomass.
 
 **Assessment · Neutral for a causal richness effect.** Separate models of correlated predictors cannot isolate a diversity pathway. The authors discuss *Chydorus* dominance, resident biomass and food quality. Their composition axis also loads on other taxa. Historical row 94 is *Questioned*.
 
@@ -47,7 +47,17 @@ The 29.2% excess over average monoculture biomass concerns **native yield**. Its
 
 **Reconstruction from published totals.** The five planted successes occurred in treatments containing *Utricularia vulgaris*, which declined during the trial. Its monoculture accounts for three (50% of six). Page 5 reports 16.7% with either *Potamogeton* (PU) or *Ceratophyllum* (CU). Applied to each pair, that gives one of six in each. Read as a pooled rate, it gives two of twelve and also allows a 2–0 or 0–2 split. Either reading accounts for all five successes, leaving zero in the four-species treatment by subtraction. The CSV assumes the 1–1 split. This choice affects comparisons by rooting type because only PU contains a rooted native.
 
-The [treatment table](../data/petruzzella2018_treatments.csv) gives 3/24, 2/36 and 0/6 at richness 1, 2 and 4. The exploratory unblocked Fisher comparison of monocultures with two- and four-species stands (3/24 versus 2/42, two-sided *p* ≈ 0.345) cannot evaluate the authors’ root-formation model. Of the 42 multispecies tanks, 36 held pairs and six held all four species. Only 30 combined rooted and non-rooted species. Six repeats of a single four-species community give little basis for generalizing to other combinations.
+**Attachment by native species richness.** The [treatment table](../data/petruzzella2018_treatments.csv) gives the following counts for the 66 planted tanks.
+
+| Native species per tank | Assemblages | Tanks with attachment / tanks tested |
+| --- | --- | --- |
+| 1 | Four monocultures | 3/24 |
+| 2 | Six species pairs | 2/36 |
+| 4 | One four-species assemblage | 0/6 |
+
+Pooling the 36 two-species tanks with the six four-species tanks gives 2/42 for multispecies stands. The exploratory two-sided Fisher comparison with monocultures (3/24) gives *p* ≈ 0.345. It ignores blocks and concerns attachment. It cannot evaluate the authors’ root-formation model.
+
+Of the 42 multispecies tanks, only 30 combined rooted and non-rooted species. Six repeats of a single four-species community give little basis for generalizing to other combinations.
 
 [Table 1 and methods, pp. 3–4](https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2018.00134/pdf#page=3) · [Results and Table 2, p. 5](https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2018.00134/pdf#page=5) · [Figs. 1–5, pp. 6–8](https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2018.00134/pdf#page=6) · [Supplementary Figs. 2–5](https://pmc-oa-opendata.s3.amazonaws.com/PMC5811644.1/Data_Sheet_1.PDF#page=3)
 
