@@ -77,7 +77,7 @@ def main():
     assert fisher_two_sided(3,8,1,16)>0.05
     assert fisher_two_sided(3,8,0,16)<0.05
     assert fisher_two_sided(4,8,1,16)<0.05
-    print("SCIENTIFIC_LIMITS: 24 mesocosms (not measured Daphnia individuals) are units; AZ+IP pooling ignores predator and phosphorus strata; intervention jointly alters native richness and biomass; interval uses independent-binomial approximation, not authors multilevel estimator.")
+    print("SCIENTIFIC_LIMITS: 24 mesocosms (not measured Daphnia individuals) are units; AZ+IP pooling ignores predator and phosphorus strata; intervention jointly alters native richness and biomass; interval uses independent-binomial approximation, separate from the published multifactor contingency test.")
     print("D2007_SUMMARY_SENSITIVITY_PASS")
 
 

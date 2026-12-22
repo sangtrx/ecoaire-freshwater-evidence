@@ -6,14 +6,15 @@
     "url": "https://v2020.hi-knowledge.org/invasion-biology/",
     "network_json": "https://v2020.hi-knowledge.org/invasion-biology/json/Biology_v1.json",
     "workbook": "https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Biotic_resistance.xlsx",
-    "workbook_sha256": "f5ed24711d66c39c70a0e53371c33ab72ffd0eb2c50701d7ba2ebbc577147e77"
+    "workbook_sha256": "f5ed24711d66c39c70a0e53371c33ab72ffd0eb2c50701d7ba2ebbc577147e77",
+    "network_sha256": "d94a471ebbf58b67979c36de65abacf2168f085c56866f3be5b24596bb55bda4"
   },
   "shortlist": [
     {
       "id": "BR",
       "name": "Biotic resistance",
       "decision": "SELECTED",
-      "reason": "Selected: original Hi-K workbook and two source-coded freshwater plankton papers, plus independent 2018 controlled aquatic-plant field-relevant greenhouse experiment with accessible original full PDF. 2018 study postdates workbook."
+      "reason": "Two coded freshwater experiments use the same invader but different interventions. A plant experiment separates root formation, sediment attachment and growth."
     },
     {
       "id": "PP",
@@ -29,22 +30,22 @@
     }
   ],
   "terminology": {
-    "expert_label": "Historical expert-annotated coding; shown separately from this review.",
-    "assessment": "Conditional source-grounded reading, never a proof or independent external scientific review.",
-    "difference": "2003 uses detection/presence after nutrient perturbation; 2007 defines successful establishment as persisted increased population density; 2018 defines establishment as rooted invader fragments and short-term biomass growth. These distinct success criteria are not interchangeable.",
-    "limitation": "A result supporting ‘resident-community resistance’ does not automatically identify biodiversity/richness as the causal agent."
+    "expert_label": "Historical Hi-Knowledge annotation on the paper.",
+    "assessment": "Direction applies to the claim named on each card. Neutral means the design cannot resolve that claim.",
+    "difference": "A measurement changes how a response is observed. A change in the proposed driver or biological process changes the question.",
+    "limitation": "Resistance by a resident community can arise from several properties of that community."
   },
   "studies": [
     {
       "id": "lennon2003",
       "year": 2003,
-      "short": "Nutrient gradient",
+      "short": "Nutrient enrichment",
       "authors": "Lennon, Smith & Dzialowski",
       "title": "Invasibility of plankton food webs along a trophic state gradient",
       "journal": "Oikos 103:191–203",
       "doi": "10.1034/j.1600-0706.2003.12260.x",
       "pdf": "https://lennonlab.github.io/assets/publications/Lennon_etal_2003.pdf",
-      "taxon": "Invasive zooplankton (Daphnia lumholtzi)",
+      "taxon": "Daphnia lumholtzi",
       "habitat": "Freshwater plankton",
       "location": "University of Kansas indoor freshwater mesocosms",
       "design": "Nutrient-gradient factorial experiment; diversity measured as a downstream community attribute",
@@ -56,19 +57,19 @@
         "measure": "Number of native species",
         "outcome": "Establishment success"
       },
-      "direction": "Challenges richness-only prediction",
-      "directionClass": "challenges",
-      "causalScope": "Indirect: nutrient intervention, native diversity observed",
-      "phase": "Attempted establishment / detection",
-      "H": "The authors primarily test whether nutrient enrichment changes Daphnia lumholtzi invasion success. A secondary biotic-resistance expectation is that nutrient-induced, diversity-poor communities should be easier to invade.",
-      "O": "Twenty-four 300-L tanks: 3 nutrient levels × 8 tanks; four inoculated tanks per nutrient level received 100 gravid D. lumholtzi each and four were uninoculated references. N/P concentrations and zooplankton richness, Shannon diversity, biomass and composition were measured; invasion assessed mainly by repeated detection/presence–absence.",
-      "C": "Six-week indoor freshwater mesocosms, Kansas; similar native zooplankton inoculum in all tanks. Nutrient supply caused changes in diversity, biomass and the identity/dominance of Chydorus sphaericus. Native richness was not independently randomized. Nondetection can include sampling sensitivity.",
-      "E": "D. lumholtzi was more often observed in low-nutrient, lower-biomass, higher-diversity assemblages, counter to a simple richness-resistance prediction. Stronger evidence points to nutrient-mediated community composition and Chydorus dominance rather than an isolated effect of richness. Zooplankton diversity was marginal as a predictor in the GEE (reported P = 0.065). This does not establish that higher diversity causes invasion.",
+      "direction": "Neutral on a causal richness effect",
+      "causalScope": "Nutrients varied. Diversity was observed alongside biomass and species composition.",
+      "phase": "Detection",
+      "H": "The authors expected nutrient enrichment to favour invasion. More food and a possible loss of resident diversity were two reasons why Daphnia might fare better.",
+      "O": "Of 24 tanks (300 L each), eight received each nutrient level. Four per level received 100 gravid Daphnia lumholtzi each. The other 12 served as references. A later detection counted as evidence of earlier presence in the same tank.",
+      "C": "Kansas, six weeks indoors. The researchers increased sample volume from 6.4 L to 64 L in week six. At week five, richness ranged from four to eight species. Shifts in dominance drove much of the change in biomass-weighted Shannon diversity.",
+      "E": "Daphnia appeared more often in communities with higher Shannon diversity and lower biomass. That pattern ran against the simple diversity prediction. The presence analysis reports p = 0.065 for Shannon diversity (H′). The categorical nutrient test gave p = 0.36, although presence declined later at higher measured nutrient concentrations.",
       "caveats": [
-        "Randomization concerns nutrients, not richness; do not present a causal diversity effect.",
-        "The paper's principal prediction concerns trophic state, not solely the canonical Hi-K biotic-resistance hypothesis.",
-        "Shannon diversity and species composition do not reduce to native species count, despite the workbook's simplified field.",
-        "Detection/presence is not the same threshold as the 2007 study's defined sustained establishment."
+        "The paper reports random allocation of the invader within nutrient levels. It does not report randomized native richness.",
+        "Shannon diversity reflects how biomass is distributed among species. A community can become less even without losing species.",
+        "The models tested predictors separately. Community composition, biomass and food quality remain competing explanations. A miss can reflect low abundance.",
+        "The authors found no corresponding predictor of invader abundance or biomass. Presence includes inferred observations.",
+        "Page 197 labels the biomass interaction with time explicitly. It gives H′ without specifying whether its p-value refers to a main effect or an interaction."
       ],
       "pins": [
         {
@@ -77,13 +78,22 @@
           "section": "Introduction",
           "printed": "p. 192",
           "page": 2,
-          "locator": "nutrient gradient expectation and the Daphnia invasion attempt",
+          "locator": "primary question about trophic state",
           "needle": "experimental mesocosms"
+        },
+        {
+          "id": "L03-H2",
+          "facet": "H",
+          "section": "Discussion · predictions",
+          "printed": "p. 198",
+          "page": 8,
+          "locator": "enrichment, food and diversity predictions",
+          "needle": "we predicted"
         },
         {
           "id": "L03-O1",
           "facet": "O",
-          "section": "Methods: Mesocosm facility and trophic treatments",
+          "section": "Methods · Mesocosm facility and trophic treatments",
           "printed": "p. 192",
           "page": 2,
           "locator": "24 mesocosms and 3 nutrient levels",
@@ -92,52 +102,102 @@
         {
           "id": "L03-O2",
           "facet": "O",
-          "section": "Methods: inoculation and detection",
+          "section": "Methods · inoculation and detection",
           "printed": "p. 193",
           "page": 3,
           "locator": "sampling sensitivity and invader presence definition",
           "needle": "detection limit"
         },
         {
+          "id": "L03-O3",
+          "facet": "O",
+          "section": "Methods · predictor models",
+          "printed": "p. 194",
+          "page": 4,
+          "locator": "biomass-based diversity and separate models",
+          "needle": "GENMOD models separately"
+        },
+        {
+          "id": "L03-C2",
+          "facet": "C",
+          "section": "Methods · inoculation and detection",
+          "printed": "p. 193",
+          "page": 3,
+          "locator": "sampling volumes by week and inferred presence",
+          "needle": "detection limit"
+        },
+        {
           "id": "L03-C",
           "facet": "C",
-          "section": "Results: native diversity and biomass",
+          "section": "Results · native diversity and biomass",
           "printed": "p. 196",
           "page": 6,
-          "locator": "Shannon diversity, biomass, and Fig. 2–4",
+          "locator": "week-five richness, dominance and Shannon diversity in Fig. 4",
           "needle": "Shannon-Wiener Index"
+        },
+        {
+          "id": "L03-E0",
+          "facet": "E",
+          "section": "Results · detection",
+          "printed": "p. 196",
+          "page": 6,
+          "locator": "83% over six weeks (continues on p. 197), abundance and biomass",
+          "needle": "detected in 83%"
         },
         {
           "id": "L03-E1",
           "facet": "E",
-          "section": "Results: invasion and community PCA",
+          "section": "Results · invasion and community PCA",
           "printed": "p. 197",
           "page": 7,
-          "locator": "association with native composition; Table 1 and Fig. 5",
-          "needle": "Fig. 5"
+          "locator": "presence model, nutrient categories and measured concentrations, Table 1 and Fig. 5",
+          "needle": "qualitative nutrient treatments"
         },
         {
           "id": "L03-E2",
           "facet": "E",
-          "section": "Discussion: community structure",
+          "section": "Discussion · community structure",
           "printed": "p. 198",
           "page": 8,
-          "locator": "native biomass, species identity and Fig. 6",
+          "locator": "Fig. 6, biomass and diversity along the community axis",
           "needle": "Fig. 6"
+        },
+        {
+          "id": "L03-E3",
+          "facet": "E",
+          "section": "Discussion · alternatives",
+          "printed": "p. 199",
+          "page": 9,
+          "locator": "community composition, biomass and food quality as competing explanations",
+          "needle": "low quality food resources"
         }
       ],
-      "evidence_label": "neutral"
+      "evidence_label": "neutral",
+      "measurement": [
+        "Detecting an invader",
+        "A larger water sample can improve detection without changing the question. Counting species and weighting them by biomass capture different aspects of diversity."
+      ],
+      "meaning": [
+        "Does enrichment favour invasion?",
+        "Diversity enters as one possible consequence of enrichment. The experiment cannot show what changing species count alone would do."
+      ],
+      "result": {
+        "label": "Detected at least once",
+        "percent": 83,
+        "tanks": 12,
+        "note": "All nutrient levels combined over six weeks."
+      }
     },
     {
       "id": "dzialowski2007",
       "year": 2007,
-      "short": "Food-web manipulation",
+      "short": "Food-web depletion",
       "authors": "Dzialowski, Lennon & Smith",
       "title": "Food web structure provides biotic resistance against plankton invasion attempts",
       "journal": "Biological Invasions 9:257–267",
       "doi": "10.1007/s10530-006-9030-8",
       "pdf": "https://lennonlab.github.io/assets/publications/Dzialowski_etal_2007.pdf",
-      "taxon": "Invasive zooplankton (Daphnia lumholtzi)",
+      "taxon": "Daphnia lumholtzi",
       "habitat": "Freshwater plankton",
       "location": "University of Kansas indoor freshwater mesocosms",
       "design": "3 food-web manipulations × 2 phosphorus levels, four replicates per combination",
@@ -149,18 +209,17 @@
         "measure": "Number of native species",
         "outcome": "Establishment success"
       },
-      "direction": "Qualified support for resident-community resistance",
-      "directionClass": "supports",
-      "causalScope": "Food-web treatment causal, richness vs biomass inseparable",
-      "phase": "Short-term establishment",
-      "H": "Depleting the resident zooplankton community should make D. lumholtzi easier to establish; predator and phosphorus treatments might change establishment indirectly.",
-      "O": "Twenty-four 300-L tanks with 3 food-web treatments (low zooplankton LZ, ambient native zooplankton AZ, AZ plus invertebrate predator) crossed with 2 phosphorus levels, four replicates per cell. All 24 received 15 adult D. lumholtzi. Establishment explicitly required density above initial 0.05 L⁻¹ at final sampling; measured native richness, cladoceran biomass, composition, chlorophyll a and water nutrients.",
-      "C": "Four-week indoor Kansas freshwater mesocosms. LZ filtration removed many macrozooplankton; AZ and predator treatments reintroduced native taxa. Depletion changed both native richness and biomass, and species identity also varied. Not a natural whole-lake invasion experiment.",
-      "E": "D. lumholtzi established in 4/8 low-zooplankton tanks and 0/16 ambient/predator tanks; food-web treatment significant (G²=10.52; P=0.005), but phosphorus was not (P=1.0). Supports a protective native-community effect under experimental conditions, NOT a unique causal effect of species richness: biomass and richness jointly changed.",
+      "direction": "Supports resistance by residents",
+      "causalScope": "Restocking changed richness, biomass and species composition together.",
+      "phase": "Establishment",
+      "H": "The authors expected Daphnia to establish more often when resident biomass and diversity were low. They also predicted that a predator or extra phosphorus would favour establishment.",
+      "O": "Three food webs crossed with two phosphorus levels gave six groups of four tanks. Each 300 L tank received 15 adults. Establishment required a final density above the starting 0.05 individuals/L at week four.",
+      "C": "Kansas, indoors. All tanks began with filtered water. Eight remained depleted, eight received native zooplankton and eight received those residents plus a predator. The researchers added a 75 L sample at the final census to detect rare animals.",
+      "E": "Only depleted tanks met the threshold, two at each phosphorus level. The authors report a food-web effect (G² = 10.52, p = 0.005) and no detectable phosphorus effect (p = 1.0). Predator addition did not produce the predicted increase. Native richness and cladoceran biomass were both lower in depleted tanks.",
       "caveats": [
-        "Richness and biomass were jointly reduced; authors explicitly say their separate roles cannot be identified.",
-        "The experiment tested establishment conditional on a fixed deliberate inoculation, not natural propagule arrival or long-run spread.",
-        "The two plankton papers share investigators, invader species and broadly similar experimental infrastructure: not fully independent field replications."
+        "The 0/16 total combines 0/8 restocked and 0/8 restocked with predators. The published test retained three food webs.",
+        "No successes in either restocked group gives little information about a separate predator effect. The final census cannot establish uninterrupted growth.",
+        "Both Kansas studies used the same invader and shared investigators. They offer a useful comparison within one system, with limited coverage of other ecosystems."
       ],
       "pins": [
         {
@@ -175,7 +234,7 @@
         {
           "id": "D07-O1",
           "facet": "O",
-          "section": "Methods: Food web manipulations",
+          "section": "Methods · Food web manipulations",
           "printed": "p. 259",
           "page": 3,
           "locator": "3 × 2 factorial food-web/phosphorus treatments",
@@ -184,52 +243,94 @@
         {
           "id": "D07-O2",
           "facet": "O",
-          "section": "Methods: establishment definition and analyses",
+          "section": "Methods · establishment definition and analyses",
           "printed": "p. 260",
           "page": 4,
           "locator": "15 Daphnia introduced on p.259; final density criterion on p.260",
           "needle": "initial stocking density"
         },
         {
+          "id": "D07-C2",
+          "facet": "C",
+          "section": "Methods · Food web manipulations",
+          "printed": "p. 259",
+          "page": 3,
+          "locator": "filtered water, restocking and predator density",
+          "needle": "Low Zooplankton"
+        },
+        {
+          "id": "D07-C3",
+          "facet": "C",
+          "section": "Methods · establishment definition and analyses",
+          "printed": "p. 260",
+          "page": 4,
+          "locator": "repeated sampling and extra 75 L sample at the final census",
+          "needle": "75 l sample"
+        },
+        {
           "id": "D07-C",
           "facet": "C",
-          "section": "Results: native biomass and richness",
+          "section": "Figure 2 · native community",
           "printed": "p. 263",
           "page": 7,
-          "locator": "both richness and cladoceran biomass differ; Fig. 2",
+          "locator": "biomass and richness by treatment and day",
           "needle": "Fig. 2"
         },
         {
           "id": "D07-E1",
           "facet": "E",
-          "section": "Results: establishment of D. lumholtzi",
+          "section": "Results · establishment of D. lumholtzi",
           "printed": "p. 261",
           "page": 5,
-          "locator": "four of eight depleted tanks vs zero of sixteen full-native tanks; G²=10.52",
+          "locator": "4/8 depleted and 0/16 restocked, food-web and nutrient tests in Results text",
           "needle": "four of the eight"
         },
         {
           "id": "D07-E2",
           "facet": "E",
-          "section": "Discussion: richness vs biomass",
+          "section": "Discussion · richness vs biomass",
           "printed": "p. 264",
           "page": 8,
           "locator": "authors cannot separate native richness and biomass; Figs. 3–4",
           "needle": "difficult to conclude"
         }
       ],
-      "evidence_label": "supports"
+      "evidence_label": "supports",
+      "measurement": [
+        "Exceeding the starting density",
+        "An animal can be detected at week four yet remain below the stocking density. That observation satisfies a presence criterion and fails this establishment test."
+      ],
+      "meaning": [
+        "Does the resident food web protect a tank?",
+        "Restocking changes the community as a whole. Evidence for that intervention leaves open whether adding a species at fixed biomass would help."
+      ],
+      "result": {
+        "label": "Above starting density at week four",
+        "rows": [
+          [
+            "Depleted",
+            4,
+            8
+          ],
+          [
+            "Restocked (AZ + IP)",
+            0,
+            16
+          ]
+        ],
+        "note": "Restocked tanks without predators (AZ) and with predators (IP) each had 0/8."
+      }
     },
     {
       "id": "petruzzella2018",
       "year": 2018,
-      "short": "Aquatic plant resistance",
+      "short": "Native plant assemblages",
       "authors": "Petruzzella et al.",
       "title": "Mechanisms of Invasion Resistance of Aquatic Plant Communities",
       "journal": "Frontiers in Plant Science 9, article 134",
       "doi": "10.3389/fpls.2018.00134",
       "pdf": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2018.00134/pdf",
-      "taxon": "Lagarosiphon major (invasive submerged freshwater plant)",
+      "taxon": "Lagarosiphon major",
       "habitat": "Submerged freshwater macrophytes",
       "location": "Netherlands Institute of Ecology greenhouse, Wageningen, Netherlands",
       "design": "Twelve plant-assemblage treatments × six blocks, 72 experimental 10-L tanks",
@@ -242,32 +343,26 @@
         "measure": null,
         "outcome": null
       },
-      "direction": "Qualified support: native vegetation, experimental richness and functional identity limited invader rooting and short-term growth",
-      "directionClass": "supports",
+      "direction": "Supports resistance by native plants",
       "evidence_label": "supports",
-      "causalScope": "Greenhouse manipulation of plant assemblages; identity/composition and richness not fully separable; limited field generalizability",
-      "phase": "Introduced fragments: rooting and growth",
-      "H": "Native plant communities should suppress colonization and growth of Lagarosiphon major fragments compared with bare sediment; higher native richness should enhance resistance through selection/complementarity, and rooted native plants should resist a rooted invader particularly strongly.",
-      "O": "72 10-L greenhouse mesocosms: twelve native assemblages (0/1/2/4 native species) × six replicate tanks; eight native shoots per planted tank. After two weeks, two 15-cm invader fragments per tank, followed for eight weeks. Two distinct root outcomes: colonization required >=1 fragment with roots ATTACHED to sediment (Results p.5); Figure 1A separately models whether roots were PRESENT/FORMED, which is not demonstrated to be identical to attachment (Methods p.4; Supplementary Fig.2). Root biomass is evaluated conditional on roots present; other outcomes include shoot biomass, root:shoot ratio and relative growth rate. TANK, not fragment, is the sampling unit.",
-      "C": "Netherlands greenhouse freshwater macrophytes, 2016; two rooted and two non-rooted native species and a rooted invader, with nutrients supplied mainly by sediment. Richness groups have 1/4/6/1 unique assemblage compositions at 0/1/2/4 species; four-species treatment has only six replicate tanks. Utricularia vulgaris weakened during the trial, so native vigor, functional identity and richness covary. Not a whole-lake field experiment.",
-      "E": "Sediment-attached colonization: 4/6 bare vs 5/66 native-planted tanks (source Fisher p=0.002). All five planted cases occurred in Utricularia vulgaris-containing assemblages (derived from published treatment totals, not raw tank records). Within-planted attached colonization for 1 vs 2–4 species was 3/24 vs 2/42 (exploratory Fisher p=0.345); this is NOT Fig.1A's root presence/formation model (distinct outcome, χ²=9.25, p=0.002). Four-species mixtures overyielded average native monocultures by 29.2%, mainly linked to rooted-species selection.",
+      "causalScope": "Presence, richness and identity overlap. Only one mixture contained all four species.",
+      "phase": "Colonization & growth",
+      "H": "Native vegetation should hinder colonization and growth. The authors expected greater resistance with more native species and especially with rooted competitors that resemble the invader.",
+      "O": "Each of 12 treatments had six 10 L tanks (72 total). Planted tanks started with eight native shoots. After two weeks, each tank received two floating fragments. Colonization required at least one fragment with roots attached to sediment. The authors also measured root formation and growth.",
+      "C": "A Dutch greenhouse, six blocks and eight weeks after introduction. The 0, 1, 2 and 4 species levels represented 1, 4, 6 and 1 compositions. Native species differed in rooting habit and performance. Some Utricularia vulgaris plants began to die.",
+      "E": "Sediment attachment was less frequent with native plants (5/66) than on bare sediment (4/6, Fisher p = 0.002). Root formation, shoot mass and relative growth rate declined across the full richness gradient, including bare sediment. Stands with rooted natives, alone or alongside non-rooted species, suppressed growth most.",
       "caveats": [
-        "Fragment root formation and short-term biomass are not equivalent to sustained zooplankton population establishment in Dzialowski (2007).",
-        "Do not conflate sediment-attached colonization (Results p.5, Fisher exact) with any root presence/root formation (Figure 1A, generalized mixed model); equal rounded p=0.002 does not make these the same dependent variable. Supplementary Figure 2 shows roots can form while fragments still float.",
-        "Root biomass and root:shoot ratio are conditional on roots being formed; non-rooted fragments do not contribute to that response.",
-        "Species richness, plant identity and functional group are not independently varied in all combinations. Partitioning a selection effect is not definitive proof of an ecological causal pathway.",
-        "Results are from 10-L greenhouse containers with sediment-enriched nutrients and eight weeks of invasion, not direct whole-lake or river estimates.",
-        "Original expert workbook predates publication; no Hi-K Supported/Questioned label exists for this 2018 paper.",
-        "Only one four-species assemblage (six tanks) was tested, compared with 4 monocultures (24 tanks) and 6 two-species assemblages (36 tanks). A single richness coefficient does not automatically separate identity/composition or native presence from richness.",
-        "Published root-colonization counts favor any native plants over bare sediment (4/6 vs 5/66); an exploratory within-planted richness comparison is not significant under a simple unblocked Fisher test (p≈0.345). This is not a re-fit of the authors' blocked GLMM.",
-        "Utricularia vulgaris began dying during the experiment; all 5 sediment-attached colonizations among 66 native-planted tanks occurred in U-containing compositions (3 U monocultures, 1 C+U and 1 P+U, inferred from Table 1/Results). This is a post-hoc composition association, not isolated U causality or the distinct root-presence GLMM.",
-        "Supplementary Figures 3–5 show candidate physical barrier and nutrient trajectories (mean per treatment, n=6). Neither physical blocking nor nutrient depletion was independently randomized as a mechanism; do not claim identified mediation."
+        "A floating fragment can form aerial roots. Figure 1A models root presence (χ² = 9.25, p = 0.002). The identical rounded p-value for attachment comes from a different test.",
+        "Root mass and root-to-shoot ratio in the richness analysis describe only tanks with roots. This subset can differ across treatments.",
+        "Support for functional similarity was partial. Root mass given roots did not consistently differ between rooted and non-rooted stands. The selection analysis partitions native yield and cannot establish how residents suppressed the invader.",
+        "Only one four-species assemblage was replicated. The six tanks repeat that composition. They do not represent six different mixtures.",
+        "The authors discuss physical barriers and nutrient competition. Chemical inhibition by native plants (allelopathy) remains speculative. The experiment did not isolate these mechanisms or test long-term persistence in lakes."
       ],
       "pins": [
         {
           "id": "P18-H",
           "facet": "H",
-          "section": "Introduction: explicit hypotheses",
+          "section": "Introduction · explicit hypotheses",
           "printed": "p. 2",
           "page": 2,
           "locator": "native presence, species richness and limiting-similarity predictions",
@@ -279,17 +374,17 @@
           "section": "Experimental Design, Table 1",
           "printed": "p. 3",
           "page": 3,
-          "locator": "12 native treatments × 6 replicates; 72 tanks; 0/1/2/4 species",
+          "locator": "Table 1, 12 treatments × 6 replicates, eight native shoots per planted tank and two invader fragments per tank",
           "needle": "Experimental Design"
         },
         {
           "id": "P18-O2",
           "facet": "O",
-          "section": "Plant Harvest and Data Collection",
+          "section": "Data analyses · root outcomes",
           "printed": "p. 4",
           "page": 4,
           "locator": "sediment-attached colonization definition, separate root formation model, conditional root dry mass and RGR",
-          "needle": "root:shoot ratio"
+          "needle": "presence or absence of roots"
         },
         {
           "id": "P18-C",
@@ -297,16 +392,25 @@
           "section": "Experimental Design",
           "printed": "p. 3",
           "page": 3,
-          "locator": "rooted/non-rooted assemblages, nutrient location and invader fragments",
+          "locator": "assemblage composition, blocks and floating fragments",
           "needle": "functional groups"
+        },
+        {
+          "id": "P18-C2",
+          "facet": "C",
+          "section": "Results · native performance",
+          "printed": "p. 5",
+          "page": 5,
+          "locator": "decline of U. vulgaris during the trial",
+          "needle": "plants started dying"
         },
         {
           "id": "P18-E0",
           "facet": "E",
-          "section": "Results: colonization counts, Fisher exact comparison",
+          "section": "Results · colonization counts, Fisher exact comparison",
           "printed": "p. 5",
           "page": 5,
-          "locator": "sediment-ATTACHED colonization: bare 4/6 vs planted 5/66; all five planted cases in U-containing treatments by source-count reconstruction, Fisher p=0.002",
+          "locator": "attached roots, 4/6 bare and 5/66 planted (Fisher p = 0.002), treatment percentages and Table 2",
           "needle": "only 5"
         },
         {
@@ -344,13 +448,46 @@
           "page": 8,
           "locator": "functional group identity and rooted native competitors",
           "needle": "FIGURE 5"
+        },
+        {
+          "id": "P18-E5",
+          "facet": "E",
+          "section": "Discussion · possible mechanisms",
+          "printed": "p. 9",
+          "page": 9,
+          "locator": "canopy obstruction, access to sediment nutrients and possible allelopathy",
+          "needle": "allelopathic effects"
         }
-      ]
+      ],
+      "derived": "All five planted successes involved Utricularia vulgaris. Its monoculture accounts for three. The other two came from its pairs with Potamogeton and Ceratophyllum combined. The table assumes one in each pair. This split leaves the pooled counts unchanged. Attachment occurred in 3/24 monocultures and 2/42 multispecies stands (post-hoc, unblocked Fisher p = 0.345). These counts do not test the root-formation model.",
+      "measurement": [
+        "Forming roots or reaching sediment?",
+        "Roots can develop while a fragment floats. A photograph of roots alone cannot establish attachment. Shoot mass and relative growth rate measure the amount and rate of growth."
+      ],
+      "meaning": [
+        "What makes a plant community resistant?",
+        "Preventing attachment and slowing growth are distinct ecological claims. The authors also ask whether a rooted competitor matters more than species count alone."
+      ],
+      "result": {
+        "label": "Attached to sediment after eight weeks",
+        "rows": [
+          [
+            "Bare sediment",
+            4,
+            6
+          ],
+          [
+            "Native plants",
+            5,
+            66
+          ]
+        ],
+        "note": "One attached fragment sufficed for a tank to count."
+      }
     }
   ],
   "provenance": {
-    "reviewed": "2026-12-11",
-    "original_invitation": "TIB EcoAIRE 44/2026 Gmail invitation and original one-page PDF (private; not reproduced in public repository)",
+    "reviewed": "2026-12-22",
     "expert_workbook_retrieved": "2026-12-11",
     "author_fulltext_pdf_sha256": {
       "lennon2003": "d95e620f06d0ad32f195f080d80897dccf8d4c9fe348aeb4baed8059c4edbb04",
@@ -358,14 +495,12 @@
       "petruzzella2018": "040d0b6e491dc700a1f53ee16345f00ab85f6be80d1f3956907c5024397cfd87"
     },
     "gu_original": "Gu et al. 2014 screened out; site summaries do not reproduce paper-reported negative five-site fit under ratio-of-mean-masses computation. Mean of survey ratios can differ; no author error is asserted. See docs/CANDIDATE_AUDIT.md.",
-    "independent_external_review": "NOT RUN",
-    "status": "SOURCE-CHECKED INTERNAL REVIEW; INDEPENDENT EXTERNAL SCIENTIFIC REVIEW NOT RUN",
     "hi_k_workbook_metadata": {
       "file_modified_utc": "2017-10-17T10:22:25Z",
       "latest_article_year_observed_in_relevant_papers": 2015,
       "note": "Date comes from Excel core.xml file metadata; latest article year from full original 'Relevant papers' sheet. The workbook is an historical snapshot, not a current exhaustive literature index."
     },
-    "petruzzella_binary_outcome_source": "Petruzzella 2018 printed Results p.5 and Table 1 p.3. Counts by 12 assemblages reconstructed using published group totals and reported 50%/16.7% U-containing treatment rates; source paper did not publish raw per-tank observations in this comparison.",
+    "petruzzella_binary_outcome_source": "Table 1 (p. 3) and Results (p. 5). Reported totals are 4/6 bare and 5/66 planted. U alone accounts for 3/6 (50%). The 16.7% for PU or CU implies two successes across twelve tanks. Assigning one to each pair assumes the rate applies separately. Other allocations of those two leave the grouped totals unchanged. The four-species zero follows by subtraction. No individual tank outcomes were supplied.",
     "petruzzella_supplementary_original": {
       "document": "Petruzzella et al 2018 Data_Sheet_1.PDF supplementary material (6 pages)",
       "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC5811644.1/Data_Sheet_1.PDF",

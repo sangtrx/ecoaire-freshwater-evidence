@@ -1,5 +1,7 @@
 # R9 | What does the Petruzzella (2018) experiment actually identify?
 
+> **Interpretation of the archived calculations.** Page 5 reports 16.7% for PU or CU. This analysis assigns one event to each pair. Reading that rate as pooled also permits 2–0 or 0–2. All readings leave two events among pairs and zero in the four-species treatment. The exploratory contrast by rooted-native presence depends on this split because PU contains a rooted native and CU does not. Treat its reported 1/48 versus 4/18 and associated test as conditional on the 1–1 allocation. See the [current study notes](RESEARCH.md).
+
 **EcoAIRE Ref. 44/2026 · 12 December 2026 (ICT).** This is an internal critical research note—not an independent scientific review or a replication from raw tank-level measurements. Scope: the **already selected** Petruzzella et al. (2018) paper, with direct visual reading of its original Table 1 (printed p.3) and Results/Table 2 (printed p.5), checksum verification, and auditable calculations from the **published counts**. We do **not** add another study or grow the web application beyond a concise H/O/C/E correction.
 
 ## Decision
@@ -46,7 +48,7 @@ For **attached colonization within native planting**, richness 1: **3/24** versu
 
 ## 5. What to say in the applicant-facing H/O/C/E
 
-**Hypothesis (H):** More native plants and functionally similar rooted competitors may impede invader establishment; richness may raise resistance through complementarity and/or selection.
+**Hypothesis (H):** Native vegetation and functionally similar rooted competitors may impede invader establishment; richness may raise resistance through complementarity and/or selection.
 
 **Operationalization (O):** 12 native assemblages (0/1/2/4 species, 1/4/6/1 compositions), 6 mesocosms each, two invader fragments per mesocosm. Sediment attachment vs any root formation and conditional growth are different endpoints.
 

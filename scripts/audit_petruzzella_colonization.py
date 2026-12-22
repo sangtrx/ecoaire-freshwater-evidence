@@ -38,6 +38,15 @@ rows=list(csv.DictReader((root/"data/petruzzella2018_treatments.csv").open(newli
 assert len(rows)==12
 assert [int(r["treatment"]) for r in rows]==list(range(1,13))
 assert len(set(r["assemblage"] for r in rows))==12
+# Table 1 gives six tanks per assemblage. Read p. 5's 16.7% as applying
+# separately to PU and CU for this CSV. Pooling both allows two more splits.
+by_name={r["assemblage"]:r for r in rows}
+for pair in ("C+U","P+U"):
+  assert by_name[pair]["source_basis"].startswith("assumed_one_each_")
+assert by_name["M+P+C+U"]["source_basis"].startswith("inferred_zero_by_subtraction")
+for pu,cu in ((2,0),(1,1),(0,2)):
+  assert round(100*(pu+cu)/12,1)==16.7 and 5-3-pu-cu==0
+print("PU_CU_SPLIT: CSV assumes 1+1. Pooled 16.7% also allows 2+0 or 0+2. All give two pair successes and zero other planted successes outside U, PU and CU.")
 expected_nonzero={"bare":4,"U":3,"C+U":1,"P+U":1}
 for r in rows:
   assert int(r["sediment_attached_root_colonized"])==expected_nonzero.get(r["assemblage"],0),("TREATMENT_COUNT_SOURCE_MISMATCH",r["assemblage"])
@@ -131,7 +140,7 @@ for rich in [0,1,2,4]:
 print(f"Bare vs any native planting: 4/6 vs 5/66; risk difference +{100*(4/6-5/66):.1f} percentage points; 2-sided Fisher p={main:.6f}")
 print(f"R9_BARE_NATIVE_NEWCOMBE95: RD=+{4/6-5/66:.6f}, 95% CI=[{presence_rd95[0]:.6f},{presence_rd95[1]:.6f}]")
 print(f"R9_U_ASSOCIATION: U present {uplus[0]}/{uplus[1]} vs U absent {uminus[0]}/{uminus[1]}; Fisher two-sided={u_fisher:.8f} (exploratory, multiple comparisons, not causality)")
-print(f"R9_ROOTED_ASSOCIATION: rooted-native present {rooted[0]}/{rooted[1]} vs absent {notrooted[0]}/{notrooted[1]}; Fisher two-sided={root_fisher:.8f} (exploratory)")
+print(f"R9_ROOTED_ASSOCIATION (assumes PU=CU=1, allocation sensitive): rooted-native present {rooted[0]}/{rooted[1]} vs absent {notrooted[0]}/{notrooted[1]}; Fisher two-sided={root_fisher:.8f} (exploratory)")
 print(f"R9_FOUR_SPECIES_UNCERTAINTY: one assemblage 0/6, Wilson upper95={wilson(0,6)[1]:.6f}; not universal protection")
 print("R9_TREATMENT_STRUCTURE_PASS: 12 compositions 0/1/2/4 -> 1/4/6/1 unique assemblages; no richness-3 treatment")
 print("R9_CONSTRUCT_GUARD: exactly 5/5 planted successes occur with Utricularia vulgaris, not all five necessarily 'root formation' events")
