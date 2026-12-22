@@ -5,7 +5,7 @@
     H: ["Hypothesis", "What did the authors predict, and why?"],
     O: ["Operationalization", "What changed in each tank, and how did the authors define success?"],
     C: ["Context", "Which features of the experiment limit the comparison?"],
-    E: ["Evidence", "Compare groups within each study. The three outcomes use different definitions of success."]
+    E: ["Evidence", "Compare groups within each study. Each experiment defines success differently."]
   };
   const state = { facet: "E", axis: "measurement", filter: "all" };
   const byId = id => document.getElementById(id);
@@ -79,12 +79,11 @@
     card.append(top, title, meta);
     if (state.facet === "E") card.append(outcome(study.result));
 
-
     const verdict = el("div", "dual-label " + study.evidence_label);
     verdict.append(el("strong", "current-reading", study.direction),
       el("p", "scope", study.causalScope));
     const expert = study.expert;
-    const oldLabel = expert.row ? expert.label + " · row " + expert.row : "Study published after workbook";
+    const oldLabel = expert.row ? expert.label + " · row " + expert.row : "No row · paper published after this snapshot";
     verdict.append(el("p", "source-tag", "Hi-Knowledge · " + oldLabel));
     card.append(verdict, el("p", "facet-text", study[state.facet]));
 
@@ -118,8 +117,8 @@
       root.append(item);
     }
     const takeaway = state.axis === "measurement"
-      ? "Ask whether two methods would classify the same observation differently. A fragment with aerial roots but no sediment contact scores yes for root formation and no for colonization."
-      : "Ask what intervention the claim predicts will work. Increasing nutrient supply, restocking a food web and adding a species are three different interventions. Evidence for one cannot establish the effect of another.";
+      ? "A floating fragment can grow aerial roots. Figure 1A records root formation, but the colonization test on page 5 requires attachment to sediment."
+      : "Restocking a food web changes biomass and species composition together. Would adding one species at the same total biomass have the same effect? These studies leave that question open.";
     root.append(el("p", "axis-conclusion", takeaway));
     markSelection("axis");
   }

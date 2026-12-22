@@ -2,15 +2,15 @@
 
 **[Open the interactive comparison](https://sangtruong.me/ecoaire-freshwater-evidence/)** · [One-page methodology](docs/METHODOLOGY.md) · [Study notes](docs/RESEARCH.md)
 
-The [Hi-Knowledge biotic resistance hypothesis](https://v2020.hi-knowledge.org/invasion-biology/) predicts that more biodiverse ecosystems resist non-native species more effectively. Two freshwater experiments on the same water flea received different expert verdicts. One tracked whether the invader appeared in samples. The other required its population to exceed the initial density after four weeks.
+Two experiments introduced the same water flea species into freshwater tanks. In one, a single detection counted as evidence of presence. In the other, the population had to exceed its starting density after four weeks. The [Hi-Knowledge workbook](https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Biotic_resistance.xlsx) groups both outcomes under *Establishment success*.
 
-**The difference matters.** Resident communities can impede invasion even when the contribution of species richness alone remains uncertain. The plant experiment shows how easily outcomes can be confused within a single paper. A floating fragment can grow roots before it reaches the sediment.
+The [biotic resistance hypothesis](https://v2020.hi-knowledge.org/invasion-biology/) predicts that more biodiverse ecosystems resist invasion more effectively. The three studies show why evidence that a resident community impedes invasion can still leave the effect of species richness unresolved.
 
 ## Explore the comparison
 
-1. Start with **E · Evidence**. Read the outcome above each result and the scope of the assessment below it. The bars show proportions of tanks within that experiment.
-2. Choose **H · Hypothesis**, **O · Operationalization** or **C · Context** to compare predictions, treatments and experimental conditions.
-3. In **Interpret**, switch from **Measurement** to **Meaning**. Then open **Sources**, select Petruzzella and **E**, and compare page 5 with Figure 1A on page 6. Both report *p* = 0.002 for different outcomes.
+1. Under **Evidence**, compare the two water flea experiments. Switch to **Operationalization** to see what each team changed and measured. **Hypothesis** and **Context** give the predictions and experimental conditions.
+2. In **Interpret**, switch between **Measurement** and **Meaning**. A larger water sample can improve detection. Requiring population growth changes what counts as success.
+3. Open **Sources** and select Petruzzella and **E**. Page 5 and Figure 1A both report *p* = 0.002. One concerns attachment to sediment, the other root formation. A fragment can grow roots while it floats.
 
 ## The three studies
 
@@ -31,36 +31,36 @@ The [Hi-Knowledge biotic resistance hypothesis](https://v2020.hi-knowledge.org/i
 
 </details>
 
-## Sources and reproducibility
+## Data and sources
 
-- [Evidence and source locations](data/evidence.json) contains all twelve H/O/C/E annotations, the displayed outcomes, study-specific limits, PDF pages and source checksums. The [plant supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC5811644.1/Data_Sheet_1.PDF#page=3) shows aerial roots.
-- [Extracted expert annotations](data/hi_knowledge_annotations.csv) preserve rows 94 (*Questioned*) and 56 (*Supported*) of the [original workbook](https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Biotic_resistance.xlsx). The 2018 study appeared later. The app assesses each claim separately.
-- [Reconstructed plant counts](data/petruzzella2018_treatments.csv) distinguish published totals from an assumed split of two successes between two species pairs. [Supporting analyses](docs/AUDITS.md) document exploratory calculations and study selection. The original tank-level data for the three studies were unavailable for model refitting.
+- The [study records](data/evidence.json) link 12 H/O/C/E summaries (four per paper) to 30 locations in the original publications. The [plant supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC5811644.1/Data_Sheet_1.PDF#page=3) shows aerial roots.
+- [Expert annotations](data/hi_knowledge_annotations.csv) preserve workbook rows 94 (*Questioned*) and 56 (*Supported*). The 2018 paper appeared after this workbook snapshot. The app gives a separate assessment for each study.
+- [Plant treatment counts](data/petruzzella2018_treatments.csv) distinguish counts reported directly from those reconstructed from percentages. The [study notes](docs/RESEARCH.md) explain which totals are unchanged if two events are allocated differently.
 
-The static app uses [HTML](index.html), [CSS](styles.css) and [JavaScript](app.js). Serve the repository root over HTTP so the browser can load the local JSON. No build step, account or API key is needed.
+## Run locally
+
+The app uses [HTML](index.html), [CSS](styles.css) and [JavaScript](app.js). From the repository root, run the commands below with Python 3.9 or later. Open `http://localhost:8000/` while the server runs.
 
 ```sh
 python3 scripts/check_evidence.py
+python3 scripts/reproduce_counts.py
 python3 -m http.server 8000
-# Open http://localhost:8000/
 ```
 
 <details>
-<summary>Verify the original publications and workbook</summary>
+<summary>Check the source files and page references</summary>
 
-Download the three linked PDFs in table order into a directory called originals. Name them Lennon_2003_Oikos.pdf, Dzialowski_2007_BiologicalInvasions.pdf and Petruzzella_2018_Frontiers.pdf. Save the supplement as Data_Sheet_1.PDF and the workbook as Hi-K_Biotic_resistance.xlsx in the same directory. Run with Python 3 and Poppler’s pdftotext.
+Save the three linked PDFs in table order in an `originals` directory. Name them `Lennon_2003_Oikos.pdf`, `Dzialowski_2007_BiologicalInvasions.pdf` and `Petruzzella_2018_Frontiers.pdf`. Save the supplement as `Data_Sheet_1.PDF` and the workbook as `Hi-K_Biotic_resistance.xlsx`. The PDF check requires Poppler’s `pdftotext`.
 
 ```sh
 python3 scripts/check_source_pins.py --pdf-dir originals --supplementary-pdf originals/Data_Sheet_1.PDF
 python3 scripts/check_workbook_snapshot.py --xlsx originals/Hi-K_Biotic_resistance.xlsx
-python3 scripts/audit_dzialowski_2007_uncertainty.py --original-pdf originals/Dzialowski_2007_BiologicalInvasions.pdf
-python3 scripts/audit_petruzzella_colonization.py --original-pdf originals/Petruzzella_2018_Frontiers.pdf
 ```
 
-The scripts check file identity, text locations and selected calculations. Values printed inside figures require visual inspection. If a PDF reader ignores page links, follow the printed page or figure shown in Sources.
+These checks compare file hashes, source passages and workbook fields. Read values embedded in figures directly from the charts. If your PDF reader ignores page links, use the printed page and figure shown in **Sources**.
 
 </details>
 
 ## AI-assisted tools disclosure
 
-OpenAI ChatGPT (GPT-6, including GPT-6.3 Astra) assisted with literature searches, reading and annotating papers, scientific critique, code, documentation and browser tests. Devin CLI (SWE-2 Flash Medium) reviewed the annotations against the papers’ extracted text. The study notes distinguish published results from calculations on extracted counts. The app runs entirely in the browser and makes no AI calls.
+I used OpenAI ChatGPT (GPT-6 and GPT-6.3 Astra) to find and annotate papers, challenge interpretations, write and edit the code and documentation, and test the interface. I used Devin CLI (SWE-2 Flash Medium) to review the annotations against text extracted from the papers. The application runs in the browser without AI calls.
