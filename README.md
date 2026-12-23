@@ -1,16 +1,16 @@
-# What counts as resistance to invasion?
+# When does invasion succeed?
 
 **[Open the interactive comparison](https://sangtruong.me/ecoaire-freshwater-evidence/)** · [One-page methodology](docs/METHODOLOGY.md) · [Study notes](docs/RESEARCH.md)
 
-Two experiments introduced the same water flea species into freshwater tanks. In one, a single detection counted as evidence of presence. In the other, the population had to exceed its starting density after four weeks. The [Hi-Knowledge workbook](https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Biotic_resistance.xlsx) groups both outcomes under *Establishment success*.
+Two experiments in Kansas introduced the same water flea, *Daphnia lumholtzi*, into freshwater tanks. The [Hi-Knowledge workbook](https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Biotic_resistance.xlsx) lists both results under *Establishment success*. Lennon and colleagues tracked whether the water flea was present, sometimes inferring earlier presence from a later detection. Dzialowski and colleagues required its density after four weeks to exceed the initial 0.05 individuals/L. A population that stayed at exactly that density would count as present and fail the establishment test.
 
-The [biotic resistance hypothesis](https://v2020.hi-knowledge.org/invasion-biology/) predicts that more biodiverse ecosystems resist invasion more effectively. The three studies show why evidence that a resident community impedes invasion can still leave the effect of species richness unresolved.
+The [biotic resistance hypothesis](https://v2020.hi-knowledge.org/invasion-biology/) predicts that more biodiverse ecosystems resist invasion more effectively. In a third experiment, fragments of an invasive plant attached to sediment in 4 of 6 bare tanks and 5 of 66 planted tanks. That contrast provides evidence for resistance by native vegetation, but it cannot isolate the effect of species richness.
 
 ## Explore the comparison
 
-1. Under **Evidence**, compare the two water flea experiments. Switch to **Operationalization** to see what each team changed and measured. **Hypothesis** and **Context** give the predictions and experimental conditions. On a narrow screen, use the year links to jump between studies.
-2. In **Interpret**, switch between **Measurement** and **Meaning**. A larger water sample can improve detection. Requiring population growth changes what counts as success.
-3. Open **Sources** and select Petruzzella and **E**. Page 5 and Figure 1A both report *p* = 0.002. One concerns attachment to sediment, the other root formation. A fragment can grow roots while it floats.
+1. Start with **Evidence** and switch to **Operationalization** to check how each team defined success. **Hypothesis** and **Context** show what the researchers expected and under what conditions. On a phone, use the year links to move between studies.
+2. Open **Interpret**. Under **Measurement**, see why sample volume affects detection. Under **Meaning**, compare the questions each experiment could answer.
+3. In **Sources**, select Petruzzella and **E**. Page 5 and Figure 1A both report *p* = 0.002. One test concerns attachment to sediment, the other root formation. The [supplementary photograph](https://pmc-oa-opendata.s3.amazonaws.com/PMC5811644.1/Data_Sheet_1.PDF#page=3) shows a floating fragment with roots.
 
 ## The three studies
 
@@ -33,7 +33,7 @@ The [biotic resistance hypothesis](https://v2020.hi-knowledge.org/invasion-biolo
 
 ## Data and sources
 
-- The [study records](data/evidence.json) link 12 H/O/C/E summaries (four per paper) to 30 source references. A passage can inform more than one summary. The [plant supplement](https://pmc-oa-opendata.s3.amazonaws.com/PMC5811644.1/Data_Sheet_1.PDF#page=3) shows aerial roots.
+- The [study records](data/evidence.json) link 12 H/O/C/E summaries (four per paper) to 30 source references. A passage can inform more than one summary.
 - [Expert annotations](data/hi_knowledge_annotations.csv) preserve workbook rows 94 (*Questioned*) and 56 (*Supported*). The 2018 paper appeared after this workbook snapshot. The app gives a separate assessment for each study.
 - [Plant treatment counts](data/petruzzella2018_treatments.csv) distinguish counts reported directly from those reconstructed from percentages. The [study notes](docs/RESEARCH.md) explain which totals are unchanged if two events are allocated differently.
 

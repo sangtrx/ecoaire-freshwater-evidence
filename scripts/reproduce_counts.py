@@ -34,6 +34,7 @@ def plant_groups():
     assert [r["assemblage"] for r in rows] == names
     tanks, events = Counter(), Counter()
     counts = {"bare": 4, "U": 3, "P+U": 1, "C+U": 1}
+    pair_events = pair_tanks = 0
     for index, row in enumerate(rows, 1):
         name = row["assemblage"]
         richness = int(row["richness"])
@@ -45,7 +46,11 @@ def plant_groups():
         if name in ("P+U", "C+U"):
             pair = name.replace("+", "")
             assert row["source_basis"] == f"assumed_one_each_{pair}_p5_16point7pct_pair_rate"
-        if name == "M+P+C+U":
+            pair_events += k
+            pair_tanks += n
+        elif name == "M+U":
+            assert row["source_basis"] == "Results_p5_MU_zero"
+        elif name == "M+P+C+U":
             assert row["source_basis"].startswith("inferred_zero_by_subtraction")
         tanks[richness] += n
         events[richness] += k
@@ -54,7 +59,8 @@ def plant_groups():
     assert dict(events) == {0: 4, 1: 3, 2: 2, 4: 0}
     # Reading 16.7% as a pooled rate also permits 2–0 or 0–2 across PU and CU.
     # Both pairs have richness two, so the total for that level stays fixed.
-    assert round(100 * events[2] / 12, 1) == 16.7
+    assert (pair_events, pair_tanks) == (2, 12)
+    assert round(100 * pair_events / pair_tanks, 1) == 16.7
 
     def group(*levels):
         return sum(events[i] for i in levels), sum(tanks[i] for i in levels)

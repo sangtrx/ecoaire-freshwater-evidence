@@ -5,7 +5,7 @@
     H: ["Hypothesis", "What did the authors predict, and why?"],
     O: ["Operationalization", "What changed in each tank, and how did the authors define success?"],
     C: ["Context", "Which features of the experiment limit the comparison?"],
-    E: ["Evidence", "Compare groups within each study. Each experiment defines success differently."]
+    E: ["Evidence", "Which predictions did the results support?"]
   };
   const state = { facet: "E", axis: "measurement", filter: "all" };
   const byId = id => document.getElementById(id);
@@ -87,7 +87,7 @@
     const expert = study.expert;
     const oldLabel = expert.row
       ? expert.label + " · row " + expert.row
-      : "No row" + (expert.status ? " · " + expert.status : "");
+      : expert.status || "No workbook entry";
     verdict.append(el("p", "source-tag", "Hi-Knowledge · " + oldLabel));
     const description = el("p", "facet-text", study[state.facet]);
     // Keep the selected question's answer first. In Evidence the chart leads.
@@ -100,8 +100,11 @@
     for (const item of study.caveats) list.append(el("li", "", item));
     details.append(list);
     if (study.derived) {
-      details.append(el("strong", "", "Exploratory calculation"), el("p", "", study.derived),
-        link("Treatment counts (CSV)", "data/petruzzella2018_treatments.csv"));
+      details.append(el("strong", "", "Exploratory calculation"));
+      for (const paragraph of study.derived.split("\n\n")) {
+        details.append(el("p", "", paragraph));
+      }
+      details.append(link("Treatment counts (CSV)", "data/petruzzella2018_treatments.csv"));
     }
     card.append(details);
     const sources = el("div", "card-source");
@@ -124,8 +127,8 @@
       root.append(item);
     }
     const takeaway = state.axis === "measurement"
-      ? "Sampling more water can reveal a water flea that was already there. Requiring a population to exceed its starting density, or a plant to attach to sediment, changes what counts as success."
-      : "Lennon varied nutrient supply. Dzialowski restocked food webs. Petruzzella varied the plants growing together. The last two experiments show how residents can impede invasion, but neither isolates the contribution of species richness.";
+      ? "Sampling more water can reveal an invader that earlier samples missed. Requiring a population to exceed its starting density or a plant to attach to sediment changes what counts as success."
+      : "Lennon measured diversity after changing nutrient supply. Dzialowski found lower establishment rates in restocked tanks and Petruzzella found lower attachment rates in planted tanks. None of these comparisons isolates the effect of species richness.";
     root.append(el("p", "axis-conclusion", takeaway));
     markSelection("axis");
   }
@@ -157,7 +160,7 @@
       .map(item => item.closest("article").id));
     cards.replaceChildren(...studies.map(cardFor));
     for (const id of expanded) byId(id).querySelector("details").open = true;
-    byId("facetHelper").textContent = lenses[facet][0] + " · " + lenses[facet][1];
+    byId("facetHelper").textContent = lenses[facet][1];
     markSelection("facet");
     renderPins();
   }

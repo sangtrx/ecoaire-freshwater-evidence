@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="An evidence-traceable comparison of biotic resistance across three original freshwater ecology studies.">
+  <meta name="description" content="Three freshwater experiments tested biotic resistance by tracking water fleas and aquatic plants. Compare their definitions of invasion success and read the original studies.">
   <title>EcoAIRE | Biotic resistance in freshwater ecology</title>
   <link rel="stylesheet" href="styles.css">
   <script defer src="app.js"></script>
@@ -13,14 +13,14 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-head">
     <div class="shell head-row">
-      <a class="wordmark" href="#overview" aria-label="EcoAIRE evidence explorer home"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+      <a class="wordmark" href="#overview" aria-label="EcoAIRE home"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
           <path d="M3 14C12 14 11 4 18 4S24 13 29 13M2 20C13 20 13 10 19 10S23 19 30 19M5 25C15 25 16 17 19 17S23 25 27 25"/>
-        </svg>EcoAIRE<span class="wordmark-light">Evidence explorer</span></a>
+        </svg>EcoAIRE<span class="wordmark-light">Freshwater ecology</span></a>
       <nav aria-label="Main navigation">
         <a href="#comparison">Compare</a>
         <a href="#differences">Interpret</a>
         <a href="#sources">Sources</a>
-        <a href="https://github.com/sangtrx/ecoaire-freshwater-evidence" target="_blank" rel="noopener noreferrer">Repository</a>
+        <a href="https://github.com/sangtrx/ecoaire-freshwater-evidence" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
   </header>
@@ -28,9 +28,8 @@
     <section id="overview" aria-labelledby="page-title">
       <div class="hero">
         <div class="shell">
-          <p class="eyebrow"><span class="mobile-brand">EcoAIRE · </span>Freshwater ecology<span class="study-total"> · Three experiments</span></p>
-          <h1 id="page-title">What counts as resistance?</h1>
-          <p class="hero-lede">A water flea can be detected without its population growing. A plant can form roots while floating. Has either invasion succeeded?</p>
+          <h1 id="page-title">When does invasion succeed?</h1>
+          <p class="hero-lede">A shrinking population of water fleas can still be detected. A floating plant can grow roots without reaching the sediment.</p>
         </div>
       </div>
       <div class="hypothesis shell">
@@ -44,7 +43,7 @@
       <div class="shell">
         <div class="compare-head">
           <h2 id="comparison-title">Compare the studies</h2>
-          <div class="facet-bar" role="group" aria-label="Compare by evidence lens">
+          <div class="facet-bar" role="group" aria-label="Compare the studies by">
             <button type="button" class="facet-button" data-facet="H" aria-pressed="false"><span class="facet-letter">H</span> Hypothesis</button>
             <button type="button" class="facet-button" data-facet="O" aria-pressed="false"><span class="facet-letter">O</span> Operationalization</button>
             <button type="button" class="facet-button" data-facet="C" aria-pressed="false"><span class="facet-letter">C</span> Context</button>
@@ -57,14 +56,12 @@
           <nav id="studyNav" class="study-nav" aria-label="Jump to a study"></nav>
           <div class="study-grid" id="studyCards" aria-busy="true"></div>
         </div>
-        <p class="small-note"><strong>How to read the evidence.</strong> Each assessment applies to the claim it names. The Hi-Knowledge labels show how experts coded the papers. None of these experiments isolates the effect of adding one native species while holding other community properties fixed.</p>
+        <p class="small-note">Hi-Knowledge lists both water flea studies under “Establishment success”. The assessments here distinguish detection from an increase in density. None of the three experiments isolates the effect of species richness alone.</p>
       </div>
     </section>
 
     <section class="difference-section shell" id="differences" aria-labelledby="difference-title">
-      <p class="section-index">Interpretation</p>
-      <h2 id="difference-title">What changed between studies?</h2>
-      <p class="section-intro">Compare how the researchers observed invasion, then ask what they thought would prevent it.</p>
+      <h2 id="difference-title">What changed between experiments?</h2>
       <div class="axis-tabs" role="group" aria-label="Comparison dimension">
         <button class="axis-button is-active" type="button" data-axis="measurement" aria-pressed="true">Measurement</button>
         <button class="axis-button" type="button" data-axis="meaning" aria-pressed="false">Meaning</button>
@@ -74,9 +71,8 @@
 
     <section class="sources-section" id="sources" aria-labelledby="sources-title">
       <div class="shell">
-        <p class="section-index">Sources</p>
-        <h2 id="sources-title">Trace the evidence</h2>
-        <p class="section-intro">Choose a publication and a question. If a PDF opens at the beginning, use the printed page and figure below.</p>
+        <h2 id="sources-title">Sources by study and question</h2>
+        <p class="section-intro">If a PDF opens on the first page, use the printed page number beside the link.</p>
         <div class="sources-heading">
           <label class="filter-control">Publication<select id="sourceStudy"><option value="all">All three studies</option></select></label>
           <label class="filter-control">Question<select id="sourceFacet"><option value="H">H · Hypothesis</option><option value="O">O · Operationalization</option><option value="C">C · Context</option><option value="E" selected>E · Evidence</option></select></label>

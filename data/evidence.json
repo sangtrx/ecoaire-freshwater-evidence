@@ -38,16 +38,16 @@
         "outcome": "Establishment success"
       },
       "direction": "Neutral on a causal richness effect",
-      "causalScope": "Daphnia appeared more often at higher Shannon diversity, contrary to the simple prediction. The researchers varied nutrients and measured diversity.",
+      "causalScope": "Daphnia appeared more often at higher Shannon diversity, contrary to the simple prediction. The researchers varied nutrient supply and measured diversity afterwards.",
       "phase": "Detection",
-      "H": "The authors expected nutrient enrichment to favour invasion. More food and a possible loss of resident diversity were two reasons why Daphnia might fare better.",
-      "O": "Each of three nutrient levels had eight 300 L tanks. Four per level received 100 gravid Daphnia lumholtzi each. The rest served as references. Later detections counted as evidence of earlier presence in the same tank.",
+      "H": "The authors expected nutrient enrichment to help Daphnia invade by increasing its food supply or reducing resident diversity.",
+      "O": "At each of three nutrient levels, the team added 100 gravid Daphnia lumholtzi to each of four 300 L tanks and kept four as controls. A later detection also counted as evidence of earlier presence in the same tank.",
       "C": "The six-week experiment took place indoors in Kansas. Sample volume rose from 6.4 to 64 L in week six. At week five, richness ranged from four to eight species. Shifts in dominance drove much of the change in Shannon diversity.",
       "E": "Daphnia also appeared more often at lower resident biomass. The presence analysis gave p = 0.065 for Shannon diversity (H′) and p = 0.36 for nutrient category. Later in the trial, presence declined at higher measured nutrient concentrations.",
       "caveats": [
-        "The paper reports random allocation of the invader within nutrient levels. It does not report randomized native richness.",
-        "The workbook codes the number of native species. The presence analysis uses biomass-weighted Shannon diversity (H′), which can change when one species becomes dominant even if the number of species stays the same.",
-        "The models tested predictors separately. Community composition, biomass and food quality remain competing explanations. A miss can reflect low abundance.",
+        "The researchers randomized the introduction of Daphnia within each nutrient level. They measured native species richness after enrichment.",
+        "The workbook lists species count. The presence analysis uses Shannon diversity (H′), which weights species by biomass. H′ can fall when one species becomes dominant even if no species disappears.",
+        "The authors fitted separate models for correlated predictors. Community composition, biomass and food quality could each help explain the pattern. A small sample can miss a rare invader.",
         "The authors found no corresponding predictor of invader abundance or biomass. Presence includes inferred observations.",
         "Page 197 names the time interaction for biomass but gives only H′ for diversity. It is unclear whether p = 0.065 refers to a main effect or an interaction."
       ],
@@ -159,7 +159,7 @@
       ],
       "meaning": [
         "Does enrichment favour invasion?",
-        "Diversity enters as one possible consequence of enrichment. The experiment cannot show what changing species count alone would do."
+        "Enrichment can change which species dominate a tank. To ask whether adding a species would reduce invasion, we would need to separate species count from those shifts in dominance."
       ],
       "result": {
         "label": "Detected at least once",
@@ -189,17 +189,17 @@
         "measure": "Number of native species",
         "outcome": "Establishment success"
       },
-      "direction": "Supports resistance by residents",
-      "causalScope": "Restocking changed richness, biomass and species composition together.",
+      "direction": "Supports resistance by resident zooplankton",
+      "causalScope": "Only depleted tanks exceeded the starting density. Restocking changed richness, biomass and species composition together.",
       "phase": "Establishment",
       "H": "The authors expected Daphnia to establish more often when resident biomass and diversity were low. They also predicted that a predator or extra phosphorus would favour establishment.",
-      "O": "Three food webs crossed with two phosphorus levels gave six groups of four tanks. Each 300 L tank received 15 adults. Establishment required a final density above the starting 0.05 individuals/L at week four.",
-      "C": "In Kansas, all 24 indoor tanks began with filtered water. Eight remained depleted, eight received native zooplankton and eight received those residents plus eight predators each. The final census included an extra 75 L sample to detect rare animals.",
+      "O": "The team tested three food webs at two phosphorus levels, with four tanks per combination. They added 15 adults to each 300 L tank. At week four, the population had to be above its initial density of 0.05 individuals/L to count as established.",
+      "C": "All 24 indoor tanks in Kansas began with filtered water. The team left eight depleted and added native zooplankton to the other 16. Half of those 16 tanks also received eight predators each. The final census included an extra 75 L sample to detect rare animals.",
       "E": "Four depleted tanks met the threshold, two at each phosphorus level. The authors report a food-web effect (G² = 10.52, p = 0.005) and no detectable phosphorus effect (p = 1.0). Predators did not increase establishment as predicted. Depleted tanks had lower native richness and cladoceran biomass.",
       "caveats": [
         "The two restocked groups together had 0/16 successes. The published test kept all three food webs separate.",
         "With no successes in either restocked group, the predator effect is imprecise. A single final census cannot establish uninterrupted growth.",
-        "Both Kansas studies used the same invader and shared investigators. They offer a useful comparison within one system, with limited coverage of other ecosystems."
+        "Both Kansas experiments used the same invader and shared investigators. How well the results extend to other freshwater systems is uncertain."
       ],
       "pins": [
         {
@@ -278,11 +278,11 @@
       "evidence_label": "supports",
       "measurement": [
         "Exceeding the starting density",
-        "An animal can be detected at week four yet remain below the stocking density. That observation satisfies a presence criterion and fails this establishment test."
+        "A water flea found at week four counts as present. If the population is still below its starting density, it fails the establishment test."
       ],
       "meaning": [
-        "Does the resident food web protect a tank?",
-        "Restocking changes the community as a whole. Evidence for that intervention leaves open whether adding a species at fixed biomass would help."
+        "Does restocking hinder establishment?",
+        "Restocking changed both the number of species and their biomass. Would adding a species have made establishment less likely if total biomass had stayed the same?"
       ],
       "result": {
         "label": "Above starting density at week four",
@@ -330,7 +330,7 @@
       },
       "direction": "Supports resistance by native vegetation",
       "evidence_label": "supports",
-      "causalScope": "The clearest contrast is planted versus bare sediment. The effect of richness alone remains unresolved.",
+      "causalScope": "Attachment was rarer in planted tanks. The bare sediment comparison cannot isolate the effect of adding another native species.",
       "phase": "Colonization & growth",
       "H": "Native vegetation should hinder colonization and growth. The authors expected greater resistance with more native species and especially with rooted competitors that resemble the invader.",
       "O": "Each of 12 treatments had six 10 L tanks (72 total). Planted tanks started with eight native shoots. After two weeks, each tank received two floating fragments. Colonization required at least one fragment with roots attached to sediment. The authors also measured root formation and growth.",
@@ -339,8 +339,8 @@
       "caveats": [
         "A floating fragment can form aerial roots. Figure 1A models root presence (χ² = 9.25, p = 0.002). The identical rounded p-value for attachment comes from a different test.",
         "Root mass and root-to-shoot ratio in the richness analysis describe only tanks with roots. This subset can differ across treatments.",
-        "Support for functional similarity was partial. Root mass given roots did not consistently differ between rooted and non-rooted stands. The selection analysis partitions native yield and cannot establish how residents suppressed the invader.",
-        "There was no three-species treatment. The six tanks at maximum richness repeat one four-species assemblage. They tell us little about other combinations of four species.",
+        "Among tanks where the invader formed roots, its root mass did not consistently differ between rooted and non-rooted stands. This limits support for the functional similarity hypothesis. The selection analysis concerns native yield and cannot explain how the residents suppressed the invader.",
+        "The experiment tested only one four-species assemblage, repeated in six tanks. There was no three-species treatment.",
         "The authors discuss physical barriers and nutrient competition. Chemical inhibition by native plants (allelopathy) remains speculative. The experiment did not isolate these mechanisms or test long-term persistence in lakes."
       ],
       "pins": [
@@ -444,14 +444,14 @@
           "needle": "allelopathic effects"
         }
       ],
-      "derived": "All five planted tanks with attached fragments contained Utricularia vulgaris. Three of the six Utricularia vulgaris monoculture tanks had attached fragments. The other two successes came from pairs with Potamogeton or Ceratophyllum. The table assumes one in each pair. If the reported 16.7% pools the two pairs (2/12), both events could instead belong to either pair. All three allocations give the same totals by richness. Attachment occurred in 3/24 monocultures and 2/42 multispecies stands (post-hoc, unblocked Fisher p = 0.345). These counts do not test the root-formation model.",
+      "derived": "All five planted tanks with attached fragments contained Utricularia vulgaris. Three of the six Utricularia vulgaris monoculture tanks had attached fragments.\n\nThe other two cases came from tanks where Utricularia grew with Potamogeton or Ceratophyllum. The table assumes one in each pair. If 16.7% pools the two pairs (2/12), both cases could belong to either pair.\n\nAll three splits give the same totals by richness. The four-species tanks also contained Utricularia. Subtracting the five cases above leaves 0/6 with attachment. Attachment occurred in 3/24 monocultures and 2/42 multispecies stands. An unblocked, two-sided Fisher test gives p = 0.345 for this post-hoc comparison. These counts do not test the root-formation model.",
       "measurement": [
         "Forming roots or reaching sediment?",
-        "Roots can develop while a fragment floats. A photograph of roots alone cannot establish attachment. Shoot mass and relative growth rate measure the amount and rate of growth."
+        "A fragment can develop roots while it floats. Colonization required roots anchored in sediment. The researchers also measured shoot mass and relative growth rate."
       ],
       "meaning": [
         "What makes a plant community resistant?",
-        "Preventing attachment and slowing growth are distinct ecological claims. The authors also ask whether a rooted competitor matters more than species count alone."
+        "A plant community might prevent a fragment from anchoring or slow its growth. The authors also asked whether rooted competitors offered more resistance than non-rooted ones."
       ],
       "result": {
         "label": "Attached to sediment after eight weeks",

@@ -1,19 +1,17 @@
 # How the three studies were compared
 
-## Selection
+## Study selection
 
-The Hi-Knowledge biotic resistance hypothesis predicts greater resistance to non-native species in more biodiverse ecosystems. Two workbook entries share an invader and an outcome label but have different expert verdicts. They allow a comparison of two tests on the same species. A later freshwater plant experiment measures several stages of invasion in the same tanks.
+The Hi-Knowledge hypothesis predicts that more biodiverse ecosystems resist invasion more effectively. Two entries in the expert workbook pair the same invader, Daphnia lumholtzi, with the same outcome, “Establishment success”. Yet the experts marked Lennon’s study “Questioned” (row 94) and Dzialowski’s “Supported” (row 56). This pair makes it possible to compare definitions of success while keeping the invader fixed. Petruzzella’s plant experiment offers a second comparison within the same tanks, where a fragment can form roots without attaching to sediment.
 
-## Extraction
+## Reading the papers
 
-Each entry records the authors’ prediction (H), the treatment and measured response (O), the conditions that affect interpretation (C) and the result for a specific claim (E). The tank was the experimental unit in each study. For each H/O/C/E entry, the app lists the relevant passages or figures and links to their PDF pages. Values embedded in figures were read from the charts. The workbook labels remain separate from the assessments in the app.
+For each paper, the four entries describe the prediction (H), the treatment and response (O), the experimental conditions (C) and the evidence for the prediction (E). The tank was the experimental unit in all three studies. Each entry links to the relevant PDF pages. The app displays the two expert labels separately from its own assessments.
 
-## Interpretation
+## Interpreting the evidence
 
-Increasing the volume of water sampled can improve detection while leaving the biological question unchanged. Requiring a population to exceed its initial density changes the criterion for success. The proposed cause also matters. A nutrient intervention and a change to the resident food web test different explanations for resistance.
+Sampling more water can improve detection. A requirement that final density exceed starting density changes which populations count as established. To assess the proposed cause of resistance, the comparison also distinguishes what the researchers varied from what they measured. Lennon varied nutrient supply and measured diversity afterwards. The invader appeared more often at higher Shannon diversity, but the design cannot establish what adding a native species would do. The assessment is neutral on that question.
 
-The assessment describes the direction of the evidence for the stated prediction. A neutral assessment means that the design leaves that claim unresolved. None of the experiments isolates a change in richness while holding other community properties fixed.
+## Checking the counts
 
-## Checks and limits
-
-Scripts check source hashes, page references and counts. The plant paper reports attachment in 4/6 bare and 5/66 planted tanks. Assigning one event to each of two plant pairs assumes the reported 16.7% applies to each pair separately. The exploratory comparison among planted tanks ignores blocks and concerns attachment. The authors modeled root formation separately. The comparison uses published results without refitting models or pooling effects across studies.
+Scripts check file hashes, passages and counts. Statistics printed inside figures were read from the charts. Petruzzella reported attachment in 4/6 bare and 5/66 planted tanks. Assigning one case to each of two plant pairs assumes that the reported 16.7% applies to each pair separately. The exploratory test compares attachment rates in 24 monoculture tanks and all 42 multispecies tanks, ignoring blocks. The authors modelled root formation separately. The comparison uses published results without refitting models or pooling effects across studies.
