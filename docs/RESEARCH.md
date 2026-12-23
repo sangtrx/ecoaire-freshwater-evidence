@@ -1,20 +1,20 @@
 # How the evidence changes with the question
 
-The [original workbook](https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Biotic_resistance.xlsx) assigns both plankton studies the same two labels, *Number of native species* and *Establishment success*. Lennon tracked the presence of a water flea over six weeks. Dzialowski asked whether its density at week four exceeded the stocking density.
+The [original workbook](https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Biotic_resistance.xlsx) assigns both plankton studies the same two labels, *Number of native species* and *Establishment success*. Lennon tracked the presence of a water flea over six weeks. Dzialowski asked whether its density at the final census exceeded the stocking density.
 
 [Comparison](https://sangtruong.me/ecoaire-freshwater-evidence/#comparison) · [Methodology](METHODOLOGY.md) · [Source locations and hashes](../data/evidence.json)
 
 ## Lennon, Smith & Dzialowski (2003) · What did enrichment change?
 
-Lennon and colleagues expected nutrient enrichment to make invasion easier. They divided 24 indoor tanks among three nutrient levels and randomly assigned the invader to four of the eight tanks at each level. They measured native diversity after enrichment.
+Lennon and colleagues expected nutrient enrichment to make invasion easier. They divided 24 indoor tanks among three nutrient levels and randomly assigned the invader to four of the eight tanks at each level. They measured zooplankton diversity after enrichment.
 
-The workbook records species count. The paper’s presence analysis uses Shannon diversity (H′), which weights each taxon by its share of biomass. A single taxon can come to dominate a tank and reduce H′ even if no species disappears. At week five, tanks held four to eight species, and richness showed no significant relation to resident biomass.
+The workbook records native species count. The paper does not say whether the authors excluded the invader when calculating zooplankton richness and diversity. The paper’s presence analysis uses Shannon diversity (H′), which weights each taxon by its share of biomass. A single taxon can come to dominate a tank and reduce H′ even if no species disappears. At week five, tanks held four to eight species, and richness showed no significant relation to zooplankton biomass.
 
 The team detected the invader at least once in 83% of inoculated tanks over six weeks. When they found it on a later date, they inferred that it had also been present on earlier dates in that tank. The sample volume rose from 6.4 to 64 L in the final week, making rare animals easier to detect.
 
 The invader occurred more often in communities with higher diversity and lower biomass. That pattern runs counter to the simple diversity prediction. The authors used generalized estimating equations (GEE) to account for the dependence between weekly observations from the same tank. The presence models gave *p* = 0.36 for nutrient category and *p* = 0.065 for Shannon diversity. On page 197 the authors label a time interaction for biomass but print only H′ for diversity. It is unclear which term the H′ value describes. Higher measured total phosphorus and nitrogen predicted less frequent presence later (time interactions *p* = 0.039 and 0.027). The paper reports no corresponding association for invader abundance or biomass.
 
-**Assessment · Neutral for a causal richness effect.** Separate models of correlated predictors cannot isolate a diversity pathway. The authors discuss *Chydorus* dominance, resident biomass and food quality as possible explanations. Several taxa contributed to the composition axis, so the analysis cannot single out *Chydorus*. The workbook labels this study *Questioned* (row 94).
+**Assessment · Neutral for a causal richness effect.** Separate models of correlated predictors cannot isolate a diversity pathway. The authors discuss *Chydorus* dominance, zooplankton biomass and food quality as possible explanations. Several taxa contributed to the composition axis, so the analysis cannot single out *Chydorus*. The workbook labels this study *Questioned* (row 94).
 
 **Source cautions.** Figure 4 and the prose show a decreasing diversity–biomass relationship, although Eq. 3 prints a plus sign. The time × PC1 result is printed as 0.028 in Results and 0.022 in Discussion. The comparison uses neither disputed value to decide direction.
 
@@ -22,15 +22,15 @@ The invader occurred more often in communities with higher diversity and lower b
 
 ## Dzialowski, Lennon & Smith (2007) · What did restocking change?
 
-Dzialowski and colleagues expected *Daphnia lumholtzi* to establish more often where resident biomass and diversity were low. They also predicted that extra phosphorus would favour establishment and that predators might help the invader indirectly.
+Dzialowski and colleagues expected *Daphnia lumholtzi* to establish more often where native zooplankton biomass and diversity were low. They also predicted that extra phosphorus would favour establishment and that predators might help the invader indirectly.
 
 All 24 tanks started with filtered water. The team left eight tanks depleted and restocked the other 16 with native zooplankton at about half the source biomass. Half of the restocked tanks also received eight *Notonecta* predators each. Each of the three food webs had four replicate tanks at each of two phosphorus levels, with a common nitrogen target.
 
-The team introduced 15 adult *D. lumholtzi* into each tank of approximately 300 L. To count as established, the population had to exceed its starting density of 0.05 individuals/L at the week-four census. The final census included an additional 75 L sample to detect rare animals.
+The team introduced 15 adult *D. lumholtzi* into each tank of approximately 300 L. To count as established, the population had to exceed its starting density of 0.05 individuals/L at the final census, which included an additional 75 L sample to detect rare animals. The authors describe four weeks of sampling on page 260. Figures 1 and 2 show the last measurements on day 30.
 
-**Assessment · Supports resistance by the resident community.** The invader exceeded the threshold in four of eight depleted tanks, two at each phosphorus level. Neither restocked group recorded any successes (0/8 and 0/8). Page 261 reports the food-web test (*G*² = 10.52, *p* = 0.005). Combining the two restocked groups gives 0/16. The published test retained all three food webs. Table 1 describes possible scenarios. The observed counts come from the Results text and Figure 4.
+**Assessment · Supports resistance by the resident community.** The invader exceeded the threshold in four of eight depleted tanks, two at each phosphorus level. Neither restocked group recorded any successes (0/8 and 0/8). Page 261 reports the counts for all three groups and the food-web test (*G*² = 10.52, *p* = 0.005). Figure 4 shows the eight depleted tanks individually. Table 1 lists possible scenarios. The published test kept the restocked groups separate. Pooling them gives 0/16.
 
-No establishment advantage was evident for predators or phosphorus. For nutrient supply the authors print *G*² = 0.02 and *p* = 1.0 despite equal observed margins (2/12 each). A [separate calculation](../scripts/reproduce_counts.py) on the pooled 4/8 versus 0/16 counts gives a two-sided Fisher *p* of 0.00659. This comparison ignores the phosphorus and predator strata. Sparse outcomes limit precision. Restocking also changed biomass and composition, so the effect of richness alone remains unresolved. The workbook labels this study *Supported* (row 56).
+No establishment advantage was evident for predators or phosphorus. For nutrient supply the authors print *G*² = 0.02 and *p* = 1.0 despite equal observed margins (2/12 each). A [separate calculation](../scripts/reproduce_counts.py) on the pooled 4/8 versus 0/16 counts gives a two-sided Fisher *p* of 0.00659. This comparison pools both phosphorus levels. Only one restocked group received predators, so the pooled test describes the two restocking treatments together. Sparse outcomes limit precision. Restocking also changed biomass and composition, so the effect of richness alone remains unresolved. The workbook labels this study *Supported* (row 56).
 
 [Predictions and treatments, pp. 258–259](https://lennonlab.github.io/assets/publications/Dzialowski_etal_2007.pdf#page=2) · [Criterion and results, pp. 260–261](https://lennonlab.github.io/assets/publications/Dzialowski_etal_2007.pdf#page=4) · [Figs. 2–4 and discussion, pp. 263–264](https://lennonlab.github.io/assets/publications/Dzialowski_etal_2007.pdf#page=7)
 
@@ -47,7 +47,7 @@ A floating fragment can develop aerial roots. In this experiment, colonization r
 
 **Assessment · Supports resistance by native vegetation.** Rooted stands and stands with both rooting types suppressed shoots and relative growth most. The authors discuss canopy barriers and nutrient competition. They describe chemical inhibition as [speculative on page 9](https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2018.00134/pdf#page=9). Among tanks with roots, invader root mass did not consistently differ between rooted and non-rooted stands. The evidence for the functional similarity prediction is therefore mixed.
 
-Native biomass in the four-species treatment was 29.2% higher than the monoculture average (Results, p. 5, and Fig. 3). A positive selection effect accounted for most of the increase in native yield. The complementarity effect was slightly negative (Fig. 4). That analysis cannot identify how the native plants suppressed the invader.
+The four-species community produced more native biomass than the average monoculture (Results, p. 5, and Figs. 3–4). A positive selection effect accounted for most of the increase in native yield. The complementarity effect was slightly negative (Fig. 4). That analysis cannot identify how the native plants suppressed the invader.
 
 **Reconstruction from published totals.** The five planted successes occurred in treatments containing *Utricularia vulgaris*, which declined during the trial. Its monoculture accounts for three (50% of six). Page 5 reports 16.7% with either *Potamogeton* (PU) or *Ceratophyllum* (CU). Applied to each pair, that gives one of six in each. Read as a pooled rate, it gives two of twelve and also allows a 2–0 or 0–2 split. Either reading accounts for all five successes, leaving zero in the four-species treatment by subtraction. The CSV assumes the 1–1 split. This choice affects comparisons by rooting type because only PU contains a rooted native.
 

@@ -43,9 +43,9 @@
       "H": "The authors expected nutrient enrichment to help Daphnia invade by increasing its food supply or reducing resident diversity.",
       "O": "At each of three nutrient levels, the team added 100 gravid Daphnia lumholtzi to each of four 300 L tanks and kept four as controls. A later detection also counted as evidence of earlier presence in the same tank.",
       "C": "The six-week experiment took place indoors in Kansas. Sample volume rose from 6.4 to 64 L in week six. At week five, richness ranged from four to eight species. Shifts in dominance drove much of the change in Shannon diversity.",
-      "E": "Daphnia also appeared more often at lower resident biomass. The presence analysis gave p = 0.065 for Shannon diversity (H′) and p = 0.36 for nutrient category. Later in the trial, presence declined at higher measured nutrient concentrations.",
+      "E": "Daphnia also appeared more often at lower zooplankton biomass. The presence analysis gave p = 0.065 for Shannon diversity (H′) and p = 0.36 for nutrient category. Later in the trial, presence declined at higher measured nutrient concentrations.",
       "caveats": [
-        "The researchers randomized the introduction of Daphnia within each nutrient level. They measured native species richness after enrichment.",
+        "The researchers randomized the introduction of Daphnia within each nutrient level. They measured zooplankton richness after enrichment.",
         "The workbook lists species count. The presence analysis uses Shannon diversity (H′), which weights species by biomass. H′ can fall when one species becomes dominant even if no species disappears.",
         "The authors fitted separate models for correlated predictors. Community composition, biomass and food quality could each help explain the pattern. A small sample can miss a rare invader.",
         "The authors found no corresponding predictor of invader abundance or biomass. Presence includes inferred observations.",
@@ -59,7 +59,7 @@
           "printed": "p. 192",
           "page": 2,
           "locator": "primary question about trophic state",
-          "needle": "experimental mesocosms"
+          "needle": "We used experimental mesocosms to determine"
         },
         {
           "id": "L03-H2",
@@ -68,7 +68,7 @@
           "printed": "p. 198",
           "page": 8,
           "locator": "enrichment, food and diversity predictions",
-          "needle": "we predicted"
+          "needle": "For two reasons, we predicted"
         },
         {
           "id": "L03-O1",
@@ -109,10 +109,10 @@
         {
           "id": "L03-C",
           "facet": "C",
-          "section": "Results · native diversity and biomass",
+          "section": "Results · zooplankton diversity and biomass",
           "printed": "p. 196",
           "page": 6,
-          "locator": "week-five richness, dominance and Shannon diversity in Fig. 4",
+          "locator": "week-five richness and dominance in the Results text, Shannon diversity and biomass in Fig. 4",
           "needle": "Shannon-Wiener Index"
         },
         {
@@ -140,7 +140,7 @@
           "printed": "p. 198",
           "page": 8,
           "locator": "Fig. 6, biomass and diversity along the community axis",
-          "needle": "Fig. 6"
+          "needle": "Fig. 6. PCA scores"
         },
         {
           "id": "L03-E3",
@@ -193,9 +193,9 @@
       "causalScope": "Only depleted tanks exceeded the starting density. Restocking changed richness, biomass and species composition together.",
       "phase": "Establishment",
       "H": "The authors expected Daphnia to establish more often when resident biomass and diversity were low. They also predicted that a predator or extra phosphorus would favour establishment.",
-      "O": "The team tested three food webs at two phosphorus levels, with four tanks per combination. They added 15 adults to each 300 L tank. At week four, the population had to be above its initial density of 0.05 individuals/L to count as established.",
+      "O": "The team tested three food webs at two phosphorus levels, with four tanks per combination. After adding 15 adults per 300 L tank, they sampled for four weeks. Establishment required a final density above the initial 0.05 individuals/L.",
       "C": "All 24 indoor tanks in Kansas began with filtered water. The team left eight depleted and added native zooplankton to the other 16. Half of those 16 tanks also received eight predators each. The final census included an extra 75 L sample to detect rare animals.",
-      "E": "Four depleted tanks met the threshold, two at each phosphorus level. The authors report a food-web effect (G² = 10.52, p = 0.005) and no detectable phosphorus effect (p = 1.0). Predators did not increase establishment as predicted. Depleted tanks had lower native richness and cladoceran biomass.",
+      "E": "Four depleted tanks met the threshold, two at each phosphorus level. The authors report a food-web effect (G² = 10.52, p = 0.005) and no detectable phosphorus effect (p = 1.0). Predators did not increase establishment as predicted. Over the trial, depleted tanks averaged lower native richness and lower cladoceran biomass.",
       "caveats": [
         "The two restocked groups together had 0/16 successes. The published test kept all three food webs separate.",
         "With no successes in either restocked group, the predator effect is imprecise. A single final census cannot establish uninterrupted growth.",
@@ -209,7 +209,7 @@
           "printed": "p. 258",
           "page": 2,
           "locator": "resident plankton structure and invasion establishment predictions",
-          "needle": "experimentally manipulated"
+          "needle": "We experimentally manipulated: (1) native"
         },
         {
           "id": "D07-O1",
@@ -218,7 +218,7 @@
           "printed": "p. 259",
           "page": 3,
           "locator": "3 × 2 factorial food-web/phosphorus treatments",
-          "needle": "Low Zooplankton"
+          "needle": "(1) Low Zooplankton (LZ)"
         },
         {
           "id": "D07-O2",
@@ -227,7 +227,7 @@
           "printed": "p. 260",
           "page": 4,
           "locator": "15 adults introduced per tank on p. 259 and the final density criterion on p. 260",
-          "needle": "initial stocking density"
+          "needle": "final sampling date at a density greater than"
         },
         {
           "id": "D07-C2",
@@ -236,7 +236,7 @@
           "printed": "p. 259",
           "page": 3,
           "locator": "filtered water, restocking and predator density",
-          "needle": "Low Zooplankton"
+          "needle": "(1) Low Zooplankton (LZ)"
         },
         {
           "id": "D07-C3",
@@ -254,7 +254,7 @@
           "printed": "p. 263",
           "page": 7,
           "locator": "biomass and richness by treatment and day",
-          "needle": "Fig. 2"
+          "needle": "Fig. 2 Cladoceran"
         },
         {
           "id": "D07-E1",
@@ -278,14 +278,14 @@
       "evidence_label": "supports",
       "measurement": [
         "Exceeding the starting density",
-        "A water flea found at week four counts as present. If the population is still below its starting density, it fails the establishment test."
+        "A water flea found at the final census counts as present. If the population is still below its starting density, it fails the establishment test."
       ],
       "meaning": [
         "Does restocking hinder establishment?",
         "Restocking changed both the number of species and their biomass. Would adding a species have made establishment less likely if total biomass had stayed the same?"
       ],
       "result": {
-        "label": "Above starting density at week four",
+        "label": "Above starting density at the final census",
         "rows": [
           [
             "Depleted",
@@ -368,7 +368,7 @@
           "section": "Data analyses · root outcomes",
           "printed": "p. 4",
           "page": 4,
-          "locator": "sediment-attached colonization definition, separate root formation model, conditional root dry mass and RGR",
+          "locator": "Sediment attachment and root formation were separate outcomes. In the richness models, root dry mass and the root-to-shoot ratio used only tanks with roots. Shoot mass and relative growth rate used all tanks.",
           "needle": "presence or absence of roots"
         },
         {
@@ -378,7 +378,7 @@
           "printed": "p. 3",
           "page": 3,
           "locator": "assemblage composition, blocks and floating fragments",
-          "needle": "functional groups"
+          "needle": "both functional groups were combined in one bucket"
         },
         {
           "id": "P18-C2",
@@ -387,7 +387,7 @@
           "printed": "p. 5",
           "page": 5,
           "locator": "decline of U. vulgaris during the trial",
-          "needle": "plants started dying"
+          "needle": "plants started dying. These results"
         },
         {
           "id": "P18-E0",
@@ -395,7 +395,7 @@
           "section": "Results · colonization counts, Fisher exact comparison",
           "printed": "p. 5",
           "page": 5,
-          "locator": "attached roots, 4/6 bare and 5/66 planted (Fisher p = 0.002), treatment percentages and Table 2",
+          "locator": "attached roots, 4/6 bare and 5/66 planted (Fisher p = 0.002), treatment percentages in the Results text beside Table 2",
           "needle": "only 5"
         },
         {
@@ -405,7 +405,7 @@
           "printed": "p. 6",
           "page": 6,
           "locator": "Figure 1A shows root formation (χ² = 9.25, p = 0.002). Figure 1B shows dry mass among tanks with roots (χ² = 11.19, p < 0.001).",
-          "needle": "FIGURE 1"
+          "needle": "FIGURE 1 | Effect of native plant species richness"
         },
         {
           "id": "P18-E2",
@@ -414,7 +414,7 @@
           "printed": "p. 6",
           "page": 6,
           "locator": "Shoot dry mass (A, F = 14.81, p < 0.001), root-to-shoot ratio among tanks with roots (B, χ² = 8.87, p = 0.002) and relative growth rate (C, F = 11.75, p = 0.001).",
-          "needle": "FIGURE 2"
+          "needle": "FIGURE 2 | Effects of native plant species richness"
         },
         {
           "id": "P18-E3",
@@ -423,7 +423,7 @@
           "printed": "p. 7",
           "page": 7,
           "locator": "native biomass and selection/complementarity decomposition",
-          "needle": "FIGURE 4"
+          "needle": "FIGURE 4 | Partitioning of the diversity effect"
         },
         {
           "id": "P18-E4",
@@ -432,7 +432,7 @@
           "printed": "p. 8",
           "page": 8,
           "locator": "functional group identity and rooted native competitors",
-          "needle": "FIGURE 5"
+          "needle": "FIGURE 5 | Median, SE"
         },
         {
           "id": "P18-E5",

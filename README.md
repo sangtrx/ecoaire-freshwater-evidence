@@ -2,9 +2,9 @@
 
 **[Open the interactive comparison](https://sangtruong.me/ecoaire-freshwater-evidence/)** · [One-page methodology](docs/METHODOLOGY.md) · [Study notes](docs/RESEARCH.md)
 
-Two experiments in Kansas introduced the same water flea, *Daphnia lumholtzi*, into freshwater tanks. The [Hi-Knowledge workbook](https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Biotic_resistance.xlsx) lists both results under *Establishment success*. Lennon and colleagues tracked whether the water flea was present, sometimes inferring earlier presence from a later detection. Dzialowski and colleagues required its density after four weeks to exceed the initial 0.05 individuals/L. A population that stayed at exactly that density would count as present and fail the establishment test.
+Two experiments in Kansas introduced the same water flea, *Daphnia lumholtzi*, into freshwater tanks. The [Hi-Knowledge workbook](https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Biotic_resistance.xlsx) lists both results under *Establishment success*. Lennon and colleagues tracked whether the water flea was present, sometimes inferring earlier presence from a later detection. Dzialowski and colleagues required its density at the final census to exceed the initial 0.05 individuals/L. A population detected at its starting density would count as present but fail the establishment test.
 
-The [biotic resistance hypothesis](https://v2020.hi-knowledge.org/invasion-biology/) predicts that more biodiverse ecosystems resist invasion more effectively. In a third experiment, fragments of an invasive plant attached to sediment in 4 of 6 bare tanks and 5 of 66 planted tanks. That contrast provides evidence for resistance by native vegetation, but it cannot isolate the effect of species richness.
+The [biotic resistance hypothesis](https://v2020.hi-knowledge.org/invasion-biology/) predicts that more biodiverse ecosystems resist invasion more effectively. In a third experiment, an invasive plant colonized 4 of 6 bare tanks and 5 of 66 planted tanks. A tank counted as colonized if at least one fragment attached to the sediment. That contrast provides evidence for resistance by native vegetation, but it cannot isolate the effect of species richness.
 
 ## Explore the comparison
 
@@ -16,7 +16,7 @@ The [biotic resistance hypothesis](https://v2020.hi-knowledge.org/invasion-biolo
 
 | Publication | Experimental contrast | What counted as success? |
 | --- | --- | --- |
-| Lennon, Smith & Dzialowski (2003). [Invasibility of plankton food webs along a trophic state gradient](https://lennonlab.github.io/assets/publications/Lennon_etal_2003.pdf). *Oikos* 103, 191–203. DOI 10.1034/j.1600-0706.2003.12260.x | Three nutrient levels. Resident diversity was measured. | Detection or inferred presence over six weeks. |
+| Lennon, Smith & Dzialowski (2003). [Invasibility of plankton food webs along a trophic state gradient](https://lennonlab.github.io/assets/publications/Lennon_etal_2003.pdf). *Oikos* 103, 191–203. DOI 10.1034/j.1600-0706.2003.12260.x | Three nutrient levels. The team measured zooplankton diversity. | Detection or inferred presence over six weeks. |
 | Dzialowski, Lennon & Smith (2007). [Food web structure provides biotic resistance against plankton invasion attempts](https://lennonlab.github.io/assets/publications/Dzialowski_etal_2007.pdf). *Biological Invasions* 9, 257–267. DOI 10.1007/s10530-006-9030-8 | Three food webs at two phosphorus levels. Richness and biomass changed together. | Final density above 0.05 individuals/L. |
 | Petruzzella, Manschot, van Leeuwen, Grutters & Bakker (2018). [Mechanisms of Invasion Resistance of Aquatic Plant Communities](https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2018.00134/pdf). *Frontiers in Plant Science* 9, 134. DOI 10.3389/fpls.2018.00134 | Bare sediment and eleven plant assemblages. | Sediment attachment for colonization. Root formation and growth were assessed separately. |
 

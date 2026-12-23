@@ -38,8 +38,9 @@ def main():
         pages = checked_pages(args.pdf_dir / FILES[key], provenance["author_fulltext_pdf_sha256"][key])
         for pin in study["pins"]:
             needle = normalize(pin["needle"])
-            if not needle or needle not in pages.get(pin["page"], ""):
-                raise ValueError(f"{pin['id']} missing on PDF page {pin['page']}")
+            matches = [page for page, text in pages.items() if needle and needle in text]
+            if matches != [pin["page"]]:
+                raise ValueError(f"{pin['id']} expected PDF page {pin['page']}, matched {matches}")
             print(f"{pin['id']}  {key}  PDF page {pin['page']}")
             total += 1
     print(f"Checked {total} source locations. Read chart values directly from the figures.")

@@ -7,7 +7,7 @@ import re
 from collections import Counter
 
 root = pathlib.Path(__file__).resolve().parents[1]
-data = json.loads((root / "data/evidence.json").read_text())
+data = json.loads((root / "data/evidence.json").read_text(encoding="utf-8"))
 studies = data["studies"]
 assert data["hypothesis"]["id"] == "BR"
 assert data["hypothesis"]["exact_text"] == (
@@ -59,7 +59,7 @@ assert pins["P18-E5"]["page"] == 9 and "allelopathic effects" in pins["P18-E5"][
 assert data["provenance"]["petruzzella_supplementary_original"]["sha256"] == "533552bf5bf8bdf192d5ea9b7253ab2981de367c3ab5c9a11ae0d5c570cee6dc"
 assert "2017-10-17" in data["provenance"]["hi_k_workbook_metadata"]["file_modified_utc"]
 
-with (root / "data/hi_knowledge_annotations.csv").open(newline="") as file:
+with (root / "data/hi_knowledge_annotations.csv").open(encoding="utf-8", newline="") as file:
     rows = list(csv.DictReader(file))
 assert [r["study_id"] for r in rows] == [s["id"] for s in studies[:2]]
 assert [(s["expert"]["row"],s["expert"]["label"]) for s in studies] == [
@@ -71,15 +71,15 @@ for study in studies[:2]:
     assert row["expert_native_diversity_measure"] == study["expert"]["measure"]
     assert row["expert_outcome_measure"] == study["expert"]["outcome"]
 
-method = (root / "docs/METHODOLOGY.md").read_text()
+method = (root / "docs/METHODOLOGY.md").read_text(encoding="utf-8")
 words = len(re.findall(r"\b[\w-]+\b", method))
 assert words < 400, "Check one-page layout after expanding the text"
-readme = (root / "README.md").read_text()
+readme = (root / "README.md").read_text(encoding="utf-8")
 assert "AI-assisted tools disclosure" in readme and "ChatGPT" in readme and "Devin CLI" in readme
 assert "https://sangtruong.me/ecoaire-freshwater-evidence/" in readme
 for page in ("README.md", "docs/RESEARCH.md", "docs/METHODOLOGY.md"):
     path = root / page
-    markdown = path.read_text()
+    markdown = path.read_text(encoding="utf-8")
     assert r"\n" not in markdown
     for target in re.findall(r'\]\(([^)]+)\)|src="([^"]+)"', markdown):
         url = "".join(target)

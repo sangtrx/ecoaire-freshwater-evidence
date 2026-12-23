@@ -42,7 +42,7 @@
     figure.append(el("figcaption", "", result.label));
     if (result.percent !== undefined) {
       const line = el("div", "rate");
-      line.append(el("strong", "", result.percent + "%"), " of " + result.tanks + " inoculated tanks");
+      line.append(el("strong", "", "≈" + result.percent + "%"), " of " + result.tanks + " inoculated tanks");
       figure.append(line);
     } else {
       for (const [group, count, total] of result.rows) {
